@@ -1,0 +1,418 @@
+{
+  "theme": {
+    "colors": {
+      "paper": "#F7F5F0",
+      "white": "#FFFFFF",
+      "ink": "#1D2A24",
+      "muted": "#6E766F",
+      "line": "#DDDCD4",
+      "accent": "#B58A5A",
+      "accentDark": "#8F6840",
+      "forest": "#14271F",
+      "forestSoft": "#20382E",
+      "cream": "#EEEAE0",
+      "overlay": "rgba(10, 23, 17, 0.58)"
+    },
+    "fonts": {
+      "pairing": "Cormorant Garamond + Inter",
+      "sans": "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
+      "serif": "var(--font-cormorant), Georgia, 'Times New Roman', serif"
+    },
+    "typography": {
+      "baseSize": 16,
+      "headingScale": 1
+    },
+    "buttons": {
+      "style": "fill",
+      "radius": "999px"
+    },
+    "mobile": {
+      "headingScale": 1,
+      "buttonAlign": "center",
+      "paddingScale": 0.72
+    },
+    "radii": {
+      "button": "999px",
+      "card": "2px"
+    },
+    "spacing": {
+      "sectionY": "clamp(5.5rem, 9vw, 9.5rem)"
+    }
+  },
+  "site": {
+    "name": "[YOUR CHURCH NAME]",
+    "shortName": "[YOUR CHURCH NAME]",
+    "description": "A welcoming church in [YOUR TOWN/ADDRESS], rooted in Scripture and shaped by community.",
+    "email": "hello@graceandtruth.church",
+    "phone": "+1 (615) 555-0147",
+    "location": "[YOUR TOWN/ADDRESS]",
+    "copyrightYear": 2026,
+    "navigation": [
+      {
+        "label": "Home",
+        "href": "#home"
+      },
+      {
+        "label": "Who We Are",
+        "href": "#story"
+      },
+      {
+        "label": "Services",
+        "href": "#services"
+      },
+      {
+        "label": "Events",
+        "href": "#events"
+      },
+      {
+        "label": "Sermons",
+        "href": "#sermons"
+      }
+    ],
+    "brandSuffix": "Church",
+    "visitCtaLabel": "Plan Your Visit",
+    "footerVisitCtaLabel": "Plan your visit",
+    "exploreLabel": "Explore",
+    "connectLabel": "Connect",
+    "rightsLabel": "All rights reserved.",
+    "photoCredit": "Photography via Unsplash."
+  },
+  "sections": [
+    {
+      "id": "home",
+      "type": "hero",
+      "enabled": true,
+      "styles": {
+        "colorTheme": "forest",
+        "overlayOpacity": 0.45,
+        "backgroundImageSrc": ""
+      },
+      "data": {
+        "eyebrow": "Welcome home",
+        "titleLines": [
+          "A place to",
+          "belong."
+        ],
+        "description": "Come as you are. Discover a community shaped by grace, grounded in truth, and committed to walking together.",
+        "image": {
+          "src": "/images/hero-church.jpg",
+          "alt": "Warm light filling the sanctuary before Sunday worship"
+        },
+        "primaryCta": {
+          "label": "Plan Your Visit",
+          "href": "#visit"
+        },
+        "secondaryCta": {
+          "label": "Watch a Message",
+          "href": "#sermons"
+        },
+        "meta": [
+          {
+            "label": "Sunday services",
+            "value": "[YOUR SERVICE TIMES]"
+          },
+          {
+            "label": "Find us",
+            "value": "[YOUR TOWN/ADDRESS]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "services",
+      "type": "services",
+      "enabled": true,
+      "styles": {
+        "colorTheme": "paper",
+        "overlayOpacity": 0.45,
+        "backgroundImageSrc": ""
+      },
+      "data": {
+        "eyebrow": "Gather with us",
+        "title": "Sundays, made simple.",
+        "description": "Two worship services, one welcoming family. Come a few minutes early and we'll help you find your way.",
+        "services": [
+          {
+            "id": "traditional",
+            "day": "Sunday",
+            "time": "[YOUR SERVICE TIMES]",
+            "note": "Classic worship & choir"
+          },
+          {
+            "id": "contemporary",
+            "day": "Sunday",
+            "time": "[YOUR SERVICE TIMES]",
+            "note": "Modern worship & teaching"
+          },
+          {
+            "id": "kids",
+            "day": "Sunday",
+            "time": "[YOUR SERVICE TIMES]",
+            "note": "Children & student ministries"
+          }
+        ],
+        "location": {
+          "name": "[YOUR CHURCH NAME]",
+          "addressLines": [
+            "[YOUR TOWN/ADDRESS]"
+          ],
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=%5BYOUR%20TOWN%2FADDRESS%5D",
+          "mapLabel": "Open in Google Maps",
+          "locationLabel": "Our location",
+          "accessibilityLabel": "Accessibility",
+          "accessibility": [
+            "Step-free entry at the main doors",
+            "Accessible restrooms on both levels",
+            "Assisted listening devices available",
+            "Reserved parking near the entrance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "story",
+      "type": "story",
+      "enabled": true,
+      "styles": {
+        "colorTheme": "white",
+        "overlayOpacity": 0.45,
+        "backgroundImageSrc": ""
+      },
+      "data": {
+        "eyebrow": "Our story",
+        "title": "Faith that feels like family.",
+        "mission": "To know Christ, to grow together, and to bring the hope of the gospel to our neighborhood and beyond.",
+        "missionLabel": "Our mission",
+        "leadershipLabel": "Leadership",
+        "leadershipTitle": "The people who serve you.",
+        "body": [
+          "What began in a living room with twelve people has become a church family made up of students, families, retirees, newcomers, and lifelong friends. Through every season, our heart has stayed the same: to be a place where people can encounter God and be known by others.",
+          "We believe the church is not a building you attend, but a people you belong to. That conviction shapes the way we worship, the way we serve, and the way we make room at the table for whoever is ready to join us."
+        ],
+        "image": {
+          "src": "/images/worship-crowd.jpg",
+          "alt": "Congregation gathered in worship"
+        },
+        "verse": {
+          "text": "“So then you are no longer strangers and aliens, but you are fellow citizens with the saints and members of the household of God.”",
+          "reference": "Ephesians 2:19"
+        },
+        "values": [
+          {
+            "id": "scripture",
+            "title": "Rooted in Scripture",
+            "description": "We teach the Bible plainly, listen to it carefully, and let it shape the way we live.",
+            "icon": "book"
+          },
+          {
+            "id": "community",
+            "title": "Authentic community",
+            "description": "We make space for honest friendships, shared meals, and the ordinary rhythms of life together.",
+            "icon": "users"
+          },
+          {
+            "id": "service",
+            "title": "Generous service",
+            "description": "We look for practical ways to serve our neighbors and share hope with the world around us.",
+            "icon": "heart"
+          }
+        ],
+        "leaders": [
+          {
+            "id": "daniel",
+            "name": "Pastor Daniel Harper",
+            "role": "Senior Pastor",
+            "bio": "Daniel has served our family since 2016 and teaches with a heart for clarity, compassion, and lasting discipleship.",
+            "image": {
+              "src": "/images/leader-1.jpg",
+              "alt": "Portrait of Pastor Daniel Harper"
+            }
+          },
+          {
+            "id": "maya",
+            "name": "Pastor Maya Ellis",
+            "role": "Community Pastor",
+            "bio": "Maya leads our small groups and outreach ministries, helping people find meaningful ways to belong and serve.",
+            "image": {
+              "src": "/images/leader-2.jpg",
+              "alt": "Portrait of Pastor Maya Ellis"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "events",
+      "type": "events",
+      "enabled": true,
+      "styles": {
+        "colorTheme": "cream",
+        "overlayOpacity": 0.45,
+        "backgroundImageSrc": ""
+      },
+      "data": {
+        "eyebrow": "Life together",
+        "title": "There's always room for you.",
+        "description": "From Sunday worship to midweek tables and neighborhood service, there are many ways to find your people here.",
+        "connectLabel": "Get connected",
+        "events": [
+          {
+            "id": "sundays",
+            "category": "Weekly gathering",
+            "title": "Sunday Worship",
+            "date": "SUN",
+            "time": "[YOUR SERVICE TIMES]",
+            "description": "A welcoming hour of music, prayer, Scripture, and teaching for every age.",
+            "learnMoreLabel": "Learn more",
+            "image": {
+              "src": "/images/worship-crowd.jpg",
+              "alt": "People worshipping together in a church service"
+            }
+          },
+          {
+            "id": "table-groups",
+            "category": "Small groups",
+            "title": "Thursday Table Groups",
+            "date": "NOV 26",
+            "time": "7:00 PM",
+            "description": "Share a meal, study Scripture, and build friendships that reach beyond Sunday.",
+            "learnMoreLabel": "Learn more",
+            "image": {
+              "src": "/images/community.jpg",
+              "alt": "Friends gathered around a table in conversation"
+            }
+          },
+          {
+            "id": "outreach",
+            "category": "Outreach",
+            "title": "Serving Saturday",
+            "date": "DEC 06",
+            "time": "9:00 AM",
+            "description": "Join our team as we serve local families and share practical hope in East Nashville.",
+            "learnMoreLabel": "Learn more",
+            "image": {
+              "src": "/images/prayer.jpg",
+              "alt": "Open doors and warm light in a welcoming space"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "sermons",
+      "type": "sermons",
+      "enabled": true,
+      "styles": {
+        "colorTheme": "forest",
+        "overlayOpacity": 0.45,
+        "backgroundImageSrc": ""
+      },
+      "data": {
+        "eyebrow": "Latest sermons",
+        "title": "Truth for the week ahead.",
+        "description": "Catch up on the message, download the notes, and keep the conversation going throughout the week.",
+        "liveNote": "Live every Sunday at [YOUR SERVICE TIMES]",
+        "featuredLabel": "Featured message",
+        "watchLabel": "Watch",
+        "seriesLabel": "Series",
+        "seriesTitle": "Keep going.",
+        "featured": {
+          "videoId": "4V-9m4i9a1g",
+          "title": "Missing Something?",
+          "series": "Seeking Wisdom",
+          "speaker": "Pastor Sean Deming",
+          "date": "January 4, 2026",
+          "scripture": "Luke 2:40–52",
+          "description": "A reflection on where we look when life feels empty, and the wisdom that is found in the Father's house.",
+          "hideNotesLabel": "Hide notes",
+          "readNotesLabel": "Read notes",
+          "notesLabel": "Sermon notes",
+          "notes": [
+            "We all experience moments of searching — even in familiar places.",
+            "Solomon asks for wisdom; Mary and Joseph search for Jesus.",
+            "Christ is found where God promises to meet his people: in his Word, his sacraments, and his gathered family."
+          ]
+        },
+        "series": [
+          {
+            "id": "seeking-wisdom",
+            "title": "Seeking Wisdom",
+            "scripture": "Luke 2:40–52",
+            "messageCount": "4 messages",
+            "description": "Finding what our hearts are searching for in the ordinary places God has promised to meet us."
+          },
+          {
+            "id": "church-prevails",
+            "title": "The Church Prevails",
+            "scripture": "Matthew 16:13–20",
+            "messageCount": "3 messages",
+            "description": "A closer look at who Jesus is and what it means to be his people in every generation."
+          },
+          {
+            "id": "prayer-listens",
+            "title": "Prayer That Listens",
+            "scripture": "Mark 11:22–25",
+            "messageCount": "5 messages",
+            "description": "Learning to pray with honesty, expectation, and a heart that listens for God's voice."
+          }
+        ]
+      }
+    },
+    {
+      "id": "visit",
+      "type": "visit",
+      "enabled": true,
+      "styles": {
+        "colorTheme": "paper",
+        "overlayOpacity": 0.45,
+        "backgroundImageSrc": ""
+      },
+      "data": {
+        "eyebrow": "Your next step",
+        "title": "Come see us soon.",
+        "description": "Let us know you're coming, or share a prayer request with our care team. Either way, we're glad you're here.",
+        "image": {
+          "src": "/images/church-interior.jpg",
+          "alt": "Quiet interior of a church with warm light"
+        },
+        "visitLabel": "Visit us",
+        "visitTitle": "We saved you a seat.",
+        "contact": {
+          "addressLines": [
+            "[YOUR TOWN/ADDRESS]"
+          ],
+          "serviceTimes": "Sundays at [YOUR SERVICE TIMES]",
+          "email": "hello@graceandtruth.church",
+          "phone": "+1 (615) 555-0147"
+        },
+        "form": {
+          "tabs": [
+            {
+              "id": "visit",
+              "label": "Plan a Visit"
+            },
+            {
+              "id": "prayer",
+              "label": "Prayer Request"
+            }
+          ],
+          "serviceOptions": [
+            "[YOUR SERVICE TIMES]",
+            "Not sure yet"
+          ],
+          "submitLabel": "Send request",
+          "successTitle": "Message received.",
+          "successMessage": "Thank you. We received your request and someone from our team will be in touch soon.",
+          "privacyNote": "Your information stays with our care team and is never shared.",
+          "sendAnotherLabel": "Send another",
+          "nameLabel": "Your name",
+          "emailLabel": "Email address",
+          "dateLabel": "Preferred date",
+          "serviceLabel": "Service",
+          "messageLabel": "Anything we should know?",
+          "prayerLabel": "Your prayer request"
+        }
+      }
+    }
+  ]
+}
