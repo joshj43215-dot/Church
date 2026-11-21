@@ -2,6 +2,7 @@ import "server-only";
 
 import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import defaultContent from "@/content/site-content.json";
 import type { SiteContent } from "@/content/types";
 import { getSupabaseAdminClient, getSupabaseServerClient } from "@/lib/supabase-server";
 
@@ -20,7 +21,10 @@ function isSiteContent(value: unknown): value is SiteContent {
       candidate.sections.length > 0 &&
       candidate.theme.colors &&
       candidate.theme.fonts &&
-      candidate.site.name,
+      candidate.site.name &&
+      candidate.pages?.resources &&
+      candidate.pages?.safeguarding &&
+      candidate.pages?.contact,
   );
 }
 
@@ -48,7 +52,16 @@ export async function readSiteContent(): Promise<SiteContent> {
       .maybeSingle();
 
     if (!error && isSiteContent(data?.content)) {
-      return data.content;
+      const stored = data.content;
+
+      return {
+        ...defaultContent,
+        ...stored,
+        pages: {
+          ...defaultContent.pages,
+          ...stored.pages,
+        },
+      } as SiteContent;
     }
   }
 
@@ -56,7 +69,7 @@ export async function readSiteContent(): Promise<SiteContent> {
 }
 
 export function writeSiteContent(content: SiteContent): Promise<"supabase" | "local"> {
-  if (!content?.theme || !content?.site || !Array.isArray(content?.sections)) {
+  if (!content?.theme || !content?.site || !Array.isArray(content?.sections) || !content?.pages) {
     return Promise.reject(new Error("Invalid site content payload"));
   }
 

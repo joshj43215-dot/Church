@@ -640,7 +640,7 @@ export function SubmissionsPanel({ onClose }: { onClose?: () => void }) {
   return (
     <PanelShell
       title="Submissions"
-      subtitle="Plan a Visit and Prayer Requests land here."
+      subtitle="Visit, contact and prayer messages land here."
       icon={<Inbox className="h-4 w-4" />}
       onClose={onClose}
     >
@@ -660,31 +660,46 @@ export function SubmissionsPanel({ onClose }: { onClose?: () => void }) {
       ) : null}
 
       <div className="space-y-3">
-        {submissions.map((submission) => (
-          <article key={submission.id} className="rounded-xl border border-line bg-white p-3">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-accent-dark">
-                {submission.form_type === "visit" ? "Plan a Visit" : "Prayer Request"}
-              </span>
-              <span className="text-[0.6rem] uppercase tracking-[0.12em] text-muted">
-                {submission.source}
-              </span>
-            </div>
+        {submissions.map((submission) => {
+          const submittedForm =
+            typeof submission.payload?.form === "string"
+              ? submission.payload.form
+              : submission.form_type;
+          const submittedLabel =
+            submittedForm === "prayer"
+              ? "Prayer Request"
+              : submittedForm === "contact"
+                ? "Contact Message"
+                : "Plan a Visit";
 
-            <p className="mt-2 text-[0.65rem] text-muted">
-              {new Date(submission.created_at).toLocaleString()}
-            </p>
+          return (
+            <article key={submission.id} className="rounded-xl border border-line bg-white p-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-accent-dark">
+                  {submittedLabel}
+                </span>
+                <span className="text-[0.6rem] uppercase tracking-[0.12em] text-muted">
+                  {submission.source}
+                </span>
+              </div>
 
-            <dl className="mt-3 space-y-1.5">
-              {Object.entries(submission.payload).map(([key, value]) => (
-                <div key={key} className="grid grid-cols-[90px_minmax(0,1fr)] gap-2 text-xs">
-                  <dt className="truncate capitalize text-muted">{key.replace(/([A-Z])/g, " $1")}</dt>
-                  <dd className="break-words text-ink">{value || "—"}</dd>
-                </div>
-              ))}
-            </dl>
-          </article>
-        ))}
+              <p className="mt-2 text-[0.65rem] text-muted">
+                {new Date(submission.created_at).toLocaleString()}
+              </p>
+
+              <dl className="mt-3 space-y-1.5">
+                {Object.entries(submission.payload)
+                  .filter(([key]) => key !== "form" && key !== "source")
+                  .map(([key, value]) => (
+                    <div key={key} className="grid grid-cols-[90px_minmax(0,1fr)] gap-2 text-xs">
+                      <dt className="truncate capitalize text-muted">{key.replace(/([A-Z])/g, " $1")}</dt>
+                      <dd className="break-words text-ink">{value || "—"}</dd>
+                    </div>
+                  ))}
+              </dl>
+            </article>
+          );
+        })}
       </div>
     </PanelShell>
   );

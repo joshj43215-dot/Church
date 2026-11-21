@@ -17,9 +17,9 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: "[YOUR CHURCH NAME] | Welcome Home",
+  title: "St. Benedict Mission | Malayalam Qurbana in Birmingham",
   description:
-    "A welcoming church in [YOUR TOWN/ADDRESS], rooted in Scripture and shaped by community.",
+    "St. Benedict Mission is a Syro-Malabar Catholic mission in Saltley, Birmingham, with Malayalam Qurbana every Sunday at 11:00 am.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

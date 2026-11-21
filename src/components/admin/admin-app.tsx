@@ -7,14 +7,17 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
+  Download,
   FileText,
   Inbox,
   Layers3,
+  Mail,
   Monitor,
   Paintbrush,
   Pencil,
   RotateCcw,
   Save,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   Trash2,
@@ -29,7 +32,11 @@ import {
   StylesPanel,
   SubmissionsPanel,
 } from "@/components/admin/admin-panels";
+import { ContactPanel, ResourcesPanel, SafeguardingPanel } from "@/components/admin/page-panels";
 import { BlockToolbar } from "@/components/admin/block-toolbar";
+import { ContactPageContent } from "@/components/pages/contact-page-content";
+import { ResourcesPageContent } from "@/components/pages/resources-page-content";
+import { SafeguardingPageContent } from "@/components/pages/safeguarding-page-content";
 import type { AdminPanel, SaveState } from "@/components/admin/types";
 import {
   EditorProvider,
@@ -210,6 +217,14 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
 
   const selectedIndex = content.sections.findIndex((section) => section.id === selectedSectionId);
   const selectedSection = selectedIndex >= 0 ? content.sections[selectedIndex] : undefined;
+  const pagePreview =
+    panel === "resources" ? (
+      <ResourcesPageContent />
+    ) : panel === "safeguarding" ? (
+      <SafeguardingPageContent />
+    ) : panel === "contact" ? (
+      <ContactPageContent />
+    ) : null;
 
   return (
     <main className="fixed inset-0 z-[1000] flex flex-col bg-[#eef0ec] text-ink">
@@ -297,6 +312,24 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
               onClick={() => setPanel("pages")}
             />
             <SidebarButton
+              icon={<Download className="h-4 w-4" />}
+              label="Resources"
+              active={panel === "resources"}
+              onClick={() => setPanel("resources")}
+            />
+            <SidebarButton
+              icon={<ShieldCheck className="h-4 w-4" />}
+              label="Safeguarding"
+              active={panel === "safeguarding"}
+              onClick={() => setPanel("safeguarding")}
+            />
+            <SidebarButton
+              icon={<Mail className="h-4 w-4" />}
+              label="Contact"
+              active={panel === "contact"}
+              onClick={() => setPanel("contact")}
+            />
+            <SidebarButton
               icon={<Paintbrush className="h-4 w-4" />}
               label="Site Styles"
               active={panel === "styles"}
@@ -366,31 +399,33 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
               >
                 <SiteHeader />
 
-                <div>
-                  {content.sections.map((section, index) =>
-                    section.enabled ? (
-                      <div
-                        key={section.id}
-                        className="editor-section group relative"
-                        onMouseEnter={() => setSelectedSectionId(section.id)}
-                      >
-                        <SectionOverlay
-                          label={section.type}
-                          index={index}
-                          active={selectedSectionId === section.id}
-                          onMove={moveSection}
-                          onAdd={addSection}
-                          onEdit={() => {
-                            setSelectedSectionId(section.id);
-                            setPanel("section");
-                          }}
-                          onRemove={() => removeSection(index)}
-                        />
-                        <SectionRenderer section={section} sectionPath={`sections.${index}`} />
-                      </div>
-                    ) : null,
-                  )}
-                </div>
+                {pagePreview ?? (
+                  <div>
+                    {content.sections.map((section, index) =>
+                      section.enabled ? (
+                        <div
+                          key={section.id}
+                          className="editor-section group relative"
+                          onMouseEnter={() => setSelectedSectionId(section.id)}
+                        >
+                          <SectionOverlay
+                            label={section.type}
+                            index={index}
+                            active={selectedSectionId === section.id}
+                            onMove={moveSection}
+                            onAdd={addSection}
+                            onEdit={() => {
+                              setSelectedSectionId(section.id);
+                              setPanel("section");
+                            }}
+                            onRemove={() => removeSection(index)}
+                          />
+                          <SectionRenderer section={section} sectionPath={`sections.${index}`} />
+                        </div>
+                      ) : null,
+                    )}
+                  </div>
+                )}
 
                 <SiteFooter />
               </div>
@@ -416,6 +451,18 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
                 onAddSection={addSection}
                 onClose={() => setPanel(null)}
               />
+            ) : null}
+
+            {panel === "resources" ? (
+              <ResourcesPanel content={content} onUpdatePath={updatePath} onClose={() => setPanel(null)} />
+            ) : null}
+
+            {panel === "safeguarding" ? (
+              <SafeguardingPanel content={content} onUpdatePath={updatePath} onClose={() => setPanel(null)} />
+            ) : null}
+
+            {panel === "contact" ? (
+              <ContactPanel content={content} onUpdatePath={updatePath} onClose={() => setPanel(null)} />
             ) : null}
 
             {panel === "styles" ? (

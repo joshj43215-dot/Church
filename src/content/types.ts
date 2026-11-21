@@ -240,10 +240,111 @@ export type SiteSection =
   | SermonsSection
   | VisitSection;
 
+export interface ResourceItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  updatedLabel: string;
+  fileName: string;
+  viewLabel: string;
+  downloadLabel: string;
+  body: string[];
+}
+
+export interface ResourcesPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  items: ResourceItem[];
+  note: string;
+}
+
+export interface LinkItem {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  label: string;
+}
+
+export interface SafeguardingContact {
+  id: string;
+  name: string;
+  role: string;
+  email: string;
+  phone: string;
+}
+
+export interface SafeguardingPageData {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  commitmentTitle: string;
+  commitment: string[];
+  reportTitle: string;
+  reportSteps: string[];
+  representativeTitle: string;
+  representatives: SafeguardingContact[];
+  helplineTitle: string;
+  helplines: LinkItem[];
+  policyTitle: string;
+  policies: LinkItem[];
+  emergencyNote: string;
+}
+
+export interface ContactFormData {
+  tabs: { id: "contact" | "prayer" | "visit"; label: string }[];
+  nameLabel: string;
+  emailLabel: string;
+  phoneLabel: string;
+  subjectLabel: string;
+  dateLabel: string;
+  serviceLabel: string;
+  messageLabel: string;
+  prayerLabel: string;
+  submitLabel: string;
+  successTitle: string;
+  successMessage: string;
+  privacyNote: string;
+  sendAnotherLabel: string;
+  serviceOptions: string[];
+}
+
+export interface ContactPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  addressTitle: string;
+  addressLines: string[];
+  mapEmbedSrc: string;
+  mapUrl: string;
+  mapLabel: string;
+  directorTitle: string;
+  director: {
+    name: string;
+    role: string;
+    email: string;
+    phone: string;
+    mobile: string;
+    fax: string;
+  };
+  practicalInfo: string;
+  formTitle: string;
+  form: ContactFormData;
+}
+
+export interface SitePages {
+  resources: ResourcesPageData;
+  safeguarding: SafeguardingPageData;
+  contact: ContactPageData;
+}
+
 export interface SiteContent {
   theme: ThemeConfig;
   site: SiteSettings;
   sections: SiteSection[];
+  pages: SitePages;
 }
 
 export type FormMode = "visit" | "prayer";

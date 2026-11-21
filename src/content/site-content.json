@@ -40,12 +40,12 @@
     }
   },
   "site": {
-    "name": "[YOUR CHURCH NAME]",
-    "shortName": "[YOUR CHURCH NAME]",
-    "description": "A welcoming church in [YOUR TOWN/ADDRESS], rooted in Scripture and shaped by community.",
-    "email": "hello@graceandtruth.church",
-    "phone": "+1 (615) 555-0147",
-    "location": "[YOUR TOWN/ADDRESS]",
+    "name": "St. Benedict Mission",
+    "shortName": "St. Benedict",
+    "description": "Syro-Malabar Catholic mission in Saltley, Birmingham, with Malayalam Qurbana every Sunday at 11:00 am.",
+    "email": "fanzwap@csmegb.net",
+    "phone": "0121 327 0585",
+    "location": "141 Parkfield Road, Saltley, Birmingham B8 3BB, UK",
     "copyrightYear": 2026,
     "navigation": [
       {
@@ -61,15 +61,23 @@
         "href": "#services"
       },
       {
-        "label": "Events",
+        "label": "Ministries",
         "href": "#events"
       },
       {
-        "label": "Sermons",
-        "href": "#sermons"
+        "label": "Resources",
+        "href": "/resources"
+      },
+      {
+        "label": "Safeguarding",
+        "href": "/safeguarding"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
       }
     ],
-    "brandSuffix": "Church",
+    "brandSuffix": "Mission",
     "visitCtaLabel": "Plan Your Visit",
     "footerVisitCtaLabel": "Plan your visit",
     "exploreLabel": "Explore",
@@ -88,12 +96,12 @@
         "backgroundImageSrc": ""
       },
       "data": {
-        "eyebrow": "Welcome home",
+        "eyebrow": "Syro Malabar · Saltley, Birmingham",
         "titleLines": [
-          "A place to",
-          "belong."
+          "Malayalam Qurbana",
+          "in Birmingham."
         ],
-        "description": "Come as you are. Discover a community shaped by grace, grounded in truth, and committed to walking together.",
+        "description": "St. Benedict Mission is a Syro-Malabar Catholic mission in Saltley, Birmingham, part of the Eparchy of Great Britain. Everyone is welcome at our Sunday Qurbana.",
         "image": {
           "src": "/images/hero-church.jpg",
           "alt": "Warm light filling the sanctuary before Sunday worship"
@@ -103,17 +111,17 @@
           "href": "#visit"
         },
         "secondaryCta": {
-          "label": "Watch a Message",
-          "href": "#sermons"
+          "label": "Read the Newsletter",
+          "href": "/resources"
         },
         "meta": [
           {
-            "label": "Sunday services",
-            "value": "[YOUR SERVICE TIMES]"
+            "label": "Sunday Qurbana",
+            "value": "Every Sunday at 11:00 am"
           },
           {
             "label": "Find us",
-            "value": "[YOUR TOWN/ADDRESS]"
+            "value":             "Saltley, Birmingham B8 3QU"
           }
         ]
       }
@@ -128,43 +136,33 @@
         "backgroundImageSrc": ""
       },
       "data": {
-        "eyebrow": "Gather with us",
-        "title": "Sundays, made simple.",
-        "description": "Two worship services, one welcoming family. Come a few minutes early and we'll help you find your way.",
+        "eyebrow": "Join us for worship",
+        "title": "Sundays at 11:00 am.",
+        "description": "We celebrate Malayalam Qurbana in the Syro-Malabar Rite every Sunday at Our Lady of the Rosary & St. Terese of Lisieux RC Church. Check the weekly newsletter for feast-day and additional Mass times.",
         "services": [
           {
-            "id": "traditional",
+            "id": "sunday-qurbana",
             "day": "Sunday",
-            "time": "[YOUR SERVICE TIMES]",
-            "note": "Classic worship & choir"
-          },
-          {
-            "id": "contemporary",
-            "day": "Sunday",
-            "time": "[YOUR SERVICE TIMES]",
-            "note": "Modern worship & teaching"
-          },
-          {
-            "id": "kids",
-            "day": "Sunday",
-            "time": "[YOUR SERVICE TIMES]",
-            "note": "Children & student ministries"
+            "time": "11:00 am",
+            "note": "Malayalam Qurbana, Syro-Malabar Rite"
           }
         ],
         "location": {
-          "name": "[YOUR CHURCH NAME]",
+          "name": "Our Lady of the Rosary & St. Terese of Lisieux RC Church",
           "addressLines": [
-            "[YOUR TOWN/ADDRESS]"
+            "141 Parkfield Road",
+            "Saltley, Birmingham",
+            "B8 3QU, United Kingdom",
+            "Extra parking: St Saviours Road, B8 1EP"
           ],
-          "mapUrl": "https://www.google.com/maps/search/?api=1&query=%5BYOUR%20TOWN%2FADDRESS%5D",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203QU",
           "mapLabel": "Open in Google Maps",
           "locationLabel": "Our location",
-          "accessibilityLabel": "Accessibility",
+          "accessibilityLabel": "Getting here",
           "accessibility": [
-            "Step-free entry at the main doors",
-            "Accessible restrooms on both levels",
-            "Assisted listening devices available",
-            "Reserved parking near the entrance"
+            "Additional car parking with separate entry and exit at B8 1EP, St Saviours Road",
+            "The additional parking is a two-minute walk from the church",
+            "Full Mass and feast-day schedule in the weekly newsletter"
           ]
         }
       }
@@ -180,62 +178,54 @@
       },
       "data": {
         "eyebrow": "Our story",
-        "title": "Faith that feels like family.",
-        "mission": "To know Christ, to grow together, and to bring the hope of the gospel to our neighborhood and beyond.",
+        "title": "Faith with deep roots.",
+        "mission": "St. Benedict Mission began serving the community on 2 September 2018 and was officially declared on 30 November 2018 by Major Archbishop Mar George Alencherry.",
         "missionLabel": "Our mission",
         "leadershipLabel": "Leadership",
         "leadershipTitle": "The people who serve you.",
         "body": [
-          "What began in a living room with twelve people has become a church family made up of students, families, retirees, newcomers, and lifelong friends. Through every season, our heart has stayed the same: to be a place where people can encounter God and be known by others.",
-          "We believe the church is not a building you attend, but a people you belong to. That conviction shapes the way we worship, the way we serve, and the way we make room at the table for whoever is ready to join us."
+          "We are part of the Syro-Malabar Catholic Eparchy of Great Britain, the third Syro-Malabar eparchy established outside India, and gather at Our Lady of the Rosary & St. Terese of Lisieux RC Church in Saltley.",
+          "The Syro-Malabar Church traces its origins to St. Thomas the Apostle, who brought the Gospel to Kerala in AD 52. We thankfully remember the local ordinaries and mission priests who welcomed Syro-Malabar families and provided pastoral care.",
+          "Our church, built in 1932–34 in Lombard Romanesque style, is home to one of only twelve carillon bell towers in the United Kingdom.",
+          "Benny Kuriakose serves as secretary. The trustees are Devis George, Dileep Mullakudiyil, Jobin George, Joy John, Manu Varghese and Sebastian Kailamangalath."
         ],
         "image": {
           "src": "/images/worship-crowd.jpg",
           "alt": "Congregation gathered in worship"
         },
         "verse": {
-          "text": "“So then you are no longer strangers and aliens, but you are fellow citizens with the saints and members of the household of God.”",
-          "reference": "Ephesians 2:19"
+          "text": "“For where two or three gather in my name, there am I with them.”",
+          "reference": "Matthew 18:20"
         },
         "values": [
           {
-            "id": "scripture",
-            "title": "Rooted in Scripture",
-            "description": "We teach the Bible plainly, listen to it carefully, and let it shape the way we live.",
+            "id": "worship",
+            "title": "Syro-Malabar worship",
+            "description": "Malayalam Qurbana every Sunday in the Rite that traces its origins to St. Thomas the Apostle.",
             "icon": "book"
           },
           {
             "id": "community",
-            "title": "Authentic community",
-            "description": "We make space for honest friendships, shared meals, and the ordinary rhythms of life together.",
+            "title": "Community & fellowship",
+            "description": "A welcoming home for families, young people and international students in Birmingham.",
             "icon": "users"
           },
           {
             "id": "service",
-            "title": "Generous service",
-            "description": "We look for practical ways to serve our neighbors and share hope with the world around us.",
+            "title": "Ministry & service",
+            "description": "Altar servers, choir, catechism, prayer groups and fellowships serve our parish family.",
             "icon": "heart"
           }
         ],
         "leaders": [
           {
-            "id": "daniel",
-            "name": "Pastor Daniel Harper",
-            "role": "Senior Pastor",
-            "bio": "Daniel has served our family since 2016 and teaches with a heart for clarity, compassion, and lasting discipleship.",
+            "id": "fanzwa",
+            "name": "Rev Fr Fanzwa Pathil",
+            "role": "Mission Director",
+            "bio": "Fr Fanzwa leads St. Benedict Mission. He can be reached at fanzwap@csmegb.net or on 0121 327 0585.",
             "image": {
-              "src": "/images/leader-1.jpg",
-              "alt": "Portrait of Pastor Daniel Harper"
-            }
-          },
-          {
-            "id": "maya",
-            "name": "Pastor Maya Ellis",
-            "role": "Community Pastor",
-            "bio": "Maya leads our small groups and outreach ministries, helping people find meaningful ways to belong and serve.",
-            "image": {
-              "src": "/images/leader-2.jpg",
-              "alt": "Portrait of Pastor Maya Ellis"
+              "src": "/images/mission-director.png",
+              "alt": "Rev Fr Fanzwa Pathil, Mission Director of St. Benedict Mission"
             }
           }
         ]
@@ -251,45 +241,45 @@
         "backgroundImageSrc": ""
       },
       "data": {
-        "eyebrow": "Life together",
-        "title": "There's always room for you.",
-        "description": "From Sunday worship to midweek tables and neighborhood service, there are many ways to find your people here.",
+        "eyebrow": "Church groups",
+        "title": "Many ways to belong.",
+        "description": "Our ministries span every age and stage, from altar service and choir to youth groups, prayer groups and fellowships. Contact us to get involved.",
         "connectLabel": "Get connected",
         "events": [
           {
-            "id": "sundays",
-            "category": "Weekly gathering",
-            "title": "Sunday Worship",
-            "date": "SUN",
-            "time": "[YOUR SERVICE TIMES]",
-            "description": "A welcoming hour of music, prayer, Scripture, and teaching for every age.",
-            "learnMoreLabel": "Learn more",
+            "id": "children-youth",
+            "category": "Children & youth",
+            "title": "Catechism, CML & Savio Friends",
+            "date": "ONGOING",
+            "time": "Catechism: Jini Baiju · CML: Celine Johnson",
+            "description": "Faith formation and mission for children and young people, including the Cherupushpa Mission League and Savio Friends, inspired by St. Dominic Savio.",
+            "learnMoreLabel": "Get involved",
+            "image": {
+              "src": "/images/community.jpg",
+              "alt": "Children and young people in our church community"
+            }
+          },
+          {
+            "id": "prayer-worship",
+            "category": "Prayer & worship",
+            "title": "Altar, Choir & Prayer Groups",
+            "date": "ONGOING",
+            "time": "Altar: Rejo Antony · Choir: Sony Johny",
+            "description": "Altar servers assist at the Eucharist, the choir leads congregational song, and prayer groups — including Kudumbakoottayma, coordinated by Dr Mano Joseph — pray together for families and the wider world.",
+            "learnMoreLabel": "Get involved",
             "image": {
               "src": "/images/worship-crowd.jpg",
               "alt": "People worshipping together in a church service"
             }
           },
           {
-            "id": "table-groups",
-            "category": "Small groups",
-            "title": "Thursday Table Groups",
-            "date": "NOV 26",
-            "time": "7:00 PM",
-            "description": "Share a meal, study Scripture, and build friendships that reach beyond Sunday.",
-            "learnMoreLabel": "Learn more",
-            "image": {
-              "src": "/images/community.jpg",
-              "alt": "Friends gathered around a table in conversation"
-            }
-          },
-          {
-            "id": "outreach",
-            "category": "Outreach",
-            "title": "Serving Saturday",
-            "date": "DEC 06",
-            "time": "9:00 AM",
-            "description": "Join our team as we serve local families and share practical hope in East Nashville.",
-            "learnMoreLabel": "Learn more",
+            "id": "fellowship-outreach",
+            "category": "Fellowship & outreach",
+            "title": "Forums, SMYM & Living Stone",
+            "date": "ONGOING",
+            "time": "Men's Forum: Abhilash B Jose · Women's Forum: Shiji Biju",
+            "description": "The Men's and Women's Forums grow in faith and friendship. SMYM welcomes young people, and the Living Stone Ministry supports international students in Birmingham.",
+            "learnMoreLabel": "Get involved",
             "image": {
               "src": "/images/prayer.jpg",
               "alt": "Open doors and warm light in a welcoming space"
@@ -301,59 +291,59 @@
     {
       "id": "sermons",
       "type": "sermons",
-      "enabled": true,
+      "enabled": false,
       "styles": {
         "colorTheme": "forest",
         "overlayOpacity": 0.45,
         "backgroundImageSrc": ""
       },
       "data": {
-        "eyebrow": "Latest sermons",
-        "title": "Truth for the week ahead.",
-        "description": "Catch up on the message, download the notes, and keep the conversation going throughout the week.",
-        "liveNote": "Live every Sunday at [YOUR SERVICE TIMES]",
-        "featuredLabel": "Featured message",
-        "watchLabel": "Watch",
-        "seriesLabel": "Series",
-        "seriesTitle": "Keep going.",
+        "eyebrow": "Resources",
+        "title": "Grow in faith.",
+        "description": "Weekly newsletters, prayers, forms and official links are available on the St. Benedict Mission website.",
+        "liveNote": "Weekly newsletter published online",
+        "featuredLabel": "Featured resource",
+        "watchLabel": "View resource",
+        "seriesLabel": "Resources",
+        "seriesTitle": "Helpful links.",
         "featured": {
-          "videoId": "4V-9m4i9a1g",
-          "title": "Missing Something?",
-          "series": "Seeking Wisdom",
-          "speaker": "Pastor Sean Deming",
-          "date": "January 4, 2026",
-          "scripture": "Luke 2:40–52",
-          "description": "A reflection on where we look when life feels empty, and the wisdom that is found in the Father's house.",
-          "hideNotesLabel": "Hide notes",
-          "readNotesLabel": "Read notes",
-          "notesLabel": "Sermon notes",
+          "videoId": "",
+          "title": "St. Benedict Voice newsletter",
+          "series": "Weekly newsletter",
+          "speaker": "St. Benedict Mission",
+          "date": "Published weekly",
+          "scripture": "News & Mass times",
+          "description": "Read the latest St. Benedict Voice newsletter for upcoming Masses, feasts and parish news.",
+          "hideNotesLabel": "Hide links",
+          "readNotesLabel": "Read links",
+          "notesLabel": "Resources",
           "notes": [
-            "We all experience moments of searching — even in familiar places.",
-            "Solomon asks for wisdom; Mary and Joseph search for Jesus.",
-            "Christ is found where God promises to meet his people: in his Word, his sacraments, and his gathered family."
+            "Weekly newsletters: /resources",
+            "Forms and downloads: /resources",
+            "Safeguarding information: /safeguarding"
           ]
         },
         "series": [
           {
-            "id": "seeking-wisdom",
-            "title": "Seeking Wisdom",
-            "scripture": "Luke 2:40–52",
-            "messageCount": "4 messages",
-            "description": "Finding what our hearts are searching for in the ordinary places God has promised to meet us."
+            "id": "newsletters",
+            "title": "Newsletters",
+            "scripture": "St. Benedict Voice",
+            "messageCount": "Weekly",
+            "description": "Parish news, Mass schedule and upcoming events."
           },
           {
-            "id": "church-prevails",
-            "title": "The Church Prevails",
-            "scripture": "Matthew 16:13–20",
-            "messageCount": "3 messages",
-            "description": "A closer look at who Jesus is and what it means to be his people in every generation."
+            "id": "forms",
+            "title": "Forms",
+            "scripture": "Registration & giving",
+            "messageCount": "Downloads",
+            "description": "Member registration, Gift Aid declaration, private event booking and standing order forms."
           },
           {
-            "id": "prayer-listens",
-            "title": "Prayer That Listens",
-            "scripture": "Mark 11:22–25",
-            "messageCount": "5 messages",
-            "description": "Learning to pray with honesty, expectation, and a heart that listens for God's voice."
+            "id": "prayers",
+            "title": "Prayers & Bible",
+            "scripture": "Stations of the Cross",
+            "messageCount": "Resources",
+            "description": "Stations of the Cross in English, Malayalam and Manglish, St. Sebastian prayer and the POC Bible."
           }
         ]
       }
@@ -369,8 +359,8 @@
       },
       "data": {
         "eyebrow": "Your next step",
-        "title": "Come see us soon.",
-        "description": "Let us know you're coming, or share a prayer request with our care team. Either way, we're glad you're here.",
+        "title": "Come worship with us.",
+        "description": "Join us for Sunday Qurbana at 11:00 am, or share a prayer request with our team. Newsletters, forms and official links are available on our Resources page.",
         "image": {
           "src": "/images/church-interior.jpg",
           "alt": "Quiet interior of a church with warm light"
@@ -379,11 +369,14 @@
         "visitTitle": "We saved you a seat.",
         "contact": {
           "addressLines": [
-            "[YOUR TOWN/ADDRESS]"
+            "St. Benedict Mission",
+            "Our Lady of the Rosary & St. Terese of Lisieux RC Church",
+            "141 Parkfield Road, Saltley",
+            "Birmingham B8 3QU, UK"
           ],
-          "serviceTimes": "Sundays at [YOUR SERVICE TIMES]",
-          "email": "hello@graceandtruth.church",
-          "phone": "+1 (615) 555-0147"
+          "serviceTimes": "Sunday Qurbana at 11:00 am",
+          "email": "fanzwap@csmegb.net",
+          "phone": "0121 327 0585 (mobile 07470 017 082)"
         },
         "form": {
           "tabs": [
@@ -397,13 +390,13 @@
             }
           ],
           "serviceOptions": [
-            "[YOUR SERVICE TIMES]",
+            "Sunday Qurbana, 11:00 am",
             "Not sure yet"
           ],
           "submitLabel": "Send request",
           "successTitle": "Message received.",
           "successMessage": "Thank you. We received your request and someone from our team will be in touch soon.",
-          "privacyNote": "Your information stays with our care team and is never shared.",
+          "privacyNote": "Your details are used only to respond to your request and are never shared outside the parish.",
           "sendAnotherLabel": "Send another",
           "nameLabel": "Your name",
           "emailLabel": "Email address",
@@ -414,5 +407,263 @@
         }
       }
     }
-  ]
+  ],
+  "pages": {
+    "resources": {
+      "eyebrow": "Parish resources",
+      "title": "Everything you need, in one place.",
+      "description": "View or download the Mass Schedule, St. Benedict Voice newsletter, Catechism Calendar and parish forms. All resources are maintained here on our own website.",
+      "items": [
+        {
+          "id": "mass-schedule",
+          "title": "Mass Schedule",
+          "category": "Worship",
+          "description": "Sunday Qurbana times, feast days and where to find the latest schedule.",
+          "updatedLabel": "Updated weekly",
+          "fileName": "mass-schedule.txt",
+          "viewLabel": "View schedule",
+          "downloadLabel": "Download",
+          "body": [
+            "St. Benedict Mission — Mass Schedule",
+            "Sunday: Malayalam Qurbana at 11:00 am, Syro-Malabar Rite.",
+            "Venue: Our Lady of the Rosary & St. Terese of Lisieux RC Church, 141 Parkfield Road, Saltley, Birmingham B8 3QU.",
+            "Additional car parking with separate entry and exit at St Saviours Road, B8 1EP, a two-minute walk from the church.",
+            "Feast-day and additional Mass times are published in the weekly St. Benedict Voice newsletter on this website."
+          ]
+        },
+        {
+          "id": "parish-newsletter",
+          "title": "Parish Newsletter",
+          "category": "St. Benedict Voice",
+          "description": "Weekly parish news, upcoming feasts, Mass times and ministry updates.",
+          "updatedLabel": "Published every Sunday",
+          "fileName": "parish-newsletter.txt",
+          "viewLabel": "Read newsletter",
+          "downloadLabel": "Download",
+          "body": [
+            "St. Benedict Voice — Parish Newsletter",
+            "St. Benedict Voice is published every Sunday for our parish family.",
+            "Each issue includes the Mass schedule, upcoming feasts, parish announcements and news from our church groups.",
+            "Read the current notes on this page or pick up a copy at church after Qurbana.",
+            "Items for the newsletter can be sent to the parish using the Contact page."
+          ]
+        },
+        {
+          "id": "catechism-calendar",
+          "title": "Catechism Calendar",
+          "category": "Faith formation",
+          "description": "The 2026–27 Catechism calendar and contact details for the head teacher.",
+          "updatedLabel": "2026–27 calendar",
+          "fileName": "catechism-calendar.txt",
+          "viewLabel": "View calendar",
+          "downloadLabel": "Download",
+          "body": [
+            "St. Benedict Mission — Catechism Calendar 2026–27",
+            "Catechism is the systematic teaching of the principles of the Christian faith, for young and old alike.",
+            "Catechism Head Teacher: Jini Baiju.",
+            "Catechism aims to deepen understanding of the faith, foster spiritual growth and equip believers to live out their Christian calling.",
+            "For enrolment questions and class times, please use the Contact page on this website."
+          ]
+        },
+        {
+          "id": "parish-forms",
+          "title": "Parish Forms",
+          "category": "Administration",
+          "description": "Registration, Gift Aid, private event booking and standing order forms.",
+          "updatedLabel": "Current editions",
+          "fileName": "parish-forms.txt",
+          "viewLabel": "View forms",
+          "downloadLabel": "Download",
+          "body": [
+            "St. Benedict Mission — Parish Forms",
+            "St Benedict Mission Member Registration Form",
+            "Gift Aid Declaration Form",
+            "Private Event Booking Form",
+            "Standing Order Form",
+            "To request a form, send a message through the Contact page or collect a copy at church."
+          ]
+        }
+      ],
+      "note": "These resources are maintained by St. Benedict Mission. Downloads are generated from the text displayed here, so they always match the current information on this website."
+    },
+    "safeguarding": {
+      "eyebrow": "Safeguarding",
+      "title": "A safe, welcoming and respectful parish.",
+      "intro": "The care, protection and wellbeing of children, young people and adults at risk are at the heart of our mission and parish life.",
+      "commitmentTitle": "Our commitment",
+      "commitment": [
+        "Our parish is committed to creating a safe, welcoming and respectful environment for everyone. Safeguarding is everyone's responsibility: every person is to be treated with dignity, respect and compassion, and concerns about abuse, neglect, exploitation or harm are to be listened to and acted on promptly.",
+        "Every person has inherent value and dignity because each is created in the image and likeness of God. Inspired by Christ's care for his little ones, we work so that our churches remain places of safety, welcome and trust.",
+        "Our parish follows the National Safeguarding Policy and procedures of the Catholic Safeguarding Standards Agency (CSSA) and works with the Catholic Syro-Malabar Eparchy of Great Britain. Abuse has no place in the Church."
+      ],
+      "reportTitle": "Report a safeguarding concern",
+      "reportSteps": [
+        "If there is no immediate danger, speak to a Parish Safeguarding Representative, the Mission Director or the Eparchial Safeguarding Team. You may also contact the police or the relevant local authority directly.",
+        "All allegations of abuse must be shared with statutory authorities, whether the event is recent or happened many years ago, and whether the person accused is living or deceased.",
+        "Do not investigate the concern yourself or approach the person accused. Listen carefully, record only what was said, and report without delay.",
+        "We cannot promise complete confidentiality. Information will be shared only with those who need it to protect people and follow the law."
+      ],
+      "representativeTitle": "Parish and eparchy contacts",
+      "representatives": [
+        {
+          "id": "mission-director",
+          "name": "Rev Fr Fanzwa Pathil",
+          "role": "Mission Director",
+          "email": "fanzwap@csmegb.net",
+          "phone": "0121 327 0585"
+        },
+        {
+          "id": "parish-representative",
+          "name": "Jobin George",
+          "role": "Parish Safeguarding Representative",
+          "email": "jobin.george@csmegb.net",
+          "phone": "07470 017 082"
+        },
+        {
+          "id": "eparchial-office",
+          "name": "Eparchial Safeguarding Office",
+          "role": "Monday–Friday, 8.30am–5pm",
+          "email": "safeguarding@csmegb.org",
+          "phone": "07882 546 372"
+        }
+      ],
+      "helplineTitle": "Helplines and support services",
+      "helplines": [
+        {
+          "id": "eparchy-emergency",
+          "title": "Eparchy Emergency",
+          "description": "Urgent help from the Eparchy outside normal office hours.",
+          "href": "tel:07882546372",
+          "label": "Call 07882 546 372"
+        },
+        {
+          "id": "safe-spaces",
+          "title": "Safe Spaces England and Wales",
+          "description": "Independent, confidential support for adults who have experienced abuse by someone in the Church. Monday–Friday 9am–9pm, Saturday 9am–1pm, Sunday 1pm–5pm.",
+          "href": "https://safespacesenglandandwales.org.uk/",
+          "label": "Visit Safe Spaces"
+        },
+        {
+          "id": "childline",
+          "title": "Childline",
+          "description": "Free, private support for children and young people under 19.",
+          "href": "tel:08001111",
+          "label": "Call 0800 1111"
+        },
+        {
+          "id": "nspcc",
+          "title": "NSPCC Helpline",
+          "description": "Advice for adults who are worried about a child.",
+          "href": "tel:08088005000",
+          "label": "Call 0808 800 5000"
+        },
+        {
+          "id": "birmingham-adults",
+          "title": "Birmingham Adult Social Care",
+          "description": "Concern about an adult with care and support needs. Office hours 0121 303 1234; out of hours 0121 675 4806.",
+          "href": "tel:01213031234",
+          "label": "Call 0121 303 1234"
+        },
+        {
+          "id": "birmingham-children",
+          "title": "Children's Advice and Support Service (CASS)",
+          "description": "Concern about a child. Office hours 0121 303 1888; out of hours 0121 675 4806.",
+          "href": "tel:01213031888",
+          "label": "Call 0121 303 1888"
+        }
+      ],
+      "policyTitle": "Policies and further guidance",
+      "policies": [
+        {
+          "id": "eparchy-safeguarding",
+          "title": "Eparchy of Great Britain — Safeguarding",
+          "description": "Eparchial contacts, commitments and safeguarding information.",
+          "href": "https://eparchyofgreatbritain.org/safeguarding/",
+          "label": "Read eparchy guidance"
+        },
+        {
+          "id": "cssa-policy",
+          "title": "CSSA — National Safeguarding Policy",
+          "description": "National policy for the Catholic Church in England and Wales.",
+          "href": "https://catholicsafeguarding.org.uk/resources/national-safeguarding-policy/",
+          "label": "Read national policy"
+        },
+        {
+          "id": "cssa-standards",
+          "title": "CSSA — The Eight National Safeguarding Standards",
+          "description": "The standards used to assess safeguarding practice.",
+          "href": "https://catholicsafeguarding.org.uk/resources/the-eight-national-safeguarding-standards/",
+          "label": "Read the standards"
+        },
+        {
+          "id": "cssa-parish-resources",
+          "title": "CSSA — Parish Resources",
+          "description": "Posters, guidance and resources for parish use.",
+          "href": "https://catholicsafeguarding.org.uk/resources/parish-resources/",
+          "label": "View parish resources"
+        }
+      ],
+      "emergencyNote": "If someone is in immediate danger, call 999. For non-emergency police matters call 101. Every concern will be listened to carefully, treated with sensitivity and respect, and acted on in accordance with national safeguarding procedures."
+    },
+    "contact": {
+      "eyebrow": "Get in touch",
+      "title": "We would love to hear from you.",
+      "description": "Find our address and mission director's contact details, see the map, or send us a message using the form below. Everything is here on our own website.",
+      "addressTitle": "Where to find us",
+      "addressLines": [
+        "St. Benedict Mission",
+        "Our Lady of the Rosary & St. Terese of Lisieux RC Church",
+        "141 Parkfield Road, Saltley",
+        "Birmingham, B8 3QU",
+        "United Kingdom"
+      ],
+      "mapEmbedSrc": "https://www.google.com/maps?q=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203QU&output=embed",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203QU",
+      "mapLabel": "Open in Google Maps",
+      "directorTitle": "Mission Director",
+      "director": {
+        "name": "Rev Fr Fanzwa Pathil",
+        "role": "Mission Director, St. Benedict Mission",
+        "email": "fanzwap@csmegb.net",
+        "phone": "0121 327 0585",
+        "mobile": "07470 017 082",
+        "fax": "0121 328 8148"
+      },
+      "practicalInfo": "Additional car parking is available with separate entry and exit at St Saviours Road, B8 1EP, a two-minute walk from the church.",
+      "formTitle": "Send us a message",
+      "form": {
+        "tabs": [
+          {
+            "id": "contact",
+            "label": "Contact"
+          },
+          {
+            "id": "prayer",
+            "label": "Prayer Request"
+          },
+          {
+            "id": "visit",
+            "label": "Plan a Visit"
+          }
+        ],
+        "nameLabel": "Your name",
+        "emailLabel": "Email address",
+        "phoneLabel": "Phone number",
+        "subjectLabel": "What is this about?",
+        "dateLabel": "Preferred date",
+        "serviceLabel": "Service",
+        "messageLabel": "Your message",
+        "prayerLabel": "Your prayer request",
+        "submitLabel": "Send message",
+        "successTitle": "Thank you — message received.",
+        "successMessage": "Your message has been saved. A member of our parish team will be in touch soon.",
+        "privacyNote": "Your details are used only to respond to your message and are never shared outside the parish.",
+        "sendAnotherLabel": "Send another",
+        "serviceOptions": [
+          "Sunday Qurbana, 11:00 am",
+          "Not sure yet"
+        ]
+      }
+    }
+  }
 }

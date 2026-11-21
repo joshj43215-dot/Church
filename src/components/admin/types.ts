@@ -1,5 +1,8 @@
 export type AdminPanel =
   | "pages"
+  | "resources"
+  | "safeguarding"
+  | "contact"
   | "styles"
   | "events"
   | "submissions"
