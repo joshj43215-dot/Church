@@ -38,7 +38,7 @@ export function GalleryPageContent() {
     setPopped(id); setTimeout(()=>setPopped(null), 450);
     if(!liked[id]){
       const r=(e.currentTarget as HTMLElement).getBoundingClientRect();
-      const colors=["#e8c96a","#e07a5f","#fff3c4","#7bb89a","#f2a65a"];
+      const colors=["#e8c96a","#e07a5f","#fff3c4","#d4b06a","#f2a65a"];
       for(let i=0;i<10;i++){const d=document.createElement('span'); d.className='confetti-piece'; const a=(Math.PI*2*i)/10; const dist=25+Math.random()*35; d.style.left=(r.left+r.width/2)+'px'; d.style.top=(r.top+r.height/2)+'px'; d.style.background=colors[i%colors.length]; d.style.setProperty('--cx',Math.cos(a)*dist+'px'); d.style.setProperty('--cy',Math.sin(a)*dist-20+'px'); document.body.appendChild(d); setTimeout(()=>d.remove(),950);}    }
   };
 
@@ -132,7 +132,7 @@ export function GalleryPageContent() {
               onClick={() => setSelectedYear("all")}
               className={`min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 selectedYear === "all"
-                  ? "text-white shadow-[0_12px_30px_-10px_rgba(20,59,45,0.55)] bg-[linear-gradient(135deg,#20604a_0%,#123b2c_100%)]"
+                  ? "text-white shadow-[0_10px_24px_-10px_rgba(40,32,24,0.35)] bg-[#5a452f]"
                   : "liquid-glass-surface glass-lift text-ink"
               }`}
             >
@@ -149,7 +149,7 @@ export function GalleryPageContent() {
                   onClick={() => setSelectedYear(year)}
                   className={`min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isActive
-                      ? "text-white shadow-[0_12px_30px_-10px_rgba(20,59,45,0.55)] bg-[linear-gradient(135deg,#20604a_0%,#123b2c_100%)]"
+                      ? "text-white shadow-[0_10px_24px_-10px_rgba(40,32,24,0.35)] bg-[#5a452f]"
                       : "liquid-glass-surface glass-lift text-ink"
                   }`}
                 >

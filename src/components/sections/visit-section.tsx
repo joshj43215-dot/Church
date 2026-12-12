@@ -132,7 +132,7 @@ export function VisitSection({
               </EditableZone>
               <div
                 className="absolute inset-0"
-                style={{ backgroundColor: "#3d342d" }}
+                style={{ backgroundImage: "linear-gradient(180deg,#3a2f1a 0%,#241c10 100%)" }}
               />
 
               <div className="relative z-10 grid h-full min-h-[420px] gap-10 p-8 text-white md:p-10 lg:grid-cols-2 lg:items-end">

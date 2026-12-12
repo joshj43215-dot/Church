@@ -67,5 +67,5 @@ export function getLiturgicalSeason(date = new Date()): LiturgicalSeason {
     return { name: "Easter Season", color: "#c9a24b", accent: "#ffd98a" };
   }
 
-  return { name: "Ordinary Time", color: "#2f7d5b", accent: "#8fd3b4" };
+  return { name: "Ordinary Time", color: "#564e61", accent: "#b1a0ba" };
 }

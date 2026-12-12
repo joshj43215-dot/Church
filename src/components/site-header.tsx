@@ -279,11 +279,11 @@ export function SiteHeader() {
               // dark mode never turns its text light-on-cream (unreadable).
               "--paper": "#fff8f1",
               "--ink": "#1f1a17",
-              "--muted": "#4f6158",
+              "--muted": "#6a625a",
               "--line": "#eadfd2",
               "--accent": "#ff5a3d",
               "--accent-dark": "#d9422b",
-              "--forest": "#2b2521",
+              "--forest": "#2a2116",
               "--cream": "#fff1e4",
             } as CSSProperties}
           >
