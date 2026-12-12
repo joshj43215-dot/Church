@@ -278,7 +278,7 @@ export function SiteHeader() {
               // The drawer is a fixed light sheet: pin the theme variables locally so
               // dark mode never turns its text light-on-cream (unreadable).
               "--paper": "#fff8f1",
-              "--ink": "#182820",
+              "--ink": "#1f1a17",
               "--muted": "#4f6158",
               "--line": "#eadfd2",
               "--accent": "#ff5a3d",
