@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { Cormorant_Garamond, DM_Sans, Fraunces, Sora } from "next/font/google";
 import { AccessibilityToolbar } from "@/components/ui/accessibility-toolbar";
@@ -142,6 +143,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             }}
           />
           {children}
+          <Analytics />
         </LanguageProvider>
       </body>
     </html>
