@@ -102,7 +102,7 @@ export function AccessibilityToolbar() {
   return (
     <div data-a11y-toolbar className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 print:hidden sm:bottom-5 sm:left-5">
       {open ? (
-        <div role="dialog" aria-modal="false" aria-labelledby="a11y-toolbar-title" className="mb-3 w-[min(84vw,19rem)] rounded-[1.5rem] border border-line bg-paper p-5 text-ink shadow-[0_24px_60px_rgba(20,14,6,0.5)]">
+        <div role="dialog" aria-modal="false" aria-labelledby="a11y-toolbar-title" className="mb-3 w-[min(84vw,19rem)] rounded-[1.5rem] border border-line bg-paper p-5 text-ink shadow-[0_24px_60px_rgba(40,2,12,0.5)]">
           <div className="flex items-center justify-between">
             <p id="a11y-toolbar-title" className="eyebrow text-accent-dark">Accessibility</p>
             <button
@@ -232,7 +232,7 @@ export function AccessibilityToolbar() {
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
         aria-label="Accessibility options"
-        className="liquid-glass-dark flex h-11 w-11 items-center justify-center rounded-full text-gold opacity-85 shadow-[0_10px_24px_rgba(20,14,6,0.45)] transition-all duration-300 hover:scale-105 hover:opacity-100 focus-visible:opacity-100 active:opacity-100 sm:h-12 sm:w-12 sm:shadow-[0_14px_34px_rgba(20,14,6,0.5)]"
+        className="liquid-glass-dark flex h-11 w-11 items-center justify-center rounded-full text-gold opacity-85 shadow-[0_10px_24px_rgba(40,2,12,0.45)] transition-all duration-300 hover:scale-105 hover:opacity-100 focus-visible:opacity-100 active:opacity-100 sm:h-12 sm:w-12 sm:shadow-[0_14px_34px_rgba(40,2,12,0.5)]"
       >
         {open ? (
           <X className="h-5 w-5" strokeWidth={1.8} />

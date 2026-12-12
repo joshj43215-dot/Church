@@ -173,7 +173,7 @@ export function HeroSection({
     <section
       id={section.id}
       style={sectionOverlayStyle(section.styles)}
-      className={`relative isolate h-auto min-h-[100svh] overflow-hidden bg-[#1b1805] md:min-h-[max(100svh,680px)] ${sectionSurfaceClass(section.styles)}`}
+      className={`relative isolate h-auto min-h-[100svh] overflow-hidden bg-[#1a0207] md:min-h-[max(100svh,680px)] ${sectionSurfaceClass(section.styles)}`}
     >
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
@@ -307,7 +307,7 @@ export function HeroSection({
               type="button"
               path={`${sectionPath}.data.primaryCta.label`}
               href={data.primaryCta.href}
-              className="site-button group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(180deg,#a8901a_0%,#7d6b07_45%,#615305_100%)] px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-[#fdf8e6] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_8px_20px_rgba(120,80,20,0.25)] transition-all duration-200 hover:brightness-105 sm:w-auto"
+              className="site-button group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(180deg,#a3344d_0%,#7d0a2a_45%,#61051f_100%)] px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-[#fbeee9] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_8px_20px_rgba(70,0,18,0.45)] transition-all duration-200 hover:brightness-105 sm:w-auto"
             >
               {language === "en"
                 ? data.primaryCta.label

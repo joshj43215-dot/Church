@@ -46,7 +46,7 @@ export function GalleryMarquee({ albums }: { albums: GalleryAlbum[] }) {
               href={album.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="duotone gallery-photo-bg group relative block aspect-[4/3] w-[72vw] max-w-[360px] shrink-0 overflow-hidden rounded-[1.75rem] shadow-[0_18px_40px_rgba(20,14,6,0.45)] ring-1 ring-white/40 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(20,14,6,0.55)] focus-visible:-translate-y-1.5 md:w-[360px]"
+              className="duotone gallery-photo-bg group relative block aspect-[4/3] w-[72vw] max-w-[360px] shrink-0 overflow-hidden rounded-[1.75rem] shadow-[0_18px_40px_rgba(40,2,12,0.45)] ring-1 ring-white/40 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(40,2,12,0.55)] focus-visible:-translate-y-1.5 md:w-[360px]"
             >
               <Image
                 src={album.image.src}

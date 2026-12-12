@@ -392,7 +392,7 @@ export function ContactPageContent() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#c9b45c] hover:text-[#fdf8e6] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbeee9] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                       {submitting ? (
                         "Sending…"
