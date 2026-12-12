@@ -97,7 +97,7 @@ export function VisitSection({
               (chip) => (
                 <span
                   key={chip}
-                  className="rounded-full border border-line bg-white/70 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
+                  className="rounded-full border border-line bg-white/10 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
                 >
                   {chip}
                 </span>
@@ -114,7 +114,7 @@ export function VisitSection({
 
         <div className="mt-10">
           <Reveal>
-            <div className="shine-card personality-card relative h-full min-h-[540px] overflow-hidden rounded-[1.75rem] bg-forest">
+            <div className="relative h-full min-h-[540px] overflow-hidden rounded-[1.75rem] bg-forest">
               <EditableZone
                 path={`${sectionPath}.data.image.src`}
                 type="image"
