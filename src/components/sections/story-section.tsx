@@ -77,7 +77,7 @@ export function StorySection({
               {data.values.map((value, index) => (
                 <Reveal key={value.id} delay={index * 90}>
                   <div className="liquid-glass-surface glass-lift h-full rounded-[1.5rem] p-6">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-accent/20 via-gold/25 to-teal/20 text-accent-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-[#efe6d8] text-accent-dark">
                       <Icon name={value.icon} className="h-5 w-5" />
                     </span>
                     <EditableText

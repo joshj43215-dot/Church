@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, DM_Sans, Fraunces, Sora } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import { AccessibilityToolbar } from "@/components/ui/accessibility-toolbar";
 import { RouteWash } from "@/components/ui/route-wash";
 import { GlassPointer } from "@/components/ui/glass-pointer";
@@ -12,25 +12,6 @@ import "./globals.css";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
   subsets: ["latin"],
   display: "swap",
 });
@@ -89,7 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${cormorant.variable} ${sora.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${dmSans.variable} h-full antialiased`}
     >
       <head>
         <style

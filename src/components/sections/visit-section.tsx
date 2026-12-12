@@ -132,10 +132,7 @@ export function VisitSection({
               </EditableZone>
               <div
                 className="absolute inset-0"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(720px 420px at 85% -10%, rgba(255,191,71,0.28) 0%, transparent 60%), radial-gradient(560px 380px at 0% 110%, rgba(46,196,182,0.18) 0%, transparent 60%), linear-gradient(160deg, rgba(29,92,67,0.96) 0%, rgba(18,64,46,0.97) 45%, rgba(10,32,23,0.99) 100%)",
-                }}
+                style={{ backgroundColor: "#1f4a37" }}
               />
 
               <div className="relative z-10 grid h-full min-h-[420px] gap-10 p-8 text-white md:p-10 lg:grid-cols-2 lg:items-end">
@@ -210,7 +207,7 @@ export function VisitSection({
         <Reveal delay={80}>
           <div className="warm-card mt-8 flex flex-col gap-5 rounded-[1.5rem] p-6 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent/20 to-gold/25 text-accent-dark">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#efe6d8] text-accent-dark">
                 <HeartHandshake className="h-5 w-5" strokeWidth={1.6} />
               </span>
               <div>

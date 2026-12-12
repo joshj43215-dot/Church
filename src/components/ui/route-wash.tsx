@@ -62,7 +62,7 @@ export function RouteWash() {
     <div
       key={run}
       aria-hidden
-      className="route-wash pointer-events-none fixed inset-0 z-[45] bg-gradient-to-br from-gold/25 via-accent/15 to-teal/20"
+      className="route-wash pointer-events-none fixed inset-0 z-[45] bg-[#f6efe3]/70"
     />
   );
 }

@@ -57,7 +57,7 @@ export function GalleryMarquee({ albums }: { albums: GalleryAlbum[] }) {
                 quality={65}
                 className="object-cover object-[center_30%]"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-forest/85 via-forest/15 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
+              <span className="absolute inset-0 bg-black/25 transition-opacity duration-300 group-hover:bg-black/35" />
               <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 transition-all duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">
                 <span className="min-w-0 flex-1 line-clamp-2 font-serif text-xl leading-tight text-white">
                   {album.title}

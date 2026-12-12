@@ -32,7 +32,7 @@ export function MissionTimeline() {
         </div>
 
         <div className="relative mt-10 grid gap-5 sm:mt-14 sm:gap-8 md:grid-cols-3">
-          <div className="absolute inset-x-0 top-6 hidden h-px bg-gradient-to-r from-transparent via-forest/25 to-transparent md:block" />
+          <div className="absolute inset-x-0 top-6 hidden h-px bg-forest/15 md:block" />
           {history.map((item, index) => (
             <Reveal key={item.id} delay={index * 120}>
               <div className="liquid-glass-surface glass-lift relative h-full rounded-[1.25rem] p-5 sm:rounded-[1.5rem] sm:p-6">

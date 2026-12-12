@@ -87,7 +87,7 @@ export function EventsSection({
                       />
                     </div>
                   </EditableZone>
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest/25 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-black/10" />
                   <EditableText
                     as="span"
                     path={`${sectionPath}.data.events.${index}.date`}
