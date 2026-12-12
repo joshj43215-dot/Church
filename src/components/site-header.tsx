@@ -283,7 +283,7 @@ export function SiteHeader() {
               "--line": "#eadfd2",
               "--accent": "#ff5a3d",
               "--accent-dark": "#d9422b",
-              "--forest": "#143b2d",
+              "--forest": "#2b2521",
               "--cream": "#fff1e4",
             } as CSSProperties}
           >

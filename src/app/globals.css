@@ -5,15 +5,15 @@
 :root {
   --paper: #fff8f1;
   --white: #ffffff;
-  --ink: #182820;
-  --muted: #3f5248;
+  --ink: #1f1a17;
+  --muted: #5a524a;
   --line: #eadfd2;
   --accent: #ff5a3d;
   --accent-dark: #d9422b;
-  --forest: #143b2d;
-  --forest-soft: #1f5642;
+  --forest: #2b2521;
+  --forest-soft: #3d342d;
   --cream: #fff1e4;
-  --overlay: rgba(16, 44, 33, 0.46);
+  --overlay: rgba(30, 24, 20, 0.46);
   --gold: #ffbf47;
   --rose: #ffd7cc;
   --teal: #2ec4b6;
@@ -25,7 +25,7 @@
   --glass-bg-strong: rgba(255, 255, 255, 0.56);
   --glass-border: rgba(255, 255, 255, 0.45);
   --glass-highlight: rgba(255, 255, 255, 0.55);
-  --glass-shadow: 0 12px 32px -8px rgba(10, 30, 22, 0.2), 0 1px 2px rgba(0,0,0,0.04);
+  --glass-shadow: 0 12px 32px -8px rgba(30, 24, 20, 0.18), 0 1px 2px rgba(0,0,0,0.04);
   --radius-card: 24px;
   --radius-control: 14px;
   --radius-pill: 999px;
@@ -40,15 +40,15 @@
 
 html.dark .site-theme-root {
   --paper: #121815 !important;
-  --ink: #f3efe8 !important;
-  --muted: #b8c5bc !important;
-  --line: #31403a !important;
+  --ink: #f3efe6 !important;
+  --muted: #c9beb0 !important;
+  --line: #3a322c !important;
   --accent: #ff7a62 !important;
   --accent-dark: #ff9a86 !important;
-  --forest: #0f2a21 !important;
-  --forest-soft: #1d4638 !important;
-  --cream: #1b2622 !important;
-  --overlay: rgba(6, 14, 11, 0.62) !important;
+  --forest: #1a1714 !important;
+  --forest-soft: #2a2420 !important;
+  --cream: #1b1815 !important;
+  --overlay: rgba(10, 8, 6, 0.62) !important;
 }
 
 html.dark {
@@ -276,14 +276,14 @@ section[id] {
   position: relative;
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid rgba(31, 42, 36, 0.1);
+  border: 1px solid rgba(42, 36, 30, 0.1);
   box-shadow: none;
 }
 
 .liquid-glass-dark {
   position: relative;
   overflow: hidden;
-  background: #1f3a2f;
+  background: #2b2521;
   border: 1px solid rgba(255,255,255,0.12);
   color: #fff;
   box-shadow: none;
@@ -311,8 +311,8 @@ section[id] {
     inset 1px 0 0 0 rgba(255, 255, 255, 0.42),
     inset -1px 0 0 0 rgba(255, 255, 255, 0.42),
     inset 0 0 26px rgba(255, 255, 255, 0.14),
-    0 34px 80px rgba(20, 59, 45, 0.16),
-    0 8px 20px rgba(20, 59, 45, 0.08);
+    0 34px 80px rgba(40, 32, 24, 0.16),
+    0 8px 20px rgba(40, 32, 24, 0.08);
 }
 
 .ambient-glow {
@@ -408,7 +408,7 @@ section[id] {
 
 .personality-card:hover {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
-  box-shadow: 0 28px 60px rgba(20, 59, 45, 0.16);
+  box-shadow: 0 28px 60px rgba(40, 32, 24, 0.16);
   border-color: rgba(255, 191, 71, 0.45);
 }
 
@@ -698,7 +698,7 @@ html.dark .gallery-photo-bg {
     inset 0 -1px 0 0 rgba(255, 255, 255, 0.3),
     inset 0 0 18px rgba(255, 255, 255, 0.14),
     0 12px 32px -8px rgba(28, 25, 23, 0.12),
-    0 2px 8px rgba(20, 59, 45, 0.05);
+    0 2px 8px rgba(40, 32, 24, 0.05);
   backdrop-filter: blur(26px) saturate(190%) brightness(1.07);
  
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
@@ -709,7 +709,7 @@ html.dark .gallery-photo-bg {
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
     0 18px 42px rgba(28, 25, 23, 0.1),
-    0 6px 16px rgba(20, 59, 45, 0.07);
+    0 6px 16px rgba(40, 32, 24, 0.07);
   border-color: rgba(255, 191, 71, 0.45);
 }
 
@@ -780,13 +780,13 @@ html.reduce-transparency .liquid-glass-surface {
   background-color: var(--paper) !important;
   background-image: none !important;
   border-color: var(--line) !important;
-  box-shadow: 0 12px 30px rgba(20, 59, 45, 0.1) !important;
+  box-shadow: 0 12px 30px rgba(40, 32, 24, 0.1) !important;
   backdrop-filter: none !important;
  
 }
 
 html.reduce-transparency .liquid-glass-dark {
-  background-color: rgba(20, 59, 45, 0.92) !important;
+  background-color: rgba(40, 32, 24, 0.92) !important;
   background-image: none !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 12px 30px rgba(8, 24, 18, 0.18) !important;
@@ -821,7 +821,7 @@ html.dark .liquid-glass-surface {
     inset -1px 0 0 0 rgba(255, 255, 255, 0.18),
     inset 0 0 20px rgba(255, 255, 255, 0.05),
     0 22px 54px rgba(0, 0, 0, 0.34),
-    0 4px 12px rgba(10, 30, 22, 0.2);
+    0 4px 12px rgba(30, 24, 20, 0.2);
 }
 html.dark .warm-card {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(24, 35, 31, 0.20) 52%, rgba(255, 255, 255, 0.02) 100%);
@@ -1225,16 +1225,16 @@ img, video, iframe { max-width: 100%; }
 
 /* polish rules */
 :focus-visible {
-  outline: 2px solid #1f5a45;
+  outline: 2px solid #5a452f;
   outline-offset: 3px;
 }
 ::selection {
-  background: #d8eadf;
-  color: #142a22;
+  background: #efe6d8;
+  color: #1f1a17;
 }
 html.dark ::selection {
-  background: #2f5a46;
-  color: #f3efe8;
+  background: #5a452f;
+  color: #f3efe6;
 }
 code, pre, kbd, samp {
   font-variant-numeric: slashed-zero tabular-nums;
