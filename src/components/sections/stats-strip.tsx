@@ -80,7 +80,7 @@ export function StatsStrip({ groupsCount }: { groupsCount: number }) {
   }, [stats, hasAnimated]);
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#3a2f1a_0%,#241c10_100%)] text-white">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#615305_0%,#3a3103_100%)] text-white">
       <div className="location-pattern absolute inset-0 opacity-25" />
 
 <div className="relative mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 md:px-10 md:py-16">

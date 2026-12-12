@@ -3,19 +3,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #1e1912;
+  --paper: #1b1805;
   --white: #ffffff;
   --ink: #f5ecd8;
   --muted: #d2c6ae;
-  --line: #4a3f2c;
-  --accent: #b98a33;
-  --accent-dark: #e2c184;
-  --forest: #2a2116;
-  --forest-soft: #3b2f1d;
-  --cream: #2a2318;
-  --overlay: rgba(35, 28, 18, 0.46);
-  --gold: #e8c678;
-  --rose: #e6cfa8;
+  --line: #4a3f04;
+  --accent: #a8901a;
+  --accent-dark: #d8c37a;
+  --forest: #615305;
+  --forest-soft: #7d6b07;
+  --cream: #2e2808;
+  --overlay: rgba(30, 26, 6, 0.5);
+  --gold: #c9b45c;
+  --rose: #d8c37a;
   --teal: #c9a86a;
   --violet: #d8c08a;
   /* Apple-like Liquid Glass tokens */
@@ -39,30 +39,30 @@
 }
 
 html.dark .site-theme-root {
-  --paper: #121815 !important;
-  --ink: #f3efe6 !important;
-  --muted: #c9beb0 !important;
-  --line: #3a322c !important;
-  --accent: #b98a33 !important;
-  --accent-dark: #e2c184 !important;
-  --forest: #1c1812 !important;
-  --forest-soft: #2a241a !important;
-  --cream: #1b1815 !important;
+  --paper: #17140a !important;
+  --ink: #f6f0da !important;
+  --muted: #d6cba6 !important;
+  --line: #4a4204 !important;
+  --accent: #a8901a !important;
+  --accent-dark: #d8c37a !important;
+  --forest: #615305 !important;
+  --forest-soft: #7d6b07 !important;
+  --cream: #1f1a06 !important;
   --overlay: rgba(10, 8, 6, 0.62) !important;
 }
 
 html.dark {
-  --paper: #12100e;
-  --ink: #f6efe6;
-  --muted: #c9beb0;
-  --line: #3a322c;
-  --accent: #b98a33;
-  --accent-dark: #e2c184;
-  --forest: #1c1812;
-  --forest-soft: #2a241a;
-  --cream: #1b1815;
+  --paper: #17140a;
+  --ink: #f6f0da;
+  --muted: #d6cba6;
+  --line: #4a4204;
+  --accent: #a8901a;
+  --accent-dark: #d8c37a;
+  --forest: #615305;
+  --forest-soft: #7d6b07;
+  --cream: #1f1a06;
   --overlay: rgba(10, 8, 6, 0.62);
-  --gold: #e8c678;
+  --gold: #c9b45c;
   --rose: #5a3a36;
   --teal: #ab9bcb;
   --violet: #b0a0ff;
@@ -141,7 +141,7 @@ button:not(:disabled):active, [role="button"]:not([aria-disabled="true"]):active
 
 
 body {
-  background: #1e1912;
+  background: #1b1805;
   color: #f5ecd8;
   font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   font-weight: 500;
@@ -154,7 +154,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 html.dark body {
-  background: #121815;
+  background: #17140a;
   color: #ece7df;
 }
 
@@ -289,7 +289,7 @@ section[id] {
 .liquid-glass-dark {
   position: relative;
   overflow: hidden;
-  background: #2a2116;
+  background: #3f3603;
   border: 1px solid rgba(255,255,255,0.12);
   color: #fff;
   box-shadow: none;
@@ -696,7 +696,7 @@ html.dark .gallery-photo-bg {
 }
 
 .warm-card {
-  background: #2a2318;
+  background: #2e2808;
   border: 1px solid rgba(232, 198, 120, 0.18);
   box-shadow: none;
 }
@@ -1199,16 +1199,16 @@ img, video, iframe { max-width: 100%; }
 
 /* polish rules */
 :focus-visible {
-  outline: 2px solid #e2c184;
+  outline: 2px solid #d8c37a;
   outline-offset: 3px;
 }
 ::selection {
-  background: #8a6a32;
+  background: #c9b45c;
   color: #f7ecd6;
 }
 html.dark ::selection {
-  background: #8a6a32;
-  color: #f3efe6;
+  background: #c9b45c;
+  color: #f6f0da;
 }
 code, pre, kbd, samp {
   font-variant-numeric: slashed-zero tabular-nums;
