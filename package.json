@@ -4,9 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/backup-build.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:translations": "node scripts/sync-translations.mjs",
+    "backup:build": "node scripts/backup-build.mjs",
+    "restore:build": "node scripts/restore-build.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

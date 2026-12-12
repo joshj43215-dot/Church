@@ -11,7 +11,7 @@ export function SafeguardingPageContent() {
   const data = content.pages.safeguarding;
 
   return (
-    <main className="flex-1">
+    <main id="main-content" className="flex-1">
       <PageHero
         eyebrow={data.eyebrow}
         title={data.title}
@@ -21,8 +21,8 @@ export function SafeguardingPageContent() {
         descriptionPath="pages.safeguarding.intro"
       />
 
-      <section className="section-pad bg-white">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+      <section className="section-pad relative overflow-hidden bg-white">
+        <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow flex items-center gap-3 text-accent-dark">
               <span className="h-px w-8 bg-accent" />
@@ -48,8 +48,8 @@ export function SafeguardingPageContent() {
         </div>
       </section>
 
-      <section className="section-pad bg-cream">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+      <section className="section-pad relative overflow-hidden bg-cream">
+        <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow flex items-center gap-3 text-accent-dark">
               <span className="h-px w-8 bg-accent" />
@@ -74,8 +74,35 @@ export function SafeguardingPageContent() {
         </div>
       </section>
 
-      <section className="section-pad bg-paper">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+      <section className="section-pad relative overflow-hidden bg-white">
+        <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+          <Reveal>
+            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+              <span className="h-px w-8 bg-accent" />
+              {data.supportTitle}
+            </p>
+            <ShieldCheck className="mt-10 h-10 w-10 text-accent" strokeWidth={1.3} />
+          </Reveal>
+          <div>
+            <Reveal>
+              <p className="mb-6 text-[1.02rem] leading-8 text-muted">{data.supportIntro}</p>
+            </Reveal>
+            <ul className="space-y-3">
+              {data.supportPoints.map((point, index) => (
+                <Reveal key={index} delay={index * 60}>
+                  <li className="flex gap-4 text-[1rem] leading-8 text-muted">
+                    <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span>{point}</span>
+                  </li>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad relative overflow-hidden bg-paper">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
             <p className="eyebrow text-accent-dark">
               <EditableText
@@ -83,7 +110,7 @@ export function SafeguardingPageContent() {
                 value={data.representativeTitle}
               />
             </p>
-            <h2 className="mt-5 font-serif text-[clamp(2.4rem,4.4vw,4rem)] font-light leading-none text-ink">
+            <h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-light leading-none text-ink">
               People you can talk to.
             </h2>
           </Reveal>
@@ -91,7 +118,7 @@ export function SafeguardingPageContent() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {data.representatives.map((person, index) => (
               <Reveal key={person.id} delay={index * 90}>
-                <article className="h-full rounded-[var(--radius-card)] bg-forest p-7 text-white">
+                <article className="h-full liquid-glass-dark rounded-[var(--radius-card)] p-7 text-white" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 67, 0.97) 0%, rgba(12, 36, 26, 0.99) 100%)" }}>
                   <EditableText
                     as="p"
                     path={`pages.safeguarding.representatives.${index}.role`}
@@ -130,8 +157,37 @@ export function SafeguardingPageContent() {
         </div>
       </section>
 
-      <section className="section-pad bg-white">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+      <section className="section-pad relative overflow-hidden bg-cream">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
+          <div className="grid gap-8 md:grid-cols-2">
+            {data.extraSections.map((block, index) => (
+              <Reveal key={block.id} delay={(index % 2) * 90}>
+                <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-8">
+                  <h2 className="font-serif text-[1.9rem] leading-none text-ink">{block.title}</h2>
+                  {block.paragraphs.map((paragraph, pIndex) => (
+                    <p key={pIndex} className="mt-4 text-sm leading-7 text-muted">
+                      {paragraph}
+                    </p>
+                  ))}
+                  {block.bullets.length > 0 ? (
+                    <ul className="mt-5 space-y-2">
+                      {block.bullets.map((bullet, bIndex) => (
+                        <li key={bIndex} className="flex gap-3 text-sm leading-7 text-muted">
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad relative overflow-hidden bg-white">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
             <p className="eyebrow text-accent-dark">
               <EditableText path="pages.safeguarding.helplineTitle" value={data.helplineTitle} />
@@ -140,7 +196,7 @@ export function SafeguardingPageContent() {
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {data.helplines.map((item, index) => (
               <Reveal key={item.id} delay={index * 70}>
-                <article className="flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-paper p-6">
+                <article className="flex h-full flex-col liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-6">
                   <EditableText
                     as="h3"
                     path={`pages.safeguarding.helplines.${index}.title`}
@@ -173,7 +229,7 @@ export function SafeguardingPageContent() {
       </section>
 
       <section className="section-pad bg-forest text-white">
-        <div className="mx-auto grid max-w-[1440px] gap-12 px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <Reveal>
               <p className="eyebrow text-accent">

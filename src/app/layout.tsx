@@ -1,10 +1,16 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Fraunces, Sora } from "next/font/google";
+import { AccessibilityToolbar } from "@/components/ui/accessibility-toolbar";
+import { RouteWash } from "@/components/ui/route-wash";
+import { GlassPointer } from "@/components/ui/glass-pointer";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { FirstLoadIntro } from "@/components/ui/first-load-intro";
+import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -12,23 +18,132 @@ const inter = Inter({
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const siteTitle = "St. Benedict Mission | Malayalam Qurbana in Birmingham";
+const siteDescription =
+  "St. Benedict Mission is a Syro-Malabar Catholic mission in Saltley, Birmingham, with Malayalam Qurbana every Sunday at 11:00 am.";
+
 export const metadata: Metadata = {
-  title: "St. Benedict Mission | Malayalam Qurbana in Birmingham",
-  description:
-    "St. Benedict Mission is a Syro-Malabar Catholic mission in Saltley, Birmingham, with Malayalam Qurbana every Sunday at 11:00 am.",
+  metadataBase: new URL("https://stbenedictmission.org"),
+  title: siteTitle,
+  description: siteDescription,
+  applicationName: "St. Benedict Mission",
+  keywords: ["St. Benedict Mission", "Syro-Malabar Catholic", "Malayalam Qurbana", "Saltley", "Birmingham"],
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "St. Benedict",
+    statusBarStyle: "black-translucent",
+  },
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: "website",
+    url: "/",
+    siteName: "St. Benedict Mission",
+    images: [
+      {
+        url: "/images/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "St. Benedict Mission, Saltley, Birmingham",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/images/og.jpg"],
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fff8f1" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${dmSans.variable} ${cormorant.variable} ${sora.variable} ${fraunces.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <head>
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              "@media (max-width:767px),(max-width:1024px) and (max-height:540px){html{scrollbar-width:none}*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}}",
+          }}
+        />
+        <link rel="preconnect" href="https://impro.usercontent.one" crossOrigin="" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(()=>{try{document.documentElement.classList.add('js');document.documentElement.classList.remove('dark');document.documentElement.dataset.theme='light';}catch(e){document.documentElement.classList.add('js');}})();`,
+          }}
+        />
+      </head>
+      <body className="min-h-full">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          <span className="skip-en">Skip to main content</span>
+          <span className="skip-ml">പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക</span>
+        </a>
+        <LanguageProvider>
+          <FirstLoadIntro />
+          <GlassPointer />
+          <ScrollProgress />
+          <RouteWash />
+          <div className="grain-overlay" aria-hidden />
+          <AccessibilityToolbar />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Church",
+                name: "St. Benedict Mission",
+                description: siteDescription,
+                url: "https://stbenedictmission.org/",
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "141 Parkfield Road, Saltley",
+                  addressLocality: "Birmingham",
+                  postalCode: "B8 3BB",
+                  addressCountry: "GB",
+                },
+                sameAs: [
+                  "https://www.instagram.com/saltleymission",
+                  "https://www.facebook.com/profile.php?id=100080294977617",
+                ],
+              }),
+            }}
+          />
+          {children}
+        </LanguageProvider>
+      </body>
     </html>
   );
 }

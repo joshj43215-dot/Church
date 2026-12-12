@@ -37,7 +37,7 @@ export function ResourcesPageContent() {
   const [expanded, setExpanded] = useState<string | null>(data.items[0]?.id ?? null);
 
   return (
-    <main className="flex-1">
+    <main id="main-content" className="flex-1">
       <PageHero
         eyebrow={data.eyebrow}
         title={data.title}
@@ -47,15 +47,15 @@ export function ResourcesPageContent() {
         descriptionPath="pages.resources.description"
       />
 
-      <section className="section-pad relative bg-paper">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+      <section className="section-pad relative overflow-hidden bg-paper">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <div className="grid gap-8 md:grid-cols-2">
             {data.items.map((item, index) => {
               const isOpen = expanded === item.id;
 
               return (
                 <Reveal key={item.id} delay={index * 90}>
-                  <article className="h-full rounded-[var(--radius-card)] border border-line bg-white p-7 shadow-[0_18px_45px_rgba(29,42,36,0.05)] md:p-9">
+                  <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-7 shadow-[0_18px_45px_rgba(29,42,36,0.05)] md:p-9">
                     <div className="flex items-start justify-between gap-4">
                       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-cream text-accent-dark">
                         <FileText className="h-5 w-5" strokeWidth={1.6} />
@@ -77,7 +77,7 @@ export function ResourcesPageContent() {
                       as="h2"
                       path={`pages.resources.items.${index}.title`}
                       value={item.title}
-                      className="mt-4 font-serif text-[2.6rem] leading-none text-ink"
+                      className="mt-4 font-serif text-[1.9rem] leading-tight text-ink sm:text-[2.6rem] sm:leading-none"
                     />
                     <EditableText
                       as="p"

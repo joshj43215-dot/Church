@@ -55,7 +55,7 @@ const fontPairings = [
     name: "Cormorant + Inter",
     pairing: "Cormorant Garamond + Inter",
     serif: "var(--font-cormorant), Georgia, 'Times New Roman', serif",
-    sans: "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
+    sans: "var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif",
   },
   {
     name: "Editorial Serif",
@@ -847,7 +847,7 @@ export function AIPanel({
             Free Gemini tier
           </div>
           <p className="mt-2 text-xs leading-5 text-muted">
-            Your key stays in this browser session and is sent only to your own /api/ai route.
+            Your key stays in this browser session and is sent only to your own /api/ai and save routes.
           </p>
           <button
             type="button"
@@ -860,7 +860,11 @@ export function AIPanel({
             <input
               type="password"
               value={apiKey}
-              onChange={(event) => setApiKey(event.target.value)}
+              onChange={(event) => {
+                const nextApiKey = event.target.value.trim();
+                setApiKey(nextApiKey);
+                window.sessionStorage.setItem("gemini_api_key", nextApiKey);
+              }}
               placeholder="Paste Gemini API key"
               className="mt-3 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none focus:border-accent"
             />

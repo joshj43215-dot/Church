@@ -12,9 +12,13 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
-import { siteContent as defaultContent } from "@/content";
+import defaultContentJson from "@/content/site-content.json";
 import type { SiteContent, SiteSection, ThemeConfig } from "@/content/types";
+import { useLanguage } from "@/lib/i18n";
+import { localizeContent } from "@/lib/localize-content";
 import { setByPath } from "@/lib/paths";
+
+const defaultContent = defaultContentJson as SiteContent;
 
 interface SiteContentContextValue {
   content: SiteContent;
@@ -25,7 +29,7 @@ interface SiteContentContextValue {
   resetContent: () => void;
 }
 
-const SiteContentContext = createContext<SiteContentContextValue | null>(null);
+export const SiteContentContext = createContext<SiteContentContextValue | null>(null);
 
 function themeToCssVars(theme: ThemeConfig): CSSProperties {
   return {
@@ -61,14 +65,21 @@ export function SiteProvider({
   initialContent = defaultContent,
   content: controlledContent,
   onContentChange,
+  translate = true,
 }: {
   children: ReactNode;
   initialContent?: SiteContent;
   content?: SiteContent;
   onContentChange?: Dispatch<SetStateAction<SiteContent>>;
+  translate?: boolean;
 }) {
   const [internalContent, setInternalContent] = useState<SiteContent>(initialContent);
+  const { language, setTranslations } = useLanguage();
   const content = controlledContent ?? internalContent;
+  const displayContent = useMemo(() => {
+    if (!translate || language === "en") return content;
+    return localizeContent(content, language, content.translations ?? {});
+  }, [content, language, translate]);
 
   const setContent = useCallback<Dispatch<SetStateAction<SiteContent>>>(
     (update) => {
@@ -76,7 +87,6 @@ export function SiteProvider({
         onContentChange(update);
         return;
       }
-
       setInternalContent(update);
     },
     [onContentChange],
@@ -85,6 +95,10 @@ export function SiteProvider({
   useEffect(() => {
     document.documentElement.style.fontSize = `${content.theme.typography.baseSize}px`;
   }, [content.theme.typography.baseSize]);
+
+  useEffect(() => {
+    if (content.translations) setTranslations(content.translations);
+  }, [content.translations, setTranslations]);
 
   const updateSection = useCallback((id: string, patch: Partial<SiteSection>) => {
     setContent((current) => ({
@@ -117,14 +131,21 @@ export function SiteProvider({
   }, [initialContent, setContent]);
 
   const value = useMemo<SiteContentContextValue>(
-    () => ({ content, setContent, updateSection, updatePath, updateTheme, resetContent }),
-    [content, setContent, updateSection, updatePath, updateTheme, resetContent],
+    () => ({
+      content: displayContent,
+      setContent,
+      updateSection,
+      updatePath,
+      updateTheme,
+      resetContent,
+    }),
+    [displayContent, setContent, updateSection, updatePath, updateTheme, resetContent],
   );
 
   return (
     <SiteContentContext.Provider value={value}>
       <div
-        className={`min-h-screen bg-paper font-sans text-ink antialiased ${content.theme.buttons.style === "outline" ? "theme-button-outline" : ""}`}
+        className={`site-theme-root min-h-screen bg-paper font-sans text-ink antialiased ${content.theme.buttons.style === "outline" ? "theme-button-outline" : ""}`}
         style={themeToCssVars(content.theme)}
       >
         {children}

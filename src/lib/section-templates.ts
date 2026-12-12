@@ -34,8 +34,8 @@ export function createSection(type: SiteSection["type"]): SiteSection {
           image: { src: "/images/hero-church.jpg", alt: "Church building" },
           primaryCta: { label: "Get started", href: "#visit" },
           meta: [
-            { label: "When", value: "[YOUR SERVICE TIMES]" },
-            { label: "Where", value: "[YOUR TOWN/ADDRESS]" },
+            { label: "When", value: "Sunday · 11:00 am" },
+            { label: "Where", value: "141 Parkfield Road, Saltley, Birmingham B8 3BB" },
           ],
         },
       };
@@ -55,14 +55,15 @@ export function createSection(type: SiteSection["type"]): SiteSection {
             {
               id: uid("service"),
               day: "Sunday",
-              time: "[YOUR SERVICE TIMES]",
+              time: "Sunday · 11:00 am",
               note: "Main gathering",
             },
           ],
           location: {
-            name: "[YOUR CHURCH NAME]",
-            addressLines: ["[YOUR TOWN/ADDRESS]"],
-            mapUrl: "https://www.google.com/maps/search/?api=1&query=%5BYOUR%20TOWN%2FADDRESS%5D",
+            name: "St. Benedict Mission",
+            addressLines: ["141 Parkfield Road, Saltley, Birmingham B8 3BB"],
+            mapUrl:
+              "https://www.google.com/maps/search/?api=1&query=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203BB",
             mapLabel: "Get directions",
             locationLabel: "Our location",
             accessibilityLabel: "Accessibility",
@@ -80,7 +81,7 @@ export function createSection(type: SiteSection["type"]): SiteSection {
         styles: { ...defaultStyles, colorTheme: "white" },
         data: {
           eyebrow: "Our story",
-          title: "A family, not a institution.",
+          title: "A family, not an institution.",
           mission: "We exist to help people find and follow Jesus together.",
           missionLabel: "Our mission",
           leadershipLabel: "Leadership",
@@ -150,7 +151,7 @@ export function createSection(type: SiteSection["type"]): SiteSection {
             videoId: "dQw4w9WgXcQ",
             title: "Featured message",
             series: "New series",
-            speaker: "[YOUR CHURCH NAME]",
+            speaker: "St. Benedict Mission",
             date: "Sunday",
             scripture: "Add a scripture reference",
             description: "Add a short summary of the message.",
@@ -186,17 +187,17 @@ export function createSection(type: SiteSection["type"]): SiteSection {
           visitLabel: "Visit us",
           visitTitle: "We saved you a seat.",
           contact: {
-            addressLines: ["[YOUR TOWN/ADDRESS]"],
-            serviceTimes: "[YOUR SERVICE TIMES]",
-            email: "hello@example.com",
-            phone: "+1 (555) 000-0000",
+            addressLines: ["141 Parkfield Road, Saltley, Birmingham B8 3BB"],
+            serviceTimes: "Sunday · 11:00 am",
+            email: "fanzwap@csmegb.net",
+            phone: "0121 327 0585",
           },
           form: {
             tabs: [
               { id: "visit", label: "Plan a visit" },
               { id: "prayer", label: "Request prayer" },
             ],
-            serviceOptions: ["[YOUR SERVICE TIMES]", "Not sure yet"],
+            serviceOptions: ["Sunday · 11:00 am", "Not sure yet"],
             submitLabel: "Send request",
             successTitle: "Message received.",
             successMessage: "Thank you. We will be in touch soon.",

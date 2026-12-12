@@ -106,7 +106,7 @@ export function EditableZone({
       className: `${className} ${isEditable ? "editor-block" : ""} ${selected ? "is-selected" : ""}`.trim(),
       "data-edit-path": isEditable ? path : undefined,
       "data-block-type": isEditable ? type : undefined,
-      type: buttonType,
+      type: buttonType ?? props.type,
       onClick: handleClick,
     },
     children,

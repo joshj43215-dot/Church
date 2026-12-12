@@ -101,15 +101,20 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
       setSaveState("saving");
 
       try {
+        const apiKey = window.sessionStorage.getItem("gemini_api_key") ?? undefined;
         const response = await fetch("/api/site-content", {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(nextContent),
+          body: JSON.stringify({ ...nextContent, apiKey }),
         });
 
         if (!response.ok) throw new Error("Save failed");
 
-        setSavedContent(nextContent);
+        const result = (await response.json()) as { content?: SiteContent };
+        const syncedContent = result.content ?? nextContent;
+
+        setContent(syncedContent);
+        setSavedContent(syncedContent);
         setSaveState("saved");
         window.setTimeout(() => setSaveState("idle"), 2400);
       } catch {
@@ -388,7 +393,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
             device === "mobile" ? "device-mobile" : "device-desktop"
           } ${mode === "edit" ? "mode-edit" : ""}`}
         >
-          <SiteProvider content={content} onContentChange={setContent as Dispatch<SetStateAction<SiteContent>>}>
+          <SiteProvider content={content} onContentChange={setContent as Dispatch<SetStateAction<SiteContent>>} translate={false}>
             <EditorProvider value={editorValue}>
               <div
                 className={

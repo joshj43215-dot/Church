@@ -7,16 +7,34 @@ import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
 import type { ContactFormData } from "@/content/types";
 import { PageHero } from "@/components/pages/page-hero";
+import { useLanguage } from "@/lib/i18n";
+import { CarParkVisual } from "@/components/ui/car-park-visual";
 
 const fieldClass =
-  "w-full rounded-[var(--radius-card)] border border-line bg-paper px-4 py-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-accent focus:ring-1 focus:ring-accent";
+  "glass-input w-full rounded-[1rem] px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/55";
 
 const labelClass = "mb-2 block text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-muted";
 
 type TabId = ContactFormData["tabs"][number]["id"];
 
+function burstConfetti(x=window.innerWidth/2, y=window.innerHeight/2){
+  const colors=["#e8c96a","#5a8f72","#f2a65a","#fff3c4","#7bb89a","#e07a5f"];
+  for(let i=0;i<18;i++){
+    const d=document.createElement("span");
+    d.className="confetti-piece";
+    const angle=(Math.PI*2*i)/18; const dist=40+Math.random()*80;
+    d.style.left=x+"px"; d.style.top=y+"px";
+    d.style.background=colors[i%colors.length];
+    d.style.setProperty("--cx", Math.cos(angle)*dist+"px");
+    d.style.setProperty("--cy", Math.sin(angle)*dist+60+"px");
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),950);
+  }
+}
+
 export function ContactPageContent() {
   const { content } = useSiteContent();
+  const { t } = useLanguage();
   const data = content.pages.contact;
   const [tab, setTab] = useState<TabId>("contact");
   const [submitted, setSubmitted] = useState(false);
@@ -62,7 +80,7 @@ export function ContactPageContent() {
   };
 
   return (
-    <main className="flex-1">
+    <main id="main-content" className="flex-1">
       <PageHero
         eyebrow={data.eyebrow}
         title={data.title}
@@ -72,11 +90,11 @@ export function ContactPageContent() {
         descriptionPath="pages.contact.description"
       />
 
-      <section className="section-pad bg-paper">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+      <section className="section-pad relative overflow-hidden bg-paper">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <Reveal className="space-y-8">
-              <article className="rounded-[var(--radius-card)] bg-forest p-8 text-white md:p-10">
+              <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 67, 0.97) 0%, rgba(12, 36, 26, 0.99) 100%)" }}>
                 <p className="eyebrow text-accent">
                   <EditableText path="pages.contact.addressTitle" value={data.addressTitle} />
                 </p>
@@ -100,9 +118,28 @@ export function ContactPageContent() {
                   <EditableText path="pages.contact.mapLabel" value={data.mapLabel} />
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
                 </a>
+
+                {data.socials.length > 0 ? (
+                  <div className="mt-7 flex flex-wrap gap-3 border-t border-white/15 pt-6">
+                    {data.socials.map((social) => (
+                      <a
+                        key={social.id}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-accent hover:text-accent"
+                      >
+                        {social.title}
+                        <ArrowUpRight className="h-3 w-3" strokeWidth={1.7} />
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
               </article>
 
-              <div className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
+              <CarParkVisual />
+
+              <div className="overflow-hidden liquid-glass-surface glass-lift rounded-[var(--radius-card)]">
                 <iframe
                   title="Map to St. Benedict Mission, Saltley, Birmingham"
                   src={data.mapEmbedSrc}
@@ -113,7 +150,7 @@ export function ContactPageContent() {
                 />
               </div>
 
-              <article className="rounded-[var(--radius-card)] border border-line bg-white p-8 md:p-10">
+              <article className="liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-8 md:p-10">
                 <p className="eyebrow text-accent-dark">
                   <EditableText path="pages.contact.directorTitle" value={data.directorTitle} />
                 </p>
@@ -160,12 +197,12 @@ export function ContactPageContent() {
             </Reveal>
 
             <Reveal delay={120}>
-              <div className="rounded-[var(--radius-card)] bg-white p-6 shadow-[0_24px_70px_rgba(29,42,36,0.08)] md:p-10">
+              <div className="liquid-glass rounded-[var(--radius-card)] p-6 md:p-10">
                 <h2 className="font-serif text-[2.4rem] leading-none text-ink">
                   <EditableText path="pages.contact.formTitle" value={data.formTitle} />
                 </h2>
 
-                <div className="mt-8 inline-flex w-full flex-wrap gap-1 rounded-full bg-paper p-1">
+                <div className="liquid-glass mt-8 inline-flex w-full flex-wrap gap-1 rounded-full p-1.5">
                   {data.form.tabs.map((item, index) => (
                     <button
                       key={item.id}
@@ -285,7 +322,7 @@ export function ContactPageContent() {
                             defaultValue=""
                           >
                             <option value="" disabled>
-                              Select a service
+                              {t("visit.selectService", "Select a service")}
                             </option>
                             {data.form.serviceOptions.map((option) => (
                               <option key={option} value={option}>
@@ -395,6 +432,21 @@ export function ContactPageContent() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="section-pad relative overflow-hidden bg-white">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
+          <Reveal>
+            <p className="eyebrow text-accent-dark">{data.privacyTitle}</p>
+            <div className="mt-6 max-w-3xl space-y-4">
+              {data.privacy.map((paragraph, index) => (
+                <p key={index} className="text-sm leading-7 text-muted">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
     </main>

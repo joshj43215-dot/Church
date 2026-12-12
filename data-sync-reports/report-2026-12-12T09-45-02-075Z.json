@@ -1,0 +1,35 @@
+{
+  "time": "2026-12-12T09:45:02.075Z",
+  "downloadedPdfs": [],
+  "downloadedImages": [
+    "IMG_1988.jpg",
+    "word-of-god-challenge.JPG",
+    "sp-day.jpg",
+    "0e92dca0-40d9-4d2d-9c03-2e7d8f91fd8f.JPG",
+    "9e5de405-f7d4-4a62-a77f-caceb14902b9.JPG",
+    "Screenshot-2025-06-17-at-00.09.23.png",
+    "0ba0bfab-7bbc-4318-9ad4-840743eec1c8.JPG",
+    "a24da3a7-4cb6-4197-b86b-a75960b99997-2.JPG",
+    "8e52d1f5-2514-499a-a9d0-697236aa3820-2.JPG",
+    "02e77f62-29fe-4d67-867e-42d36aac5b7c-2-2.JPG",
+    "4d635d0a-a609-4ad0-bd67-42d0fb991e66-2.JPG",
+    "IMG_9954.jpg",
+    "Ad47.jpeg",
+    "St-B-M-Saltley-Thirunal-2019-00083.jpg",
+    "WhatsApp-Image-2019-09-22-at-11.22.12.jpeg",
+    "PHOTO-2018-10-07-16-40-38.jpg",
+    "3.jpg"
+  ],
+  "changedPages": [],
+  "warnings": [],
+  "notes": [
+    "Gallery images downloaded to public/images/synced/ (17 new). Added 6 new gallery item(s) (capped)."
+  ],
+  "newslettersFound": 101,
+  "addedIssues": 0,
+  "addedImages": 6,
+  "supabaseStatus": 204,
+  "rebuilt": true,
+  "downloadedGalleryImages": 17,
+  "backupDir": "/Users/joshjophin/Desktop/church-website-build-backups/autosync-2026-12-12T09-45-09-559Z"
+}

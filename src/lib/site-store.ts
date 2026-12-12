@@ -3,6 +3,7 @@ import "server-only";
 import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import defaultContent from "@/content/site-content.json";
+import mlTranslations from "@/content/ml-translations.json";
 import type { SiteContent } from "@/content/types";
 import { getSupabaseAdminClient, getSupabaseServerClient } from "@/lib/supabase-server";
 
@@ -28,6 +29,30 @@ function isSiteContent(value: unknown): value is SiteContent {
   );
 }
 
+
+function mergeStoredContent<T>(defaults: T, stored: unknown): T {
+  if (Array.isArray(defaults)) {
+    return (Array.isArray(stored) ? stored : defaults) as T;
+  }
+
+  if (defaults && typeof defaults === "object") {
+    const base = defaults as Record<string, unknown>;
+    const override =
+      stored && typeof stored === "object" && !Array.isArray(stored)
+        ? (stored as Record<string, unknown>)
+        : {};
+
+    const merged: Record<string, unknown> = {};
+    for (const key of new Set([...Object.keys(base), ...Object.keys(override)])) {
+      merged[key] =
+        key in override ? mergeStoredContent(base[key], override[key]) : base[key];
+    }
+    return merged as T;
+  }
+
+  return (stored === undefined || stored === null ? defaults : stored) as T;
+}
+
 async function readLocalSiteContent(): Promise<SiteContent> {
   const raw = await readFile(contentPath, "utf8");
 
@@ -41,6 +66,60 @@ async function writeLocalSiteContent(content: SiteContent) {
   await rename(tempPath, contentPath);
 }
 
+function ensureNav(content: SiteContent): SiteContent {
+  const nav = content.site?.navigation;
+  if (!Array.isArray(nav)) return content;
+
+  const next = nav
+    .map((item) =>
+      item?.href === "/#home" ? { ...item, href: "/" } : item,
+    )
+    .filter((item) => item?.href !== "/play");
+
+  if (!next.some((item) => item?.href === "/gallery")) {
+    const eventsIndex = next.findIndex((item) => item?.href === "/events");
+    next.splice(eventsIndex >= 0 ? eventsIndex + 1 : next.length, 0, {
+      href: "/gallery",
+      label: "Gallery",
+    });
+  }
+
+  const unchanged =
+    next.length === nav.length &&
+    next.every((item, index) => item === nav[index]);
+
+  return unchanged
+    ? content
+    : { ...content, site: { ...content.site, navigation: next } };
+}
+
+function ensureCardRadius(content: SiteContent): SiteContent {
+  const card = content.theme?.radii?.card;
+  const px = typeof card === "string" ? parseFloat(card) : NaN;
+  if (Number.isFinite(px) && px < 16) {
+    return {
+      ...content,
+      theme: { ...content.theme, radii: { ...content.theme.radii, card: "28px" } },
+    };
+  }
+  return content;
+}
+
+function mergeTranslations(content: SiteContent): SiteContent {
+  const stored =
+    content.translations && typeof content.translations === "object"
+      ? content.translations
+      : {};
+
+  return {
+    ...content,
+    translations: {
+      ...(mlTranslations as Record<string, string>),
+      ...stored,
+    },
+  };
+}
+
 export async function readSiteContent(): Promise<SiteContent> {
   const supabase = getSupabaseServerClient();
 
@@ -52,20 +131,17 @@ export async function readSiteContent(): Promise<SiteContent> {
       .maybeSingle();
 
     if (!error && isSiteContent(data?.content)) {
-      const stored = data.content;
-
-      return {
-        ...defaultContent,
-        ...stored,
-        pages: {
-          ...defaultContent.pages,
-          ...stored.pages,
-        },
-      } as SiteContent;
+      return mergeTranslations(
+        ensureCardRadius(
+          ensureNav(
+            mergeStoredContent<SiteContent>(defaultContent as SiteContent, data.content),
+          ),
+        ),
+      );
     }
   }
 
-  return readLocalSiteContent();
+  return mergeTranslations(ensureCardRadius(ensureNav(await readLocalSiteContent())));
 }
 
 export function writeSiteContent(content: SiteContent): Promise<"supabase" | "local"> {

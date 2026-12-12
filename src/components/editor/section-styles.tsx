@@ -11,7 +11,7 @@ export function sectionSurfaceClass(styles?: SectionStyles) {
     case "cream":
       return "bg-cream text-ink";
     case "white":
-      return "bg-white text-ink";
+      return "bg-white text-ink dark:bg-paper dark:text-ink";
     default:
       return "bg-paper text-ink";
   }

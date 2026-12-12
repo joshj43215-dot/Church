@@ -1,0 +1,28 @@
+{
+  "name": "St. Benedict Phone Preview",
+  "short_name": "Phone Preview",
+  "description": "See the St. Benedict Mission website at real phone sizes, in a phone frame.",
+  "start_url": "/emulator",
+  "scope": "/emulator",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100e0c",
+  "theme_color": "#100e0c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

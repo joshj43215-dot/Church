@@ -22,13 +22,13 @@ export function SectionHeading({
       className={`${align === "center" ? "mx-auto text-center" : ""} ${className}`.trim()}
     >
       <p
-        className={`eyebrow flex items-center gap-3 ${align === "center" ? "justify-center" : ""} ${light ? "text-white/65" : "text-accent-dark"}`}
+        className={`eyebrow flex items-center gap-3 ${align === "center" ? "justify-center" : ""} ${light ? "text-gold/80" : "text-accent-dark"}`}
       >
-        <span className={`h-px w-8 ${light ? "bg-white/50" : "bg-accent"}`} />
+        <span className={`h-px w-8 ${light ? "bg-gold/60" : "bg-gradient-to-r from-accent to-gold"}`} />
         {eyebrow}
       </p>
       <h2
-        className={`mt-6 font-serif text-[clamp(2.8rem,5.2vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}
+        className={`mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] ${light ? "text-white" : "text-ink"}`}
       >
         {title}
       </h2>

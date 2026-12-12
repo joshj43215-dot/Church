@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-11T16:20:10.043Z",
+  "downloadedPdfs": [],
+  "downloadedImages": [],
+  "changedPages": [],
+  "warnings": [
+    "watch group-cml: 429 https://stbenedictmission.org/church-group/cml.html",
+    "watch group-smym: 429 https://stbenedictmission.org/church-group/smym.html",
+    "newsletter 429 https://stbenedictmission.org/news-letter-mass-times.html",
+    "gallery fetch: 429 https://stbenedictmission.org/gallery.html"
+  ],
+  "notes": [
+    "first-seen home",
+    "first-seen newsletter",
+    "first-seen events",
+    "first-seen gallery",
+    "first-seen administration",
+    "first-seen downloads",
+    "first-seen safeguarding",
+    "first-seen contact",
+    "first-seen group-catechism",
+    "first-seen group-choir",
+    "no new newsletter/issues to import; text not rewritten"
+  ],
+  "newslettersFound": 0,
+  "addedIssues": 0,
+  "addedImages": 0,
+  "supabaseStatus": null,
+  "rebuilt": false
+}

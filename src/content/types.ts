@@ -112,6 +112,7 @@ export interface HeroData {
   titleLines: string[];
   description: string;
   image: ImageAsset;
+  videoSrc?: string;
   primaryCta: Cta;
   secondaryCta?: Cta;
   meta: { label: string; value: string }[];
@@ -276,6 +277,13 @@ export interface SafeguardingContact {
   phone: string;
 }
 
+export interface SafeguardingExtraSection {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  bullets: string[];
+}
+
 export interface SafeguardingPageData {
   eyebrow: string;
   title: string;
@@ -286,6 +294,10 @@ export interface SafeguardingPageData {
   reportSteps: string[];
   representativeTitle: string;
   representatives: SafeguardingContact[];
+  supportTitle: string;
+  supportIntro: string;
+  supportPoints: string[];
+  extraSections: SafeguardingExtraSection[];
   helplineTitle: string;
   helplines: LinkItem[];
   policyTitle: string;
@@ -329,15 +341,145 @@ export interface ContactPageData {
     mobile: string;
     fax: string;
   };
+  socials: LinkItem[];
   practicalInfo: string;
+  privacyTitle: string;
+  privacy: string[];
   formTitle: string;
   form: ContactFormData;
+}
+
+export interface AdministrationRole {
+  id: string;
+  name: string;
+  role: string;
+}
+
+export interface AdministrationHistory {
+  id: string;
+  period: string;
+  detail: string;
+}
+
+export interface AdministrationPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  director: { name: string; role: string; image: ImageAsset };
+  currentTitle: string;
+  current: AdministrationRole[];
+  historyTitle: string;
+  history: AdministrationHistory[];
+  note: string;
+}
+
+export interface NewsletterIssue {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface NewsletterYear {
+  id: string;
+  year: string;
+  issues: NewsletterIssue[];
+}
+
+export interface NewsletterPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  years: NewsletterYear[];
+  note: string;
+}
+
+export interface DownloadPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  formsTitle: string;
+  forms: LinkItem[];
+  linksTitle: string;
+  links: LinkItem[];
+  note: string;
+}
+
+export interface GalleryAlbum {
+  id: string;
+  title: string;
+  href: string;
+  image: ImageAsset;
+}
+
+export interface GalleryPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  albums: GalleryAlbum[];
+  note: string;
+}
+
+export interface ChurchGroupImage {
+  src: string;
+  alt: string;
+}
+
+export interface ChurchGroupRole {
+  id: string;
+  role: string;
+  name: string;
+}
+
+export interface ChurchGroupQuote {
+  text: string;
+  reference: string;
+}
+
+export interface ChurchGroup {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  intro: string;
+  paragraphs: string[];
+  quotes: ChurchGroupQuote[];
+  coordinatorLabel: string;
+  coordinator: string;
+  roles: ChurchGroupRole[];
+  history: string;
+  images: ChurchGroupImage[];
+}
+
+export interface GroupsPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  groups: ChurchGroup[];
+}
+
+export interface EventsPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  emptyTitle: string;
+  emptyMessage: string;
+  ctaLabel: string;
+  ctaHref: string;
+  calendarLabel: string;
+  calendarHref: string;
+  calendarDescription: string;
 }
 
 export interface SitePages {
   resources: ResourcesPageData;
   safeguarding: SafeguardingPageData;
   contact: ContactPageData;
+  administration: AdministrationPageData;
+  newsletter: NewsletterPageData;
+  downloads: DownloadPageData;
+  gallery: GalleryPageData;
+  groups: GroupsPageData;
+  events: EventsPageData;
 }
 
 export interface SiteContent {
@@ -345,6 +487,7 @@ export interface SiteContent {
   site: SiteSettings;
   sections: SiteSection[];
   pages: SitePages;
+  translations?: Record<string, string>;
 }
 
 export type FormMode = "visit" | "prayer";

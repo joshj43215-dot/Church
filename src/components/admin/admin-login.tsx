@@ -50,7 +50,7 @@ export function AdminLogin() {
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(12,28,20,0.88)_0%,rgba(12,28,20,0.45)_100%)]" />
 
         <div className="relative flex h-full flex-col justify-between p-14 text-white">
-          <p className="font-serif text-3xl tracking-tight">[YOUR CHURCH NAME]</p>
+          <p className="font-serif text-3xl tracking-tight">St. Benedict Mission</p>
 
           <div className="max-w-xl">
             <p className="eyebrow text-accent">Site editor</p>

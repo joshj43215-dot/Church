@@ -1,0 +1,59 @@
+[sync 2026-12-12T07:30:11.974Z] done. changed= false addedIssues= 0 downloadedPdfs= 0 changedPages= 0
+[sync 2026-12-12T07:30:11.975Z] report: /Users/joshjophin/Developer/church-website/data-sync-reports/report-2026-12-12T07-30-05-192Z.json
+
+> church-website@0.1.0 prebuild
+> node scripts/backup-build.mjs
+
+Backup: /Users/joshjophin/Developer/church-website-build-backups/20261212-145530
+
+> church-website@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 34ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 13.1s
+  Running TypeScript ...
+  Finished TypeScript in 2.1s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/9) ...
+  Generating static pages using 7 workers (2/9) 
+  Generating static pages using 7 workers (4/9) 
+  Generating static pages using 7 workers (6/9) 
+✓ Generating static pages using 7 workers (9/9) in 169ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /admin
+├ ƒ /administration
+├ ƒ /api/admin/login
+├ ƒ /api/admin/logout
+├ ƒ /api/ai
+├ ƒ /api/form-submissions
+├ ƒ /api/site-content
+├ ○ /apple-icon.png
+├ ƒ /church-groups
+├ ƒ /church-groups/[slug]
+├ ƒ /contact
+├ ƒ /downloads
+├ ○ /emulator
+├ ƒ /events
+├ ƒ /gallery
+├ ○ /icon.png
+├ ○ /manifest.webmanifest
+├ ƒ /newsletter
+├ ƒ /resources
+├ ○ /robots.txt
+├ ƒ /safeguarding
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+[sync 2026-12-12T14:55:55.849Z] done. changed= true addedIssues= 0 downloadedPdfs= 0 changedPages= 0
+[sync 2026-12-12T14:55:55.849Z] report: /Users/joshjophin/Developer/church-website/data-sync-reports/report-2026-12-12T14-54-58-223Z.json

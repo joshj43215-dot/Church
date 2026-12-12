@@ -30,14 +30,14 @@ export function SermonsSection({
     >
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
             <p className="eyebrow flex items-center gap-3 text-white/65">
               <span className="h-px w-8 bg-white/50" />
               <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
             </p>
-            <h2 className="mt-6 font-serif text-[clamp(2.8rem,5.2vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] text-white">
+            <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] text-white">
               <EditableText path={`${sectionPath}.data.title`} value={data.title} />
             </h2>
             <EditableText
@@ -82,7 +82,7 @@ export function SermonsSection({
               as="h3"
               path={`${sectionPath}.data.featured.title`}
               value={data.featured.title}
-              className="mt-6 font-serif text-[clamp(2.5rem,4vw,3.8rem)] font-light leading-[0.95] text-white"
+              className="mt-6 font-serif text-[clamp(1.9rem,5vw,3.8rem)] font-light leading-[0.95] text-white"
             />
             <p className="mt-5 text-sm text-white/60">
               <EditableText
@@ -114,7 +114,7 @@ export function SermonsSection({
               <button
                 type="button"
                 onClick={() => setNotesOpen((current) => !current)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 sm:px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white/10"
                 aria-expanded={notesOpen}
               >
                 <FileText className="h-4 w-4" strokeWidth={1.6} />
@@ -138,7 +138,7 @@ export function SermonsSection({
                 target="_blank"
                 rel="noopener noreferrer"
                 path={`${sectionPath}.data.watchLabel`}
-                className="site-button inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-accent hover:text-white"
+                className="site-button inline-flex items-center gap-2 rounded-full bg-white px-4 sm:px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-accent hover:text-white"
               >
                 <Play className="h-4 w-4" strokeWidth={1.8} />
                 {data.watchLabel}
@@ -181,7 +181,7 @@ export function SermonsSection({
               as="h3"
               path={`${sectionPath}.data.seriesTitle`}
               value={data.seriesTitle}
-              className="mt-5 font-serif text-[clamp(2.4rem,4vw,3.8rem)] font-light leading-none text-white"
+              className="mt-5 font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-light leading-none text-white"
             />
           </Reveal>
 
