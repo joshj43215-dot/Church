@@ -31,7 +31,7 @@ export function SafeguardingPageContent() {
                 value={data.commitmentTitle}
               />
             </p>
-            <ShieldCheck className="mt-10 h-10 w-10 text-accent" strokeWidth={1.3} />
+            <ShieldCheck className="mt-10 h-10 w-10 text-accent-dark" strokeWidth={1.3} />
           </Reveal>
           <div>
             {data.commitment.map((paragraph, index) => (
@@ -81,7 +81,7 @@ export function SafeguardingPageContent() {
               <span className="h-px w-8 bg-accent" />
               {data.supportTitle}
             </p>
-            <ShieldCheck className="mt-10 h-10 w-10 text-accent" strokeWidth={1.3} />
+            <ShieldCheck className="mt-10 h-10 w-10 text-accent-dark" strokeWidth={1.3} />
           </Reveal>
           <div>
             <Reveal>
@@ -123,7 +123,7 @@ export function SafeguardingPageContent() {
                     as="p"
                     path={`pages.safeguarding.representatives.${index}.role`}
                     value={person.role}
-                    className="eyebrow text-accent"
+                    className="eyebrow text-accent-dark"
                   />
                   <EditableText
                     as="h3"
@@ -134,16 +134,16 @@ export function SafeguardingPageContent() {
                   <div className="mt-7 space-y-3 border-t border-white/15 pt-6 text-sm text-white/75">
                     <a
                       href={`mailto:${person.email}`}
-                      className="flex items-center gap-3 break-all hover:text-accent"
+                      className="flex items-center gap-3 break-all hover:text-accent-dark"
                     >
-                      <Mail className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
+                      <Mail className="h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
                       <EditableText
                         path={`pages.safeguarding.representatives.${index}.email`}
                         value={person.email}
                       />
                     </a>
-                    <a href={`tel:${person.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 hover:text-accent">
-                      <Phone className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
+                    <a href={`tel:${person.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 hover:text-accent-dark">
+                      <Phone className="h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
                       <EditableText
                         path={`pages.safeguarding.representatives.${index}.phone`}
                         value={person.phone}
@@ -232,7 +232,7 @@ export function SafeguardingPageContent() {
         <div className="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <Reveal>
-              <p className="eyebrow text-accent">
+              <p className="eyebrow text-accent-dark">
                 <EditableText path="pages.safeguarding.policyTitle" value={data.policyTitle} />
               </p>
               <EditableText

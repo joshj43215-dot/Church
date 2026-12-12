@@ -96,7 +96,7 @@ export function ServicesSection({
 
               <div className="relative flex h-full flex-col">
                 <div className="flex items-center gap-3 text-white/80">
-                  <MapPin className="h-4 w-4 text-accent" strokeWidth={1.5} />
+                  <MapPin className="h-4 w-4 text-accent-dark" strokeWidth={1.5} />
                   <EditableText
                     as="p"
                     path={`${sectionPath}.data.location.locationLabel`}
@@ -153,7 +153,7 @@ export function ServicesSection({
                         key={item}
                         className="flex items-start gap-3 text-sm leading-6 text-white/90"
                       >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.8} />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.8} />
                         <EditableText
                           path={`${sectionPath}.data.location.accessibility.${index}`}
                           value={item}

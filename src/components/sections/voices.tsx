@@ -46,7 +46,7 @@ export function Voices() {
           {voices.map((voice, index) => (
             <Reveal key={voice.id} delay={index * 100}>
               <figure className="liquid-glass-surface glass-lift flex h-full flex-col rounded-[1.25rem] p-5 sm:rounded-[1.5rem] sm:p-7">
-                <Quote className="h-7 w-7 text-accent" strokeWidth={1.3} />
+                <Quote className="h-7 w-7 text-accent-dark" strokeWidth={1.3} />
                 <blockquote className="font-editorial mt-5 text-[1.25rem] leading-snug text-ink/85 sm:mt-6 sm:text-[1.45rem]">
                   “{voice.text}”
                 </blockquote>

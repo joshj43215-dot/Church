@@ -50,7 +50,7 @@ export function SermonsSection({
 
           <Reveal delay={120}>
             <span className="inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.16em] text-white/70">
-              <Radio className="h-4 w-4 text-accent" strokeWidth={1.5} />
+              <Radio className="h-4 w-4 text-accent-dark" strokeWidth={1.5} />
               <EditableText path={`${sectionPath}.data.liveNote`} value={data.liveNote} />
             </span>
           </Reveal>
@@ -76,7 +76,7 @@ export function SermonsSection({
               as="p"
               path={`${sectionPath}.data.featuredLabel`}
               value={data.featuredLabel}
-              className="eyebrow text-accent"
+              className="eyebrow text-accent-dark"
             />
             <EditableText
               as="h3"
@@ -156,7 +156,7 @@ export function SermonsSection({
                 <ol className="mt-5 space-y-4">
                   {data.featured.notes.map((note, index) => (
                     <li key={note} className="flex gap-4 text-sm leading-7 text-white/70">
-                      <span className="text-accent">0{index + 1}</span>
+                      <span className="text-accent-dark">0{index + 1}</span>
                       <EditableText
                         path={`${sectionPath}.data.featured.notes.${index}`}
                         value={note}
@@ -175,7 +175,7 @@ export function SermonsSection({
               as="p"
               path={`${sectionPath}.data.seriesLabel`}
               value={data.seriesLabel}
-              className="eyebrow text-accent"
+              className="eyebrow text-accent-dark"
             />
             <EditableText
               as="h3"
@@ -193,7 +193,7 @@ export function SermonsSection({
                     as="p"
                     path={`${sectionPath}.data.series.${index}.scripture`}
                     value={item.scripture}
-                    className="text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-accent"
+                    className="text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-accent-dark"
                   />
                   <EditableText
                     as="h4"

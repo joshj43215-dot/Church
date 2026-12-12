@@ -37,7 +37,7 @@ export function SiteFooter() {
               type="button"
               href="/#visit"
               path="site.footerVisitCtaLabel"
-              className="site-button group mt-8 inline-flex items-center gap-3 border-b border-white/30 pb-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-accent hover:text-accent"
+              className="site-button group mt-8 inline-flex items-center gap-3 border-b border-white/30 pb-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-accent hover:text-accent-dark"
             >
               {language === "en"
                 ? content.site.footerVisitCtaLabel
@@ -65,7 +65,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="inline-block py-1.5 text-sm text-white/80 transition-colors hover:text-accent"
+                    className="inline-block py-1.5 text-sm text-white/80 transition-colors hover:text-accent-dark"
                   >
                     {language === "en" ? (
                       <EditableText path={`site.navigation.${index}.label`} value={item.label} />
@@ -91,15 +91,15 @@ export function SiteFooter() {
             )}
             <div className="mt-6 space-y-4 text-sm text-white/70">
               <p className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
                 <EditableText path="site.location" value={content.site.location} />
               </p>
-              <a href={`mailto:${content.site.email}`} className="flex items-center gap-3 hover:text-accent">
-                <Mail className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
+              <a href={`mailto:${content.site.email}`} className="flex items-center gap-3 hover:text-accent-dark">
+                <Mail className="h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
                 <EditableText path="site.email" value={content.site.email} />
               </a>
-              <a href={`tel:${content.site.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 hover:text-accent">
-                <Phone className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
+              <a href={`tel:${content.site.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 hover:text-accent-dark">
+                <Phone className="h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
                 <EditableText path="site.phone" value={content.site.phone} />
               </a>
             </div>

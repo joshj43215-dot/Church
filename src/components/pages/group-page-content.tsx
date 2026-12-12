@@ -73,7 +73,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
                   {group.quotes.map((quote, index) => (
                     <Reveal key={index}>
                       <blockquote className="border-l-2 border-accent pl-6">
-                        <Quote className="h-5 w-5 text-accent" strokeWidth={1.4} />
+                        <Quote className="h-5 w-5 text-accent-dark" strokeWidth={1.4} />
                         <p className="mt-4 font-serif text-[1.6rem] leading-[1.35] text-ink">
                           {quote.text}
                         </p>
@@ -91,7 +91,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
               {group.coordinator ? (
                 <Reveal>
                   <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white" style={{ backgroundImage: "linear-gradient(160deg, rgba(92, 29, 45, 0.97) 0%, rgba(36, 12, 18, 0.99) 100%)" }}>
-                    <p className="eyebrow text-accent">{group.coordinatorLabel}</p>
+                    <p className="eyebrow text-accent-dark">{group.coordinatorLabel}</p>
                     <h2 className="mt-4 font-serif text-[2rem] leading-none">
                       {group.coordinator}
                     </h2>

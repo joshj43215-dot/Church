@@ -1,22 +1,22 @@
 {
   "theme": {
     "colors": {
-      "paper": "#F7F5F0",
+      "paper": "#61051F",
       "white": "#FFFFFF",
-      "ink": "#1D2A24",
-      "muted": "#6E766F",
-      "line": "#DDDCD4",
-      "accent": "#B58A5A",
-      "accentDark": "#8F6840",
-      "forest": "#14271F",
-      "forestSoft": "#2c2830",
-      "cream": "#EEEAE0",
-      "overlay": "rgba(10, 23, 17, 0.58)"
+      "ink": "#F7E9EC",
+      "muted": "#E0C2CA",
+      "line": "#8A1030",
+      "accent": "#A33450",
+      "accentDark": "#EFCBD4",
+      "forest": "#61051F",
+      "forestSoft": "#7D0A27",
+      "cream": "#61051F",
+      "overlay": "rgba(40, 2, 11, 0.62)"
     },
     "fonts": {
       "pairing": "Cormorant Garamond + Inter",
       "sans": "var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif",
-      "serif": "var(--font-cormorant), Georgia, 'Times New Roman', serif"
+      "serif": "var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif"
     },
     "typography": {
       "baseSize": 16,
@@ -36,7 +36,7 @@
       "card": "28px"
     },
     "spacing": {
-      "sectionY": "clamp(5.5rem, 9vw, 9.5rem)"
+      "sectionY": "clamp(2.5rem, 6vw, 6rem)"
     }
   },
   "site": {

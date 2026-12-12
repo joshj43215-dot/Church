@@ -80,7 +80,7 @@ export function ContactPageContent() {
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <Reveal className="space-y-8">
               <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(92, 29, 45, 0.97) 0%, rgba(36, 12, 18, 0.99) 100%)" }}>
-                <p className="eyebrow text-accent">
+                <p className="eyebrow text-accent-dark">
                   <EditableText path="pages.contact.addressTitle" value={data.addressTitle} />
                 </p>
                 <div className="mt-6 space-y-1 text-white/80">
@@ -98,7 +98,7 @@ export function ContactPageContent() {
                   href={data.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 border-b border-white/35 pb-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-accent hover:text-accent"
+                  className="mt-6 inline-flex items-center gap-2 border-b border-white/35 pb-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-accent hover:text-accent-dark"
                 >
                   <EditableText path="pages.contact.mapLabel" value={data.mapLabel} />
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -112,7 +112,7 @@ export function ContactPageContent() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-accent hover:text-accent"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-accent hover:text-accent-dark"
                       >
                         {social.title}
                         <ArrowUpRight className="h-3 w-3" strokeWidth={1.7} />
