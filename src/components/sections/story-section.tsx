@@ -119,21 +119,21 @@ export function StorySection({
 
           <div className="mt-8 grid gap-8 sm:mt-12 sm:gap-10 md:grid-cols-2 md:gap-14">
             {data.leaders.map((leader, index) => (
-              <Reveal key={leader.id} delay={index * 120} className="flex gap-4 sm:gap-6 md:gap-8">
+              <Reveal key={leader.id} delay={index * 120} className="flex flex-col gap-4 sm:flex-row sm:gap-6 md:gap-8">
                 <EditableZone
                   path={`${sectionPath}.data.leaders.${index}.image.src`}
                   type="image"
-                  className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-[var(--radius-card)] bg-cream sm:w-32 md:w-40"
+                  className="relative aspect-[4/5] w-full max-w-[220px] shrink-0 overflow-hidden rounded-[var(--radius-card)] bg-cream sm:w-32 sm:max-w-none md:w-40"
                 >
                   <Image
                     src={leader.image.src}
                     alt={leader.image.alt}
                     fill
-                    sizes="(max-width: 768px) 128px, 160px"
+                    sizes="(max-width: 640px) 220px, (max-width: 768px) 128px, 160px"
                     className="object-cover object-top grayscale-[35%] transition-all duration-700 hover:grayscale-0"
                   />
                 </EditableZone>
-                <div className="pt-2">
+                <div className="pt-1 sm:pt-2">
                   <EditableText
                     as="p"
                     path={`${sectionPath}.data.leaders.${index}.role`}
