@@ -42,7 +42,7 @@ export function StorySection({
 
             <Reveal delay={100}>
               <blockquote className="mt-8 border-l-2 border-accent pl-5 sm:mt-12 sm:pl-6">
-                <Quote className="h-6 w-6 text-accent" strokeWidth={1.4} />
+                <Quote className="h-6 w-6 text-accent-dark" strokeWidth={1.4} />
                 <EditableText
                   as="p"
                   path={`${sectionPath}.data.verse.text`}

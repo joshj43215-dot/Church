@@ -14,7 +14,7 @@ import { CarParkVisual } from "@/components/ui/car-park-visual";
 import type { FormMode, VisitSection as VisitSectionType } from "@/content/types";
 
 const fieldClass =
-  "glass-input w-full rounded-[1rem] border px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/55";
+  "glass-input w-full rounded-[1rem] border px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/80";
 
 const labelClass =
   "mb-2 block text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-muted";

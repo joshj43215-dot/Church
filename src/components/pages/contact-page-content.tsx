@@ -11,7 +11,7 @@ import { useLanguage } from "@/lib/i18n";
 import { CarParkVisual } from "@/components/ui/car-park-visual";
 
 const fieldClass =
-  "glass-input w-full rounded-[1rem] px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/55";
+  "glass-input w-full rounded-[1rem] px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/80";
 
 const labelClass = "mb-2 block text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-muted";
 
@@ -392,7 +392,7 @@ export function ContactPageContent() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbe9ed] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#2b0009] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                       {submitting ? (
                         "Sending…"

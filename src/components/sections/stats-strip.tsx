@@ -96,7 +96,7 @@ export function StatsStrip({ groupsCount }: { groupsCount: number }) {
             >
               <span className="font-editorial text-[clamp(2.3rem,9vw,4.6rem)] leading-none tracking-[-0.02em] text-gold [font-variant-numeric:tabular-nums]">
                 {values[index] ?? 0}
-                <span className="text-[0.45em] text-white/60">{stat.suffix}</span>
+                <span className="text-[0.45em] text-white/80">{stat.suffix}</span>
               </span>
               <span className="mt-3 flex items-center gap-2 font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold/90 sm:mt-4 sm:text-[0.7rem] sm:tracking-[0.22em]">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />

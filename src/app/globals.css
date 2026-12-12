@@ -259,7 +259,8 @@ section[id] {
 .hero-rise-7 { animation-delay: 1580ms; }
 
 .hero-overlay {
-  background: rgba(40, 2, 11, 0.45);
+  background:
+    linear-gradient(180deg, rgba(40, 2, 11, 0.72) 0%, rgba(40, 2, 11, 0.48) 45%, rgba(40, 2, 11, 0.88) 100%);
 }
 
 .location-pattern {
@@ -379,23 +380,25 @@ section[id] {
   pointer-events: none;
 }
 .glass-input {
-  background: rgba(255,255,255,0.22) !important;
-  border: 1px solid rgba(255,255,255,0.75) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 14px rgba(28, 23, 24, 0.05) !important;
-  backdrop-filter: blur(16px) saturate(170%) brightness(1.05);
- 
+  background: rgba(31, 0, 9, 0.35) !important;
+  border: 1px solid rgba(233, 188, 199, 0.30) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  color: var(--ink) !important;
+  backdrop-filter: blur(16px) saturate(150%);
 }
+.glass-input::placeholder { color: rgba(247, 233, 236, 0.75); }
+.glass-chip { color: var(--ink); }
 .glass-input:focus {
-  background: rgba(255,255,255,0.35) !important;
-  border-color: rgba(232, 120, 148, 0.6) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 0 0 4px rgba(232, 120, 148, 0.18) !important;
+  background: rgba(31, 0, 9, 0.55) !important;
+  border-color: rgba(233, 188, 199, 0.75) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 4px rgba(233, 188, 199, 0.22) !important;
 }
 .glass-chip {
-  background: rgba(255,255,255,0.20);
-  border: 1px solid rgba(255,255,255,0.7);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 4px 14px rgba(28, 23, 24, 0.05);
-  backdrop-filter: blur(18px) saturate(180%) brightness(1.06);
- 
+  background: rgba(31, 0, 9, 0.30);
+  border: 1px solid rgba(233, 188, 199, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  color: var(--ink);
+  backdrop-filter: blur(18px) saturate(150%);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -813,7 +816,7 @@ html.dark .glass-input {
   border-color: rgba(255,255,255,0.14);
   color: var(--ink);
 }
-html.dark .glass-input::placeholder { color: #9b8c90; }
+html.dark .glass-input::placeholder { color: rgba(247, 233, 236, 0.75); }
 html.dark .glass-chip {
   background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
   border-color: rgba(255,255,255,0.12);

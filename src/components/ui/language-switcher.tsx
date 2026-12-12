@@ -108,7 +108,7 @@ export function LanguageSwitcher({
             className={`relative z-10 grid h-[34px] lg:h-[42px] xl:h-[46px] 2xl:h-[50px] place-items-center cursor-pointer select-none whitespace-nowrap rounded-full px-2 text-center text-[0.76rem] font-semibold lg:text-[0.9rem] xl:text-[0.95rem] tracking-[0.01em] transition-all duration-200 active:scale-[0.96] ${
               active
                 ? dark ? "text-[#faf2f4]" : "text-[#1c1416]"
-                : dark ? "text-[rgba(250, 242, 244, 0.55)] hover:text-[rgba(250, 242, 244, 0.8)]" : "text-[rgba(28, 16, 19, 0.58)] hover:text-[rgba(28, 16, 19, 0.82)]"
+                : dark ? "text-[rgba(250, 242, 244, 0.78)] hover:text-[rgba(250, 242, 244, 0.95)]" : "text-[rgba(28, 16, 19, 0.58)] hover:text-[rgba(28, 16, 19, 0.82)]"
             }`}
             style={{ width: segW }}
           >

@@ -207,7 +207,7 @@ export function SiteHeader() {
 
           <div className="site-button-row flex items-center gap-2 laptop:gap-3">
             <div className="shrink-0">
-              <LanguageSwitcher tone={scrolled ? "light" : "dark"} />
+              <LanguageSwitcher tone="dark" />
             </div>
 
             <EditableZone
@@ -222,7 +222,7 @@ export function SiteHeader() {
               } ${
                 scrolled
                   ? "bg-[linear-gradient(180deg,#a33450_0%,#7d0a27_45%,#61051f_100%)] text-[#fbe9ed] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_24px_-8px_rgba(70, 0, 17, 0.55)] hover:brightness-105"
-                  : "border border-[#e9bcc7]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#e9bcc7] hover:text-[#fbe9ed]"
+                  : "border border-[#e9bcc7]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#e9bcc7] hover:text-[#2b0009]"
               }`}
             >
               <span className="min-w-0 truncate">
@@ -242,7 +242,7 @@ export function SiteHeader() {
               className={`relative z-10 grid h-11 w-11 touch-manipulation place-items-center rounded-full border transition-colors duration-300 lg:h-12 lg:w-12 xl:hidden ${
                 scrolled
                   ? "border-line text-ink hover:bg-forest hover:text-white"
-                  : "border-[#e9bcc7]/50 text-white hover:bg-[#e9bcc7] hover:text-[#fbe9ed]"
+                  : "border-[#e9bcc7]/50 text-white hover:bg-[#e9bcc7] hover:text-[#2b0009]"
               }`}
             >
               {open ? <X className="h-5 w-5" strokeWidth={1.7} /> : <Menu className="h-5 w-5" strokeWidth={1.7} />}
@@ -322,7 +322,7 @@ export function SiteHeader() {
               <span className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">
                 {t("header.language", "Language")}
               </span>
-              <LanguageSwitcher tone="light" full tabIndex={open ? 0 : -1} />
+              <LanguageSwitcher tone="dark" full tabIndex={open ? 0 : -1} />
             </div>
           </div>
 
@@ -349,7 +349,7 @@ export function SiteHeader() {
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
               path="site.visitCtaLabel"
-              className="site-button flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 sm:px-6 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbe9ed]"
+              className="site-button flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 sm:px-6 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#2b0009]"
             >
               {language === "en"
                 ? content.site.visitCtaLabel

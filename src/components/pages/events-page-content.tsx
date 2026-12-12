@@ -54,7 +54,7 @@ export function EventsPageContent() {
                   <a
                     href="/st-benedict-qurbana.ics"
                     download
-                    className="group inline-flex items-center gap-2 rounded-full bg-forest px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-accent-dark"
+                    className="group inline-flex items-center gap-2 rounded-full bg-forest px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#2b0009]"
                   >
                     {t("eventsPage.addCalendar", "Add to calendar")}
                     <ArrowUpRight
@@ -78,7 +78,7 @@ export function EventsPageContent() {
                   <h3 className="font-editorial mt-4 text-[clamp(1.9rem,3vw,2.5rem)] font-medium leading-none">
                     {t("eventsPage.neverMiss", "Feast days and notices")}
                   </h3>
-                  <p className="mt-4 max-w-xs text-sm leading-7 text-white/60">
+                  <p className="mt-4 max-w-xs text-sm leading-7 text-white/80">
                     {t("eventsPage.noticesBody", "Parish notices, feast days and community news are in the weekly newsletter.")}
                   </p>
                   <Link

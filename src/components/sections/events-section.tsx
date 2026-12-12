@@ -113,7 +113,7 @@ export function EventsSection({
                     as="p"
                     path={`${sectionPath}.data.events.${index}.time`}
                     value={event.time}
-                    className="mt-3 text-sm font-medium text-ink/70"
+                    className="mt-3 text-sm font-medium text-ink/85"
                   />
                   <EditableText
                     as="p"

@@ -85,7 +85,7 @@ export function MinistryTiles() {
                   <span className="mt-2 line-clamp-3 text-xs leading-5 text-muted">
                     {group.summary}
                   </span>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70 transition-colors group-hover:text-accent-dark">
+                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/85 transition-colors group-hover:text-accent-dark">
                     {t("ministries.explore", "Explore")}
                     <ArrowUpRight
                       className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

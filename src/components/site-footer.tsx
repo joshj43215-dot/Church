@@ -30,7 +30,7 @@ export function SiteFooter() {
               as="p"
               path="site.description"
               value={content.site.description}
-              className="mt-6 max-w-sm text-sm leading-7 text-white/65"
+              className="mt-6 max-w-sm text-sm leading-7 text-white/82"
             />
             <EditableZone
               as="a"
@@ -106,7 +106,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs leading-5 text-white/65 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-6 text-xs leading-5 text-white/82 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:pt-8">
           <p>
             ©{" "}
             <EditableText

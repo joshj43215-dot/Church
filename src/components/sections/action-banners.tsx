@@ -30,7 +30,7 @@ export function ActionBanners() {
               <h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none">
                 {t("action.newsletterTitle", "St. Benedict Voice")}
               </h2>
-              <p className="mt-4 max-w-sm text-sm leading-7 text-white/65">
+              <p className="mt-4 max-w-sm text-sm leading-7 text-white/82">
                 {latestIssue?.label ?? "Read the latest parish newsletter"}
               </p>
               <span className="mt-auto inline-flex items-center gap-3 pt-8 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white/85">
@@ -60,7 +60,7 @@ export function ActionBanners() {
                   href={giftAid.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbe9ed]"
+                  className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#2b0009]"
                 >
                   {t("action.giftAidForm", "Gift Aid form")}
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />

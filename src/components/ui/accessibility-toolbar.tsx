@@ -109,7 +109,7 @@ export function AccessibilityToolbar() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close accessibility options"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink/70 transition-colors hover:bg-forest hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink/85 transition-colors hover:bg-forest hover:text-white"
             >
               <X className="h-4 w-4" strokeWidth={1.7} />
             </button>

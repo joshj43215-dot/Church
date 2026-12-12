@@ -43,7 +43,7 @@ export function Breadcrumbs() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="mb-5 flex flex-wrap items-center gap-2 font-display text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white/65 sm:mb-7"
+      className="mb-5 flex flex-wrap items-center gap-2 font-display text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white/82 sm:mb-7"
     >
       {crumbs.map((crumb, index) => {
         const last = index === crumbs.length - 1;
@@ -57,7 +57,7 @@ export function Breadcrumbs() {
             ) : (
               <span className={last ? "text-gold/90" : undefined}>{crumb.label}</span>
             )}
-            {!last ? <ChevronRight className="h-3 w-3 text-white/25" /> : null}
+            {!last ? <ChevronRight className="h-3 w-3 text-white/80" /> : null}
           </span>
         );
       })}

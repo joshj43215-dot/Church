@@ -265,7 +265,7 @@ export function SafeguardingPageContent() {
                     as="p"
                     path={`pages.safeguarding.policies.${index}.description`}
                     value={policy.description}
-                    className="mt-3 text-sm leading-6 text-white/60"
+                    className="mt-3 text-sm leading-6 text-white/80"
                   />
                 </a>
               </Reveal>

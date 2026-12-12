@@ -173,7 +173,7 @@ export function HeroSection({
     <section
       id={section.id}
       style={sectionOverlayStyle(section.styles)}
-      className={`relative isolate h-auto min-h-[100svh] overflow-hidden bg-[#1a0208] md:min-h-[max(100svh,680px)] ${sectionSurfaceClass(section.styles)}`}
+      className={`relative isolate h-auto min-h-[100svh] overflow-hidden bg-[#61051f] md:min-h-[max(100svh,680px)] ${sectionSurfaceClass(section.styles)}`}
     >
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
@@ -390,10 +390,10 @@ export function HeroSection({
                     <EditableText
                       path={`${sectionPath}.data.meta.${index}.label`}
                       value={item.label}
-                      className="block font-display text-[0.7rem] uppercase tracking-[0.2em] text-white/55"
+                      className="block font-display text-[0.7rem] uppercase tracking-[0.2em] text-white/80"
                     />
                   ) : (
-                    <span className="block font-display text-[0.7rem] uppercase tracking-[0.2em] text-white/55">
+                    <span className="block font-display text-[0.7rem] uppercase tracking-[0.2em] text-white/80">
                       {t(`hero.meta${index + 1}label`, item.label)}
                     </span>
                   )}
@@ -416,7 +416,7 @@ export function HeroSection({
 
           <a
             href="#services"
-            className="group flex items-center gap-3 text-[0.74rem] uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-white"
+            className="group flex items-center gap-3 text-[0.74rem] uppercase tracking-[0.2em] text-white/80 transition-colors hover:text-white"
           >
             {t("hero.scroll", "Scroll")}
             <ArrowDown

@@ -33,7 +33,7 @@ export function SermonsSection({
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow flex items-center gap-3 text-white/65">
+            <p className="eyebrow flex items-center gap-3 text-white/82">
               <span className="h-px w-8 bg-white/50" />
               <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
             </p>
@@ -84,7 +84,7 @@ export function SermonsSection({
               value={data.featured.title}
               className="mt-6 font-serif text-[clamp(1.9rem,5vw,3.8rem)] font-medium leading-[0.95] text-white"
             />
-            <p className="mt-5 text-sm text-white/60">
+            <p className="mt-5 text-sm text-white/80">
               <EditableText
                 path={`${sectionPath}.data.featured.series`}
                 value={data.featured.series}
@@ -95,7 +95,7 @@ export function SermonsSection({
                 value={data.featured.speaker}
               />
             </p>
-            <p className="mt-2 text-sm text-white/60">
+            <p className="mt-2 text-sm text-white/80">
               <EditableText path={`${sectionPath}.data.featured.date`} value={data.featured.date} />
               {" \u00a0·\u00a0 "}
               <EditableText
@@ -151,7 +151,7 @@ export function SermonsSection({
                   as="p"
                   path={`${sectionPath}.data.featured.notesLabel`}
                   value={data.featured.notesLabel}
-                  className="eyebrow text-white/45"
+                  className="eyebrow text-white/80"
                 />
                 <ol className="mt-5 space-y-4">
                   {data.featured.notes.map((note, index) => (
@@ -205,14 +205,14 @@ export function SermonsSection({
                     as="p"
                     path={`${sectionPath}.data.series.${index}.description`}
                     value={item.description}
-                    className="mt-4 text-sm leading-7 text-white/60"
+                    className="mt-4 text-sm leading-7 text-white/80"
                   />
                   <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
                     <EditableText
                       as="span"
                       path={`${sectionPath}.data.series.${index}.messageCount`}
                       value={item.messageCount}
-                      className="text-[0.74rem] uppercase tracking-[0.16em] text-white/45"
+                      className="text-[0.74rem] uppercase tracking-[0.16em] text-white/80"
                     />
                     <Play
                       className="h-4 w-4 text-accent transition-transform duration-300 group-hover:translate-x-1"
