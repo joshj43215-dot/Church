@@ -1495,6 +1495,26 @@ html[lang="ml"] .skip-en { display: none; }
   .shimmer-text{ animation-duration: 2.2s; }
 }
 
+/* phone performance: keep glass look but lighter blur */
+@media (max-width: 768px) {
+  .liquid-glass {
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+  }
+  .liquid-glass-dark {
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+  }
+  .liquid-glass-surface {
+    backdrop-filter: blur(8px) saturate(115%);
+    -webkit-backdrop-filter: blur(8px) saturate(115%);
+  }
+}
+
+/* prevent accidental sideways scroll on phones */
+html, body { overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+
 @media (prefers-reduced-motion: reduce){
   .num-pop,.text-reveal,.shimmer-text,.organic-shimmer::after,.skeleton,.menu-morph-in,.toast-in,.toast-out,.like-btn.liked .heart-icon,.success-check,.success-check path,.confetti-piece{ animation:none !important; transition:none !important; }
   .tilt-3d:hover,.tilt-3d:active,.card-stack:hover,.card-stack:active{ transform:none; }
