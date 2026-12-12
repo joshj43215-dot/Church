@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Image from "next/image";
-import { ArrowUpRight, Check, Clock3, HeartHandshake, Mail, MapPin, Phone } from "lucide-react";
-import { EditableText, EditableZone } from "@/components/editor/editable";
+import { HeartHandshake, Mail, Phone } from "lucide-react";
+import { EditableText } from "@/components/editor/editable";
 import {
   SectionBackdrop,
   sectionOverlayStyle,
@@ -111,98 +110,6 @@ export function VisitSection({
             <CarParkVisual />
           </div>
         </Reveal>
-
-        <div className="mt-10">
-          <Reveal>
-            <div className="relative h-full min-h-[540px] overflow-hidden rounded-[1.75rem] bg-forest">
-              <EditableZone
-                path={`${sectionPath}.data.image.src`}
-                type="image"
-                className="absolute inset-0"
-              >
-                <div className="relative h-full w-full">
-                  <Image
-                    src={data.image.src}
-                    alt={data.image.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </EditableZone>
-              <div
-                className="absolute inset-0"
-                style={{ backgroundImage: "radial-gradient(680px 380px at 85% -10%, rgba(226,193,132,0.20) 0%, transparent 62%), linear-gradient(180deg, rgba(52,42,22,0.82) 0%, rgba(30,23,13,0.93) 100%)" }}
-              />
-
-              <div className="relative z-10 grid h-full min-h-[420px] gap-10 p-8 text-white md:p-10 lg:grid-cols-2 lg:items-end">
-                <div>
-                  <span className="inline-flex rounded-full bg-gold/20 px-3 py-1 font-display text-[0.72rem] uppercase tracking-[0.2em] text-gold">
-                    <EditableText path={`${sectionPath}.data.visitLabel`} value={data.visitLabel} />
-                  </span>
-                  <EditableText
-                    as="h3"
-                    path={`${sectionPath}.data.visitTitle`}
-                    value={data.visitTitle}
-                    className="mt-7 max-w-sm font-serif text-[clamp(1.9rem,5vw,3.8rem)] font-medium leading-[0.98]"
-                  />
-                  <p className="mt-5 max-w-sm text-sm leading-7 text-white/75">{t("visit.noPressure", "No pressure, no dress code worries — just come as you are.")}</p>
-                </div>
-
-                <div className="space-y-5 border-t border-white/20 pt-8">
-                  <p className="flex items-start gap-3 text-sm text-white/80">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
-                    <span>
-                      {data.contact.addressLines.map((line, index) => (
-                        <EditableText
-                          key={line}
-                          as="span"
-                          path={`${sectionPath}.data.contact.addressLines.${index}`}
-                          value={line}
-                          className="block"
-                        />
-                      ))}
-                    </span>
-                  </p>
-                  <p className="flex items-center gap-3 text-sm text-white/80">
-                    <Clock3 className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
-                    <EditableText
-                      path={`${sectionPath}.data.contact.serviceTimes`}
-                      value={data.contact.serviceTimes}
-                    />
-                  </p>
-                  <a href={`mailto:${data.contact.email}`} className="flex items-center gap-3 text-sm text-white/80 transition-colors hover:text-gold">
-                    <Mail className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
-                    <EditableText
-                      path={`${sectionPath}.data.contact.email`}
-                      value={data.contact.email}
-                    />
-                  </a>
-                  <a href={`tel:${data.contact.phone.split("(")[0].replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 text-sm text-white/80 transition-colors hover:text-gold">
-                    <Phone className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.6} />
-                    <EditableText
-                      path={`${sectionPath}.data.contact.phone`}
-                      value={data.contact.phone}
-                    />
-                  </a>
-
-                  <a
-                    href="/st-benedict-qurbana.ics"
-                    download
-                    className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-gold hover:text-gold"
-                  >
-                    {t("visit.calendar", "Add Sunday Qurbana to calendar")}
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      strokeWidth={1.7}
-                    />
-                  </a>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-        </div>
 
         <Reveal delay={80}>
           <div className="warm-card mt-8 flex flex-col gap-5 rounded-[1.5rem] p-6 md:flex-row md:items-center md:justify-between">
