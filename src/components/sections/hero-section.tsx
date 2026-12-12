@@ -307,7 +307,7 @@ export function HeroSection({
               type="button"
               path={`${sectionPath}.data.primaryCta.label`}
               href={data.primaryCta.href}
-              className="site-button group inline-flex w-full items-center justify-center gap-3 rounded-full bg-accent px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-accent-dark sm:w-auto"
+              className="site-button group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(180deg,#f3d37a_0%,#d4a84a_45%,#b8872f_100%)] px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-[#2a1d08] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_8px_20px_rgba(120,80,20,0.25)] transition-all duration-200 hover:brightness-105 sm:w-auto"
             >
               {language === "en"
                 ? data.primaryCta.label
