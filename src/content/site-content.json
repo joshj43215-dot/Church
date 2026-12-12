@@ -111,20 +111,20 @@
           "alt": "Warm light filling the sanctuary before Sunday worship",
           "src": "/images/lahari-poster.jpg"
         },
-        "eyebrow": "Syro-Malabar · Saltley, Birmingham",
+        "eyebrow": "St. Benedict Mission",
         "videoSrc": "/videos/lahari-loop.mp4",
         "primaryCta": {
           "href": "#visit",
-          "label": "Plan Your Visit"
+          "label": "Plan a visit"
         },
         "titleLines": [
-          "Syro-Malabar Qurbana",
-          "in Birmingham."
+          "Malayalam Holy Qurbana",
+          "Saltley, Birmingham"
         ],
-        "description": "St. Benedict Mission is a Syro-Malabar parish in Saltley, part of the Eparchy of Great Britain. We pray the Malayalam Qurbana every Sunday at 11:00 am.",
+        "description": "Syro-Malabar Catholic mission in the Eparchy of Great Britain. Sunday Holy Qurbana at 11:00 am. Everyone is welcome.",
         "secondaryCta": {
           "href": "/resources",
-          "label": "Read the Newsletter"
+          "label": "Latest newsletter"
         }
       },
       "type": "hero",
@@ -3540,6 +3540,11 @@
     "Holy Qurbana, Novena": "വിശുദ്ധ കുർബാന, നൊവേന",
     "Holy Qurbana (after Catechism/Confession)": "വിശുദ്ധ കുർബാന (കാതക്കിസം/കുമ്പസാരത്തിനു ശേഷം)",
     "You are very welcome here. Come pray with us and feel at home at St. Benedict Mission.": "നിങ്ങൾ ഇവിടെ ഏറ്റവും സ്വാഗതം. ഞങ്ങളോടൊപ്പം പ്രാർത്ഥിക്കാൻ വരൂ, സെന്റ് ബെനഡിക്റ്റ് മിഷനിൽ നിങ്ങൾക്ക് വീടുപോലെ തോന്നട്ടെ.",
-    "A message from Fr. Fanzwa": "ഫാ. ഫാൻസ്വയിൽ നിന്നുള്ള ഒരു സന്ദേശം"
+    "A message from Fr. Fanzwa": "ഫാ. ഫാൻസ്വയിൽ നിന്നുള്ള ഒരു സന്ദേശം",
+    "Malayalam Holy Qurbana": "മലയാളം വിശുദ്ധ കുർബാന",
+    "Saltley, Birmingham": "സാൾട്ട്ലി, ബർമിംഗ്ഹാം",
+    "Syro-Malabar Catholic mission in the Eparchy of Great Britain. Sunday Holy Qurbana at 11:00 am. Everyone is welcome.": "ഗ്രേറ്റ് ബ്രിട്ടൻ എപ്പാർക്കിയിലെ സീറോ-മലബാർ കത്തോലിക്ക മിഷൻ. ഞായറാഴ്ച രാവിലെ 11:00 ന് വിശുദ്ധ കുർബാന. എല്ലാവരെയും സ്വാഗതം ചെയ്യുന്നു.",
+    "Plan a visit": "സന്ദർശനം ആസൂത്രണം ചെയ്യുക",
+    "Latest newsletter": "ഏറ്റവും പുതിയ വാർത്താക്കുറിപ്പ്"
   }
 }

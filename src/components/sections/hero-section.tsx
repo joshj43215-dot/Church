@@ -234,12 +234,7 @@ export function HeroSection({
           </div>
         </EditableZone>
         <div className="hero-overlay absolute inset-0" />
-        <div
-          aria-hidden
-          className="font-editorial pointer-events-none absolute -right-4 top-1/2 hidden -translate-y-1/2 select-none text-[clamp(18rem,32vw,30rem)] leading-none text-white/[0.045] md:block"
-        >
-          SB
-        </div>
+
         {/* No bottom fade: the video fills the first screen edge-to-edge. */}      </div>
 
       <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-center px-3 pb-16 pt-28 sm:px-6 sm:pt-32 md:px-10 lg:pb-24">
@@ -260,11 +255,11 @@ export function HeroSection({
                 ? data.titleLines.map((line, index) => t(`hero.title${index + 1}`, line)).join(" ")
                 : data.titleLines.join(" ")
             }
-            className={`font-editorial mt-5 font-light leading-[1.04] tracking-[-0.035em] text-white sm:mt-7 sm:leading-[0.9] ${
+            className={`mt-5 max-w-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-white sm:mt-7 ${
               language === "ml"
-                ? "text-[clamp(2rem,10vw,5.9rem)]"
-                : "text-[clamp(2.45rem,11.5vw,7.4rem)]"
-            } hero-rise hero-rise-2`}
+                ? "text-[clamp(2rem,8vw,4.8rem)]"
+                : "text-[clamp(2.2rem,8vw,5.2rem)]"
+            }`}
           >
             <span aria-hidden="true" className="block">
             {data.titleLines.map((line, index) =>
@@ -274,12 +269,12 @@ export function HeroSection({
                   as="span"
                   path={`${sectionPath}.data.titleLines.${index}`}
                   value={line}
-                  className={index === 1 ? "hand-underline block max-w-full break-words" : "block max-w-full break-words"}
+                  className="block max-w-full break-words"
                 />
               ) : (
                 <span
                   key={`${line}-${index}`}
-                  className={index === 1 ? "hand-underline block max-w-full break-words" : "block max-w-full break-words"}
+                  className="block max-w-full break-words"
                 >
                   {t(`hero.title${index + 1}`, line)}
                 </span>
