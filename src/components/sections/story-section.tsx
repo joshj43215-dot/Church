@@ -123,13 +123,13 @@ export function StorySection({
                 <EditableZone
                   path={`${sectionPath}.data.leaders.${index}.image.src`}
                   type="image"
-                  className="relative aspect-[4/5] w-full max-w-[220px] shrink-0 overflow-hidden rounded-[var(--radius-card)] bg-cream sm:w-32 sm:max-w-none md:w-40"
+                  className="relative aspect-[4/4.5] w-full overflow-hidden rounded-[var(--radius-card)] bg-cream sm:aspect-[4/5] sm:w-32 sm:max-w-none md:w-40"
                 >
                   <Image
                     src={leader.image.src}
                     alt={leader.image.alt}
                     fill
-                    sizes="(max-width: 640px) 220px, (max-width: 768px) 128px, 160px"
+                    sizes="(max-width: 640px) 92vw, (max-width: 768px) 128px, 160px"
                     className="object-cover object-top grayscale-[35%] transition-all duration-700 hover:grayscale-0"
                   />
                 </EditableZone>
