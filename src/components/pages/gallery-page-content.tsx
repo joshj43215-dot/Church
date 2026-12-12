@@ -38,7 +38,7 @@ export function GalleryPageContent() {
     setPopped(id); setTimeout(()=>setPopped(null), 450);
     if(!liked[id]){
       const r=(e.currentTarget as HTMLElement).getBoundingClientRect();
-      const colors=["#e86a89","#e05f7f","#ffc4d3","#d46a84","#f25a80"];
+      const colors=["#6ae8ad","#5fe0a4","#c4ffe3","#6ad4a3","#5af2ab"];
       for(let i=0;i<10;i++){const d=document.createElement('span'); d.className='confetti-piece'; const a=(Math.PI*2*i)/10; const dist=25+Math.random()*35; d.style.left=(r.left+r.width/2)+'px'; d.style.top=(r.top+r.height/2)+'px'; d.style.background=colors[i%colors.length]; d.style.setProperty('--cx',Math.cos(a)*dist+'px'); d.style.setProperty('--cy',Math.sin(a)*dist-20+'px'); document.body.appendChild(d); setTimeout(()=>d.remove(),950);}    }
   };
 
@@ -132,7 +132,7 @@ export function GalleryPageContent() {
               onClick={() => setSelectedYear("all")}
               className={`min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 selectedYear === "all"
-                  ? "text-[#fbe9ed] bg-[linear-gradient(180deg,#a33450_0%,#7d0a27_45%,#61051f_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(70, 0, 17, 0.5)]"
+                  ? "text-[#e9fbf3] bg-[linear-gradient(180deg,#2a7a4f_0%,#1b5c3b_45%,#0b4a2e_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(0, 70, 37, 0.5)]"
                   : "liquid-glass-surface glass-lift text-ink"
               }`}
             >
@@ -149,7 +149,7 @@ export function GalleryPageContent() {
                   onClick={() => setSelectedYear(year)}
                   className={`min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isActive
-                      ? "text-[#fbe9ed] bg-[linear-gradient(180deg,#a33450_0%,#7d0a27_45%,#61051f_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(70, 0, 17, 0.5)]"
+                      ? "text-[#e9fbf3] bg-[linear-gradient(180deg,#2a7a4f_0%,#1b5c3b_45%,#0b4a2e_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(0, 70, 37, 0.5)]"
                       : "liquid-glass-surface glass-lift text-ink"
                   }`}
                 >

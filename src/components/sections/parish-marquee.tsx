@@ -25,7 +25,7 @@ export function ParishMarquee({ items = defaultItems }: { items?: string[] }) {
   const loop = [...localizedItems, ...localizedItems];
 
   return (
-    <div className="marquee relative overflow-hidden border-y border-white/10 bg-[#61051f] text-white">
+    <div className="marquee relative overflow-hidden border-y border-white/10 bg-[#056136] text-white">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
       <div className="marquee-mask py-4">
         <span className="sr-only">{localizedItems.join(". ")}.</span>

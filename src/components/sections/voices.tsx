@@ -28,7 +28,7 @@ export function Voices() {
   ];
 
   return (
-    <section className="section-pad relative isolate overflow-hidden bg-[#61051f] text-ink">
+    <section className="section-pad relative isolate overflow-hidden bg-[#056136] text-ink">
       <div className="location-pattern absolute inset-0 opacity-20" />
 
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">

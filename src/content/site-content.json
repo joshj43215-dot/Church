@@ -1,17 +1,17 @@
 {
   "theme": {
     "colors": {
-      "paper": "#61051F",
+      "paper": "#056136",
       "white": "#FFFFFF",
-      "ink": "#F7E9EC",
-      "muted": "#E0C2CA",
-      "line": "#8A1030",
-      "accent": "#A33450",
-      "accentDark": "#EFCBD4",
-      "forest": "#61051F",
-      "forestSoft": "#7D0A27",
-      "cream": "#61051F",
-      "overlay": "rgba(40, 2, 11, 0.62)"
+      "ink": "#E9F7F0",
+      "muted": "#C2E0D2",
+      "line": "#108A51",
+      "accent": "#2A7A4F",
+      "accentDark": "#CBEFDE",
+      "forest": "#056136",
+      "forestSoft": "#2A7A4F",
+      "cream": "#056136",
+      "overlay": "rgba(2, 40, 22, 0.62)"
     },
     "fonts": {
       "pairing": "Cormorant Garamond + Inter",

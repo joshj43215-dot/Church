@@ -118,7 +118,7 @@ export function SafeguardingPageContent() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {data.representatives.map((person, index) => (
               <Reveal key={person.id} delay={index * 90}>
-                <article className="h-full liquid-glass-dark rounded-[var(--radius-card)] p-7 text-white" style={{ backgroundImage: "linear-gradient(160deg, rgba(92, 29, 45, 0.97) 0%, rgba(36, 12, 18, 0.99) 100%)" }}>
+                <article className="h-full liquid-glass-dark rounded-[var(--radius-card)] p-7 text-white" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 63, 0.97) 0%, rgba(12, 36, 25, 0.99) 100%)" }}>
                   <EditableText
                     as="p"
                     path={`pages.safeguarding.representatives.${index}.role`}

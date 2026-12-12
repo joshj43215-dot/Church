@@ -55,7 +55,7 @@ export function ResourcesPageContent() {
 
               return (
                 <Reveal key={item.id} delay={index * 90}>
-                  <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-7 shadow-[0_18px_45px_rgba(40, 2, 11, 0.35)] md:p-9">
+                  <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-7 shadow-[0_18px_45px_rgba(2, 40, 22, 0.35)] md:p-9">
                     <div className="flex items-start justify-between gap-4">
                       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-cream text-accent-dark">
                         <FileText className="h-5 w-5" strokeWidth={1.6} />
@@ -104,7 +104,7 @@ export function ResourcesPageContent() {
                       <button
                         type="button"
                         onClick={() => downloadResource(item)}
-                        className="site-button inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#2b0009]"
+                        className="site-button inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#bce9d4] hover:text-[#002b17]"
                       >
                         <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
                         <EditableText

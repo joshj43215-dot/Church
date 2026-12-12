@@ -54,7 +54,7 @@ export function EventsPageContent() {
                   <a
                     href="/st-benedict-qurbana.ics"
                     download
-                    className="group inline-flex items-center gap-2 rounded-full bg-forest px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#2b0009]"
+                    className="group inline-flex items-center gap-2 rounded-full bg-forest px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#bce9d4] hover:text-[#002b17]"
                   >
                     {t("eventsPage.addCalendar", "Add to calendar")}
                     <ArrowUpRight
@@ -71,7 +71,7 @@ export function EventsPageContent() {
                 </div>
               </article>
 
-              <article className="liquid-glass-dark relative overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(92, 29, 45, 0.97) 0%, rgba(36, 12, 18, 0.99) 100%)" }}>
+              <article className="liquid-glass-dark relative overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 63, 0.97) 0%, rgba(12, 36, 25, 0.99) 100%)" }}>
                 <div className="location-pattern absolute inset-0 opacity-30" />
                 <div className="relative flex h-full flex-col">
                   <p className="eyebrow text-gold/80">{t("eventsPage.stayInTouch", "Stay in touch")}</p>
