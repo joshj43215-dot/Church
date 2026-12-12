@@ -97,7 +97,7 @@ export function VisitSection({
               (chip) => (
                 <span
                   key={chip}
-                  className="rounded-full border border-line bg-white/10 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
+                  className="rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
                 >
                   {chip}
                 </span>
@@ -207,7 +207,7 @@ export function VisitSection({
         <Reveal delay={80}>
           <div className="warm-card mt-8 flex flex-col gap-5 rounded-[1.5rem] p-6 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#efe6d8] text-accent-dark">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#3a2f1a] text-accent-dark">
                 <HeartHandshake className="h-5 w-5" strokeWidth={1.6} />
               </span>
               <div>
