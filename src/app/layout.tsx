@@ -80,6 +80,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fff8f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#162822" },
   ],
 };
 
@@ -100,7 +101,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://impro.usercontent.one" crossOrigin="" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(()=>{try{document.documentElement.classList.add('js');document.documentElement.classList.remove('dark');document.documentElement.dataset.theme='light';}catch(e){document.documentElement.classList.add('js');}})();`,
+            __html: `(()=>{try{const root=document.documentElement;root.classList.add('js');const stored=localStorage.getItem('sbm-accessibility');let pref=null;try{pref=stored?JSON.parse(stored):null}catch{}const t=pref&&pref.theme;const dark=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);root.classList.toggle('dark',dark);root.dataset.theme=dark?'dark':'light';}catch(e){document.documentElement.classList.add('js');}})();`,
           }}
         />
       </head>

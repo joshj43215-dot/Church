@@ -41,14 +41,15 @@ export function AccessibilityToolbar() {
     const frame = window.requestAnimationFrame(() => {
       try {
         const stored = window.localStorage.getItem(STORAGE_KEY);
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         if (stored) {
           const parsed = JSON.parse(stored) as Partial<Prefs> & { theme?: string };
-          const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          const theme: ThemeKey = "light";
+          const theme: ThemeKey = parsed.theme === "dark" || parsed.theme === "light"
+            ? (parsed.theme as ThemeKey)
+            : (systemDark ? "dark" : "light");
           setPrefs({ ...DEFAULTS, ...parsed, theme });
         } else {
-          const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          setPrefs((current) => ({ ...current, theme: "light" }));
+          setPrefs((current) => ({ ...current, theme: systemDark ? "dark" : "light" }));
         }
       } catch {
         // Ignore malformed preferences.
@@ -67,8 +68,9 @@ export function AccessibilityToolbar() {
     root.classList.toggle("high-contrast", prefs.contrast);
     root.classList.toggle("reduce-motion", prefs.motion);
     root.classList.toggle("reduce-transparency", prefs.transparency);
-    root.classList.remove("dark");
-    root.dataset.theme = "light";
+    const dark = prefs.theme === "dark";
+    root.classList.toggle("dark", dark);
+    root.dataset.theme = dark ? "dark" : "light";
 
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
@@ -139,6 +141,20 @@ export function AccessibilityToolbar() {
                   <Plus className="h-4 w-4" strokeWidth={1.8} />
                 </button>
               </div>
+            </div>
+
+            <div>
+              <p className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-muted">
+                Theme
+              </p>
+              <button
+                type="button"
+                onClick={() => setPrefs((current) => ({ ...current, theme: current.theme === "dark" ? "light" : "dark" }))}
+                className="mt-2 inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-forest hover:text-white"
+              >
+                {prefs.theme === "dark" ? <Sun className="h-4 w-4" strokeWidth={1.8} /> : <Moon className="h-4 w-4" strokeWidth={1.8} />}
+                {prefs.theme === "dark" ? "Light" : "Dark"}
+              </button>
             </div>
 
             <button
