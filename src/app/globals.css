@@ -3,16 +3,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #fff8f1;
+  --paper: #1e1912;
   --white: #ffffff;
-  --ink: #1f1a14;
-  --muted: #5c5345;
-  --line: #eadfd2;
+  --ink: #f5ecd8;
+  --muted: #d2c6ae;
+  --line: #4a3f2c;
   --accent: #ff5a3d;
   --accent-dark: #d9422b;
   --forest: #2a2116;
   --forest-soft: #3b2f1d;
-  --cream: #fff1e4;
+  --cream: #2a2318;
   --overlay: rgba(35, 28, 18, 0.46);
   --gold: #ffbf47;
   --rose: #ffd7cc;
@@ -141,8 +141,8 @@ button:not(:disabled):active, [role="button"]:not([aria-disabled="true"]):active
 
 
 body {
-  background: #fbf7f1;
-  color: var(--ink);
+  background: #1e1912;
+  color: #f5ecd8;
   font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   font-weight: 500;
   overflow-x: hidden;
