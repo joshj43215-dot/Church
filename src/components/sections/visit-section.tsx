@@ -18,7 +18,7 @@ const fieldClass =
   "glass-input w-full rounded-[1rem] border px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/55";
 
 const labelClass =
-  "mb-2 block text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-muted";
+  "mb-2 block text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-muted";
 
 export function VisitSection({
   section,
@@ -76,7 +76,7 @@ export function VisitSection({
             <span className="h-px w-8 bg-accent" />
             <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
           </p>
-          <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink">
+          <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
             <EditableText path={`${sectionPath}.data.title`} value={data.title} />
           </h2>
           <EditableText
@@ -97,7 +97,7 @@ export function VisitSection({
               (chip) => (
                 <span
                   key={chip}
-                  className="rounded-full border border-line bg-white/70 px-4 py-2 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-muted"
+                  className="rounded-full border border-line bg-white/70 px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
                 >
                   {chip}
                 </span>
@@ -137,14 +137,14 @@ export function VisitSection({
 
               <div className="relative z-10 grid h-full min-h-[420px] gap-10 p-8 text-white md:p-10 lg:grid-cols-2 lg:items-end">
                 <div>
-                  <span className="inline-flex rounded-full bg-gold/20 px-3 py-1 font-display text-[0.62rem] uppercase tracking-[0.2em] text-gold">
+                  <span className="inline-flex rounded-full bg-gold/20 px-3 py-1 font-display text-[0.72rem] uppercase tracking-[0.2em] text-gold">
                     <EditableText path={`${sectionPath}.data.visitLabel`} value={data.visitLabel} />
                   </span>
                   <EditableText
                     as="h3"
                     path={`${sectionPath}.data.visitTitle`}
                     value={data.visitTitle}
-                    className="mt-7 max-w-sm font-serif text-[clamp(1.9rem,5vw,3.8rem)] font-light leading-[0.98]"
+                    className="mt-7 max-w-sm font-serif text-[clamp(1.9rem,5vw,3.8rem)] font-medium leading-[0.98]"
                   />
                   <p className="mt-5 max-w-sm text-sm leading-7 text-white/75">{t("visit.noPressure", "No pressure, no dress code worries — just come as you are.")}</p>
                 </div>
@@ -189,7 +189,7 @@ export function VisitSection({
                   <a
                     href="/st-benedict-qurbana.ics"
                     download
-                    className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-gold hover:text-gold"
+                    className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors hover:border-gold hover:text-gold"
                   >
                     {t("visit.calendar", "Add Sunday Qurbana to calendar")}
                     <ArrowUpRight
@@ -222,14 +222,14 @@ export function VisitSection({
             <div className="flex flex-wrap gap-2">
               <a
                 href={`mailto:${data.contact.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-forest-soft"
+                className="inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-forest-soft"
               >
                 <Mail className="h-3.5 w-3.5" strokeWidth={1.7} />
                 {t("visit.email", "Email")}
               </a>
               <a
                 href={`tel:${data.contact.phone.split("(")[0].replace(/[^+\d]/g, "")}`}
-                className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
               >
                 <Phone className="h-3.5 w-3.5" strokeWidth={1.7} />
                 {t("visit.call", "Call")}

@@ -35,7 +35,7 @@ export function StorySection({
                 <span className="h-px w-8 bg-accent" />
                 <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
               </p>
-              <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink">
+              <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
                 <EditableText path={`${sectionPath}.data.title`} value={data.title} />
               </h2>
             </Reveal>
@@ -111,7 +111,7 @@ export function StorySection({
               as="h3"
               path={`${sectionPath}.data.leadershipTitle`}
               value={data.leadershipTitle}
-              className="mt-5 font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-light leading-none text-ink"
+              className="mt-5 font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-medium leading-none text-ink"
             />
           </Reveal>
 
@@ -152,10 +152,10 @@ export function StorySection({
                   />
                   {leader.message ? (
                     <EditableText
-                      as="p"
+                      as="blockquote"
                       path={`${sectionPath}.data.leaders.${index}.message`}
                       value={leader.message}
-                      className="mt-4 border-l-2 border-line pl-4 text-sm italic leading-7 text-muted"
+                      className="hang-quote mt-4 border-l-2 border-line pl-4 text-sm italic leading-7 text-muted"
                     />
                   ) : null}
                 </div>

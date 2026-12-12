@@ -77,7 +77,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
                         <p className="mt-4 font-serif text-[1.6rem] leading-[1.35] text-ink">
                           {quote.text}
                         </p>
-                        <cite className="mt-4 block text-[0.68rem] font-semibold uppercase not-italic tracking-[0.2em] text-muted">
+                        <cite className="mt-4 block text-[0.74rem] font-semibold uppercase not-italic tracking-[0.2em] text-muted">
                           {quote.reference}
                         </cite>
                       </blockquote>
@@ -109,7 +109,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
                           key={role.id}
                           className="flex items-baseline justify-between gap-4 border-b border-line pb-3 last:border-0 last:pb-0"
                         >
-                          <span className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                          <span className="text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-muted">
                             {role.role}
                           </span>
                           <span className="text-right text-sm text-ink">{role.name}</span>

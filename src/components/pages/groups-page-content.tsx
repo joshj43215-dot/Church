@@ -53,7 +53,7 @@ export function GroupsPageContent() {
                         {group.title}
                       </h3>
                       <p className="mt-4 flex-1 text-sm leading-7 text-muted">{group.summary}</p>
-                      <span className="mt-6 inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-accent-dark">
+                      <span className="mt-6 inline-flex items-center gap-2 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-accent-dark">
                         {t("groups.learnMore", "Learn more")}
                         <ArrowUpRight
                           className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

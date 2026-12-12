@@ -21,7 +21,7 @@ export function GalleryMarquee({ albums }: { albums: GalleryAlbum[] }) {
               <span className="h-px w-8 bg-accent" />
               {t("gallery.eyebrow", "Gallery")}
             </p>
-            <h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-light leading-none tracking-[-0.02em] text-ink">
+            <h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
               {t("gallery.title", "Life at St. Benedict.")}
             </h2>
           </div>

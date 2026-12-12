@@ -167,7 +167,7 @@ export function BlockToolbar() {
             type="button"
             onMouseDown={(event) => event.preventDefault()}
             onClick={changeAlt}
-            className="rounded-md px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+            className="rounded-md px-2.5 py-1.5 text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
           >
             Alt text
           </button>
@@ -183,7 +183,7 @@ export function BlockToolbar() {
 
             if (next !== null) setPlainValue(next.trim());
           }}
-          className="rounded-md px-2.5 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          className="rounded-md px-2.5 py-1.5 text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
         >
           Edit label
         </button>

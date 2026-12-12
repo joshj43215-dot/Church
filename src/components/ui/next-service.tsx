@@ -121,7 +121,7 @@ export function NextService({ className = "" }: { className?: string }) {
     >
       <span className="inline-flex items-center gap-2">
         <Clock3 className="h-4 w-4 text-gold" strokeWidth={1.6} />
-        <span className="font-display text-[0.56rem] font-semibold uppercase tracking-[0.18em] text-white/75">
+        <span className="font-display text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white/75">
           {t("next.label", "Next Qurbana")}
         </span>
       </span>

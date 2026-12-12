@@ -38,7 +38,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
             {t("visit.parkingTitle", "Easy parking, short walk")}
           </p>
         </div>
-        <span className="shrink-0 whitespace-nowrap rounded-full bg-forest/8 px-3 py-2 text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-forest">
+        <span className="shrink-0 whitespace-nowrap rounded-full bg-forest/8 px-3 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-forest">
           B8 1EP
         </span>
       </div>
@@ -55,7 +55,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-            <p className="mt-2 text-center text-[0.68rem] text-muted">{t("visit.mapHint", "Pinch or scroll to zoom · drag to move the map")}</p>
+            <p className="mt-2 text-center text-[0.74rem] text-muted">{t("visit.mapHint", "Pinch or scroll to zoom · drag to move the map")}</p>
           </>
         ) : (
           <div aria-hidden="true" className="flex h-[320px] w-full items-center justify-center rounded-[1rem] border border-line/60 bg-[#f3efe4]">
@@ -68,9 +68,9 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
         <p><span className="font-semibold text-ink">Car park:</span> St Saviours Rd, B8 1EP</p>
       </div>
       <div className="flex flex-wrap gap-2 border-t border-line/60 px-5 py-4">
-        <button type="button" onClick={() => navigator.clipboard?.writeText('B8 1EP')} className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.copyPostcode", "Copy B8 1EP")}</button>
-        <a href={CHURCH_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.openChurchMaps", "Open church in Maps")}</a>
-        <a href={CAR_PARK_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.openCarParkMaps", "Open car park in Maps")}</a>
+        <button type="button" onClick={() => navigator.clipboard?.writeText('B8 1EP')} className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.copyPostcode", "Copy B8 1EP")}</button>
+        <a href={CHURCH_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.openChurchMaps", "Open church in Maps")}</a>
+        <a href={CAR_PARK_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.openCarParkMaps", "Open car park in Maps")}</a>
       </div>
     </div>
   );

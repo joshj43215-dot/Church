@@ -217,7 +217,7 @@ export function PagesPanel({
             >
               <Layers3 className="h-4 w-4 text-accent-dark" strokeWidth={1.6} />
               <span className="flex-1 text-sm font-medium text-ink">{sectionLabels[section.type]}</span>
-              <span className="text-[0.65rem] uppercase tracking-[0.14em] text-muted">
+              <span className="text-[0.74rem] uppercase tracking-[0.14em] text-muted">
                 0{index + 1}
               </span>
               <ChevronRight className="h-3.5 w-3.5 text-muted" />
@@ -571,7 +571,7 @@ function EventCard({
       >
         <CalendarDays className="h-4 w-4 text-accent-dark" />
         <span className="flex-1 truncate text-sm font-medium text-ink">{event.title}</span>
-        <span className="text-[0.65rem] uppercase tracking-[0.12em] text-muted">{event.date}</span>
+        <span className="text-[0.74rem] uppercase tracking-[0.12em] text-muted">{event.date}</span>
         {open ? (
           <ChevronDown className="h-3.5 w-3.5 text-muted" />
         ) : (
@@ -675,15 +675,15 @@ export function SubmissionsPanel({ onClose }: { onClose?: () => void }) {
           return (
             <article key={submission.id} className="rounded-xl border border-line bg-white p-3">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-accent-dark">
+                <span className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-accent-dark">
                   {submittedLabel}
                 </span>
-                <span className="text-[0.6rem] uppercase tracking-[0.12em] text-muted">
+                <span className="text-[0.7rem] uppercase tracking-[0.12em] text-muted">
                   {submission.source}
                 </span>
               </div>
 
-              <p className="mt-2 text-[0.65rem] text-muted">
+              <p className="mt-2 text-[0.74rem] text-muted">
                 {new Date(submission.created_at).toLocaleString()}
               </p>
 
@@ -746,7 +746,7 @@ export function MobilePanel({
                 key={align}
                 type="button"
                 onClick={() => onUpdatePath("theme.mobile.buttonAlign", align)}
-                className={`rounded-lg border px-2 py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.1em] transition-colors ${
+                className={`rounded-lg border px-2 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.1em] transition-colors ${
                   theme.mobile.buttonAlign === align
                     ? "border-accent bg-accent/5 text-ink"
                     : "border-line text-muted hover:text-ink"
@@ -920,7 +920,7 @@ export function AIPanel({
             <div className="mt-3 max-h-48 space-y-2 overflow-y-auto">
               {preview.operations.map((operation, index) => (
                 <div key={`${operation.path}-${index}`} className="rounded-lg bg-paper px-3 py-2">
-                  <p className="truncate font-mono text-[0.65rem] text-accent-dark">{operation.path}</p>
+                  <p className="truncate font-mono text-[0.74rem] text-accent-dark">{operation.path}</p>
                   <p className="mt-1 truncate text-xs text-muted">
                     {operation.op === "remove" ? "remove" : String(operation.value ?? "")}
                   </p>
@@ -931,14 +931,14 @@ export function AIPanel({
               <button
                 type="button"
                 onClick={() => onApplyOperations(preview.operations)}
-                className="rounded-lg border border-line px-3 py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:border-accent"
+                className="rounded-lg border border-line px-3 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:border-accent"
               >
                 Preview
               </button>
               <button
                 type="button"
                 onClick={() => onApplyAndSave(preview.operations)}
-                className="rounded-lg bg-forest px-3 py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-accent"
+                className="rounded-lg bg-forest px-3 py-2.5 text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-accent"
               >
                 Save
               </button>
@@ -953,7 +953,7 @@ export function AIPanel({
 function StyleGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h3 className="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent-dark">
+      <h3 className="mb-3 text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-accent-dark">
         {title}
       </h3>
       {children}
@@ -963,7 +963,7 @@ function StyleGroup({ title, children }: { title: string; children: ReactNode })
 
 function FieldLabel({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted ${className}`}>
+    <p className={`text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-muted ${className}`}>
       {children}
     </p>
   );
@@ -999,7 +999,7 @@ function CompactField({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-muted">
+      <span className="mb-1 block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">
         {label}
       </span>
       <input
@@ -1030,7 +1030,7 @@ function RangeField({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 flex items-center justify-between text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted">
+      <span className="mb-2 flex items-center justify-between text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-muted">
         {label}
         <span className="font-mono text-ink">
           {Math.round(value * 100) / 100}

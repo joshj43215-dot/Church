@@ -48,7 +48,7 @@ export function MinistryTiles() {
               <span className="h-px w-8 bg-accent" />
               {t("ministries.eyebrow", "Church groups")}
             </p>
-            <h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-light leading-none tracking-[-0.02em] text-ink">
+            <h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
               {t("ministries.title", "Groups at St. Benedict")}
             </h2>
           </Reveal>
@@ -85,7 +85,7 @@ export function MinistryTiles() {
                   <span className="mt-2 line-clamp-3 text-xs leading-5 text-muted">
                     {group.summary}
                   </span>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-ink/70 transition-colors group-hover:text-accent-dark">
+                  <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink/70 transition-colors group-hover:text-accent-dark">
                     {t("ministries.explore", "Explore")}
                     <ArrowUpRight
                       className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

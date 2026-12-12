@@ -110,7 +110,7 @@ export function SafeguardingPageContent() {
                 value={data.representativeTitle}
               />
             </p>
-            <h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-light leading-none text-ink">
+            <h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none text-ink">
               People you can talk to.
             </h2>
           </Reveal>
@@ -213,7 +213,7 @@ export function SafeguardingPageContent() {
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="mt-6 inline-flex w-fit items-center gap-2 border-b border-accent pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-accent-dark hover:text-ink"
+                    className="mt-6 inline-flex w-fit items-center gap-2 border-b border-accent pb-1 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-accent-dark hover:text-ink"
                   >
                     <EditableText
                       path={`pages.safeguarding.helplines.${index}.label`}

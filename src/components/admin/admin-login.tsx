@@ -54,7 +54,7 @@ export function AdminLogin() {
 
           <div className="max-w-xl">
             <p className="eyebrow text-accent">Site editor</p>
-            <h1 className="mt-6 font-serif text-[clamp(3rem,5vw,5.5rem)] font-light leading-[0.95] tracking-[-0.03em]">
+            <h1 className="mt-6 font-serif text-[clamp(3rem,5vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em]">
               Shape every detail.
             </h1>
             <p className="mt-7 max-w-md text-base leading-8 text-white/65">
@@ -83,7 +83,7 @@ export function AdminLogin() {
             <LockKeyhole className="h-5 w-5" strokeWidth={1.7} />
           </div>
 
-          <h2 className="mt-8 font-serif text-5xl font-light leading-none text-ink">Admin login</h2>
+          <h2 className="mt-8 font-serif text-5xl font-medium leading-none text-ink">Admin login</h2>
           <p className="mt-4 text-sm leading-7 text-muted">
             Enter the site editor password stored in your environment settings.
           </p>

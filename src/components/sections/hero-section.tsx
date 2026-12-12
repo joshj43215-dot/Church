@@ -353,7 +353,7 @@ export function HeroSection({
                   <MapPin className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.6} />
                 )}
                 <div className="min-w-0">
-                  <span className="block font-display text-[0.56rem] uppercase tracking-[0.18em] text-white/70">
+                  <span className="block font-display text-[0.74rem] uppercase tracking-[0.18em] text-white/70">
                     {language === "en" ? item.label : t(`hero.meta${index + 1}label`, item.label)}
                   </span>
                   <span className="mt-0.5 block text-sm leading-6 text-white/92">
@@ -390,10 +390,10 @@ export function HeroSection({
                     <EditableText
                       path={`${sectionPath}.data.meta.${index}.label`}
                       value={item.label}
-                      className="block font-display text-[0.58rem] uppercase tracking-[0.2em] text-white/55"
+                      className="block font-display text-[0.7rem] uppercase tracking-[0.2em] text-white/55"
                     />
                   ) : (
-                    <span className="block font-display text-[0.58rem] uppercase tracking-[0.2em] text-white/55">
+                    <span className="block font-display text-[0.7rem] uppercase tracking-[0.2em] text-white/55">
                       {t(`hero.meta${index + 1}label`, item.label)}
                     </span>
                   )}
@@ -416,7 +416,7 @@ export function HeroSection({
 
           <a
             href="#services"
-            className="group flex items-center gap-3 text-[0.68rem] uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-white"
+            className="group flex items-center gap-3 text-[0.74rem] uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-white"
           >
             {t("hero.scroll", "Scroll")}
             <ArrowDown

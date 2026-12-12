@@ -37,7 +37,7 @@ export function Voices() {
             <span className="h-px w-8 bg-accent" />
             {t("voices.eyebrow", "Words we carry")}
           </p>
-          <h2 className="font-editorial mt-5 max-w-2xl text-[clamp(2rem,6vw,4.2rem)] font-light leading-[0.98] tracking-[-0.02em]">
+          <h2 className="font-editorial mt-5 max-w-2xl text-[clamp(2rem,6vw,4.2rem)] font-medium leading-[0.98] tracking-[-0.02em]">
             {t("voices.title", "Voices that shape us.")}
           </h2>
         </Reveal>
@@ -51,7 +51,7 @@ export function Voices() {
                   “{voice.text}”
                 </blockquote>
                 <figcaption className="mt-auto pt-8">
-                  <p className="font-display text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-accent-dark">
+                  <p className="font-display text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-accent-dark">
                     {voice.author}
                   </p>
                   <p className="mt-2 text-xs leading-6 text-muted">{voice.context}</p>

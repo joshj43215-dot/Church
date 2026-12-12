@@ -23,7 +23,7 @@ export function SiteFooter() {
               value={content.site.shortName}
               className="font-serif text-[2rem] leading-none sm:text-[2.6rem]"
             />
-            <p className="mt-3 font-display text-[0.68rem] uppercase tracking-[0.2em] text-gold/90 sm:mt-4 sm:tracking-[0.24em]">
+            <p className="mt-3 font-display text-[0.74rem] uppercase tracking-[0.2em] text-gold/90 sm:mt-4 sm:tracking-[0.24em]">
               {t("footer.tagline", "Malayalam Qurbana every Sunday")}
             </p>
             <EditableText

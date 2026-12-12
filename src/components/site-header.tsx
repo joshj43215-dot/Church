@@ -185,7 +185,7 @@ export function SiteHeader() {
                             <span className="block font-serif text-[1.2rem] leading-none text-ink">
                               {group.title}
                             </span>
-                            <span className="mt-1 block line-clamp-1 text-[0.68rem] leading-5 text-muted">
+                            <span className="mt-1 block line-clamp-1 text-[0.74rem] leading-5 text-muted">
                               {group.summary}
                             </span>
                           </Link>
@@ -193,7 +193,7 @@ export function SiteHeader() {
                       </div>
                       <Link
                         href="/church-groups"
-                        className="mt-2 flex items-center justify-between rounded-xl border-t border-line/70 px-3 pt-3 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:text-accent-dark"
+                        className="mt-2 flex items-center justify-between rounded-xl border-t border-line/70 px-3 pt-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:text-accent-dark"
                       >
                         {t("header.viewAllMinistries", "View all ministries")}
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
@@ -218,7 +218,7 @@ export function SiteHeader() {
               className={`site-button hidden min-w-0 shrink items-center gap-2 whitespace-nowrap rounded-full font-semibold uppercase transition-all duration-300 sm:inline-flex ${
                 language === "en"
                   ? "max-w-[15rem] px-5 py-3 text-[0.72rem] tracking-[0.14em] lg:py-3.5 xl:py-4 xl:tracking-[0.1em] laptop:px-6 laptop:text-[0.85rem] 2xl:max-w-[18rem] 2xl:text-[0.9rem]"
-                  : "max-w-[11rem] px-4 py-2.5 text-[0.62rem] tracking-[0.06em] lg:py-3 lg:text-[0.7rem] xl:py-3.5 laptop:px-5 laptop:text-[0.78rem] 2xl:max-w-[14rem] 2xl:text-[0.84rem]"
+                  : "max-w-[11rem] px-4 py-2.5 text-[0.72rem] tracking-[0.06em] lg:py-3 lg:text-[0.7rem] xl:py-3.5 laptop:px-5 laptop:text-[0.78rem] 2xl:max-w-[14rem] 2xl:text-[0.84rem]"
               } ${
                 scrolled
                   ? "bg-gradient-to-r from-accent to-gold text-white shadow-[0_12px_28px_rgba(255,90,61,0.35)] hover:brightness-105"
@@ -299,7 +299,7 @@ export function SiteHeader() {
                   isActive(item.href) ? "is-active text-accent-dark" : ""
                 }`}
               >
-                <span className="w-6 text-[0.68rem] font-medium tracking-widest text-accent-dark">
+                <span className="w-6 text-[0.74rem] font-medium tracking-widest text-accent-dark">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 {language === "en" ? (
@@ -319,7 +319,7 @@ export function SiteHeader() {
 
           <div className="mt-7 space-y-3 rounded-2xl border border-line bg-paper px-4 py-3">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-display text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted">
+              <span className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">
                 {t("header.language", "Language")}
               </span>
               <LanguageSwitcher tone="light" full tabIndex={open ? 0 : -1} />

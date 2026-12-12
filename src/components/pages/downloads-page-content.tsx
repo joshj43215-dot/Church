@@ -25,7 +25,7 @@ function LinkCard({ item, index }: { item: LinkItem; index: number }) {
           />
         </div>
         <p className="mt-4 flex-1 text-sm leading-7 text-muted">{item.description}</p>
-        <span className="mt-6 inline-flex w-fit items-center gap-2 border-b border-accent pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-accent-dark">
+        <span className="mt-6 inline-flex w-fit items-center gap-2 border-b border-accent pb-1 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-accent-dark">
           {item.label}
         </span>
       </a>
@@ -51,7 +51,7 @@ export function DownloadsPageContent() {
       <section className="section-pad relative overflow-hidden bg-paper">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
-            <h2 className="font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-light leading-none text-ink">
+            <h2 className="font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-medium leading-none text-ink">
               {data.formsTitle}
             </h2>
           </Reveal>
@@ -62,7 +62,7 @@ export function DownloadsPageContent() {
           </div>
 
           <Reveal className="mt-20">
-            <h2 className="font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-light leading-none text-ink">
+            <h2 className="font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-medium leading-none text-ink">
               {data.linksTitle}
             </h2>
           </Reveal>

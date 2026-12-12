@@ -44,7 +44,7 @@ export function PageHero({
               localizedEyebrow
             )}
           </p>
-          <h1 className="font-editorial mt-6 text-[clamp(2.1rem,9vw,6rem)] font-light leading-[1.02] tracking-[-0.02em] sm:mt-8 sm:leading-[0.95]">
+          <h1 className="font-editorial mt-6 text-[clamp(2.1rem,9vw,6rem)] font-medium leading-[1.02] tracking-[-0.02em] sm:mt-8 sm:leading-[0.95]">
             {language === "en" ? (
               <EditableText path={titlePath} value={title} />
             ) : (

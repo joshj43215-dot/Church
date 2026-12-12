@@ -37,7 +37,7 @@ export function SermonsSection({
               <span className="h-px w-8 bg-white/50" />
               <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
             </p>
-            <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] text-white">
+            <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-white">
               <EditableText path={`${sectionPath}.data.title`} value={data.title} />
             </h2>
             <EditableText
@@ -49,7 +49,7 @@ export function SermonsSection({
           </Reveal>
 
           <Reveal delay={120}>
-            <span className="inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-white/70">
+            <span className="inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.16em] text-white/70">
               <Radio className="h-4 w-4 text-accent" strokeWidth={1.5} />
               <EditableText path={`${sectionPath}.data.liveNote`} value={data.liveNote} />
             </span>
@@ -82,7 +82,7 @@ export function SermonsSection({
               as="h3"
               path={`${sectionPath}.data.featured.title`}
               value={data.featured.title}
-              className="mt-6 font-serif text-[clamp(1.9rem,5vw,3.8rem)] font-light leading-[0.95] text-white"
+              className="mt-6 font-serif text-[clamp(1.9rem,5vw,3.8rem)] font-medium leading-[0.95] text-white"
             />
             <p className="mt-5 text-sm text-white/60">
               <EditableText
@@ -181,7 +181,7 @@ export function SermonsSection({
               as="h3"
               path={`${sectionPath}.data.seriesTitle`}
               value={data.seriesTitle}
-              className="mt-5 font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-light leading-none text-white"
+              className="mt-5 font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-medium leading-none text-white"
             />
           </Reveal>
 
@@ -193,7 +193,7 @@ export function SermonsSection({
                     as="p"
                     path={`${sectionPath}.data.series.${index}.scripture`}
                     value={item.scripture}
-                    className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent"
+                    className="text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-accent"
                   />
                   <EditableText
                     as="h4"
@@ -212,7 +212,7 @@ export function SermonsSection({
                       as="span"
                       path={`${sectionPath}.data.series.${index}.messageCount`}
                       value={item.messageCount}
-                      className="text-[0.68rem] uppercase tracking-[0.16em] text-white/45"
+                      className="text-[0.74rem] uppercase tracking-[0.16em] text-white/45"
                     />
                     <Play
                       className="h-4 w-4 text-accent transition-transform duration-300 group-hover:translate-x-1"

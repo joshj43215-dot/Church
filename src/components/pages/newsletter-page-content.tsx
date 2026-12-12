@@ -60,7 +60,7 @@ export function NewsletterPageContent() {
                 <button
                   type="button"
                   onClick={() => setActiveYear("all")}
-                  className={`rounded-full px-4 py-2 text-[0.6rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                  className={`rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
                     activeYear === "all"
                       ? "bg-forest text-white"
                       : "border border-line text-muted hover:text-ink"
@@ -73,7 +73,7 @@ export function NewsletterPageContent() {
                     key={year.id}
                     type="button"
                     onClick={() => setActiveYear(year.year)}
-                    className={`rounded-full px-4 py-2 text-[0.6rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                    className={`rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
                       activeYear === year.year
                         ? "bg-forest text-white"
                         : "border border-line text-muted hover:text-ink"
@@ -82,7 +82,7 @@ export function NewsletterPageContent() {
                     {year.year}
                   </button>
                 ))}
-                <span className="ml-1 text-[0.6rem] uppercase tracking-[0.16em] text-muted">
+                <span className="ml-1 text-[0.7rem] uppercase tracking-[0.16em] text-muted">
                   {totalResults} issues
                 </span>
               </div>
@@ -101,7 +101,7 @@ export function NewsletterPageContent() {
               className={yearIndex > 0 ? "mt-16 border-t border-line pt-14" : ""}
             >
               <Reveal>
-                <h2 className="font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-light leading-none text-ink">
+                <h2 className="font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-medium leading-none text-ink">
                   Newsletters {year.year}
                 </h2>
               </Reveal>

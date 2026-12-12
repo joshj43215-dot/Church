@@ -15,7 +15,7 @@ type UpdatePath = (path: string, value: unknown) => void;
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">
+      <span className="mb-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">
         {label}
       </span>
       {children}
@@ -113,7 +113,7 @@ function Card({
           )}
           <span className="min-w-0 flex-1">
             <span className="block truncate text-xs font-semibold text-ink">{title}</span>
-            {subtitle ? <span className="block truncate text-[0.65rem] text-muted">{subtitle}</span> : null}
+            {subtitle ? <span className="block truncate text-[0.74rem] text-muted">{subtitle}</span> : null}
           </span>
         </button>
         <button
@@ -136,7 +136,7 @@ function AddButton({ label, onClick }: { label: string; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-accent/60 py-3 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-accent-dark transition-colors hover:bg-accent/5"
+      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-accent/60 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.12em] text-accent-dark transition-colors hover:bg-accent/5"
     >
       <Plus className="h-3.5 w-3.5" />
       {label}
@@ -191,7 +191,7 @@ export function ResourcesPanel({
         />
       </div>
 
-      <p className="mt-8 mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted">
+      <p className="mt-8 mb-3 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-muted">
         Resources
       </p>
       <div className="space-y-3">
@@ -302,7 +302,7 @@ export function SafeguardingPanel({
         />
       </div>
 
-      <p className="mt-8 mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted">
+      <p className="mt-8 mb-3 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-muted">
         Safeguarding contacts
       </p>
       <div className="space-y-3">
@@ -527,7 +527,7 @@ export function ContactPanel({
         />
       </div>
 
-      <p className="mt-8 mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted">
+      <p className="mt-8 mb-3 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-muted">
         Form tabs
       </p>
       <div className="space-y-4">
@@ -541,7 +541,7 @@ export function ContactPanel({
         ))}
       </div>
 
-      <p className="mt-8 mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted">
+      <p className="mt-8 mb-3 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-muted">
         Form fields
       </p>
       <div className="space-y-4">

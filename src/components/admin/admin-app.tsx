@@ -241,7 +241,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
             </span>
             <div>
               <p className="text-sm font-semibold leading-none">Site editor</p>
-              <p className="mt-1 text-[0.62rem] uppercase tracking-[0.16em] text-muted">Fluid mode</p>
+              <p className="mt-1 text-[0.72rem] uppercase tracking-[0.16em] text-muted">Fluid mode</p>
             </div>
           </div>
 
@@ -296,7 +296,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="hidden text-[0.65rem] uppercase tracking-[0.14em] text-muted lg:block">
+          <span className="hidden text-[0.74rem] uppercase tracking-[0.14em] text-muted lg:block">
             {isDirty ? "Unsaved changes" : "All changes saved"}
           </span>
           {saveState === "error" ? <span className="text-xs text-red-600">Save failed</span> : null}
@@ -306,7 +306,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
 
       <div className="flex min-h-0 flex-1">
         <nav className="flex w-[196px] shrink-0 flex-col border-r border-line bg-white px-3 py-4">
-          <p className="px-3 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted">
+          <p className="px-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-muted">
             Build
           </p>
           <div className="mt-3 space-y-1">
@@ -360,7 +360,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
             />
           </div>
 
-          <p className="mt-8 px-3 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted">
+          <p className="mt-8 px-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-muted">
             Preview
           </p>
           <div className="mt-3 space-y-1">
@@ -382,7 +382,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
           </div>
 
           <div className="mt-auto rounded-xl bg-cream p-3">
-            <p className="text-[0.68rem] leading-5 text-muted">
+            <p className="text-[0.74rem] leading-5 text-muted">
               Click any text, image, or button on the canvas to edit it.
             </p>
           </div>
@@ -611,7 +611,7 @@ function SectionOverlay({
       }`}
       onMouseDown={(event) => event.stopPropagation()}
     >
-      <span className="px-2 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white/60">
+      <span className="px-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/60">
         {index + 1} · {label}
       </span>
 
@@ -628,7 +628,7 @@ function SectionOverlay({
         type="button"
         onClick={() => onAdd(label, index - 1)}
         title="Add section above"
-        className="rounded-md px-2 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+        className="rounded-md px-2 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-white/75 transition-colors hover:bg-white/10 hover:text-white"
       >
         + Above
       </button>
@@ -636,7 +636,7 @@ function SectionOverlay({
         type="button"
         onClick={() => onAdd(label, index)}
         title="Add section below"
-        className="rounded-md px-2 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+        className="rounded-md px-2 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-white/75 transition-colors hover:bg-white/10 hover:text-white"
       >
         + Below
       </button>
@@ -646,7 +646,7 @@ function SectionOverlay({
       <button
         type="button"
         onClick={onEdit}
-        className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.1em] transition-colors hover:bg-white hover:text-forest"
+        className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.1em] transition-colors hover:bg-white hover:text-forest"
       >
         <Pencil className="h-3 w-3" />
         Edit section

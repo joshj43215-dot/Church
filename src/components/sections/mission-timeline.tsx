@@ -20,7 +20,7 @@ export function MissionTimeline() {
               <span className="h-px w-8 bg-accent" />
               {t("timeline.eyebrow", "Key dates")}
             </p>
-            <h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-light leading-none tracking-[-0.02em] text-ink">
+            <h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
               {t("timeline.title", "Since 2018")}
             </h2>
           </Reveal>
@@ -36,10 +36,10 @@ export function MissionTimeline() {
           {history.map((item, index) => (
             <Reveal key={item.id} delay={index * 120}>
               <div className="liquid-glass-surface glass-lift relative h-full rounded-[1.25rem] p-5 sm:rounded-[1.5rem] sm:p-6">
-                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-forest font-display text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-gold ring-4 ring-white/50">
+                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-forest font-display text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold ring-4 ring-white/50">
                   0{index + 1}
                 </span>
-                <p className="mt-6 font-display text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-accent-dark">
+                <p className="mt-6 font-display text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-accent-dark">
                   {item.period}
                 </p>
                 <p className="mt-3 max-w-xs text-sm leading-6 text-muted sm:leading-7">{item.detail}</p>

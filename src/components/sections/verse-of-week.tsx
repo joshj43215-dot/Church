@@ -89,7 +89,7 @@ export function VerseOfWeek() {
             </span>
 
             <blockquote className="mt-6">
-              <p className="font-serif text-[clamp(1.35rem,3.2vw,2rem)] font-light leading-snug text-ink">
+              <p className="font-serif text-[clamp(1.35rem,3.2vw,2rem)] font-medium leading-snug text-ink">
                 {verse.text}
               </p>
               <cite className="mt-5 block text-[0.72rem] font-semibold uppercase not-italic tracking-[0.2em] text-muted">

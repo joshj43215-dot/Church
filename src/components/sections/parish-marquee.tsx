@@ -33,7 +33,7 @@ export function ParishMarquee({ items = defaultItems }: { items?: string[] }) {
           {loop.map((item, index) => (
             <span
               key={`${item}-${index}`}
-              className="flex items-center gap-8 whitespace-nowrap px-8 font-display text-[0.66rem] font-semibold uppercase tracking-[0.26em] text-white/80"
+              className="flex items-center gap-8 whitespace-nowrap px-8 font-display text-[0.74rem] font-semibold uppercase tracking-[0.26em] text-white/80"
             >
               {item}
               <span className="text-[0.95rem] leading-none text-gold/80">✦</span>

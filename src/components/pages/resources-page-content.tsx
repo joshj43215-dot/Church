@@ -90,7 +90,7 @@ export function ResourcesPageContent() {
                       <button
                         type="button"
                         onClick={() => setExpanded(isOpen ? null : item.id)}
-                        className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
+                        className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
                         aria-expanded={isOpen}
                       >
                         <EditableText
@@ -104,7 +104,7 @@ export function ResourcesPageContent() {
                       <button
                         type="button"
                         onClick={() => downloadResource(item)}
-                        className="site-button inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent"
+                        className="site-button inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent"
                       >
                         <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
                         <EditableText

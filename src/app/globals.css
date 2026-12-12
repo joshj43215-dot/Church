@@ -25,7 +25,7 @@
   --glass-bg-strong: rgba(255, 255, 255, 0.56);
   --glass-border: rgba(255, 255, 255, 0.45);
   --glass-highlight: rgba(255, 255, 255, 0.55);
-  --glass-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0,0,0,0.04);
+  --glass-shadow: 0 12px 32px -8px rgba(10, 30, 22, 0.2), 0 1px 2px rgba(0,0,0,0.04);
   --radius-card: 24px;
   --radius-control: 14px;
   --radius-pill: 999px;
@@ -169,7 +169,7 @@ section[id] {
 
 .eyebrow {
   font-family: var(--font-display-source);
-  font-size: 0.66rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.24em;
   line-height: 1.4;
@@ -527,6 +527,7 @@ section[id] {
 
 .device-mobile .site-button-row {
   justify-content: var(--mobile-button-justify) !important;
+  flex-wrap: wrap;
 }
 
 .device-mobile .site-button {
@@ -820,7 +821,7 @@ html.dark .liquid-glass-surface {
     inset -1px 0 0 0 rgba(255, 255, 255, 0.18),
     inset 0 0 20px rgba(255, 255, 255, 0.05),
     0 22px 54px rgba(0, 0, 0, 0.34),
-    0 4px 12px rgba(0, 0, 0, 0.18);
+    0 4px 12px rgba(10, 30, 22, 0.2);
 }
 html.dark .warm-card {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(24, 35, 31, 0.20) 52%, rgba(255, 255, 255, 0.02) 100%);
@@ -1221,3 +1222,23 @@ img, video, iframe { max-width: 100%; }
 .hero-rise { animation: none !important; opacity: 1 !important; transform: none !important; }
 .glass-lift { transition: none !important; }
 .animated-gradient-text { background: none !important; color: inherit !important; -webkit-background-clip: initial !important; background-clip: initial !important; }
+
+/* polish rules */
+:focus-visible {
+  outline: 2px solid #1f5a45;
+  outline-offset: 3px;
+}
+::selection {
+  background: #d8eadf;
+  color: #142a22;
+}
+html.dark ::selection {
+  background: #2f5a46;
+  color: #f3efe8;
+}
+code, pre, kbd, samp {
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+blockquote, .hang-quote {
+  hanging-punctuation: first;
+}

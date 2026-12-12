@@ -33,7 +33,7 @@ export function ServicesSection({
                 <span className="h-px w-8 bg-accent" />
                 <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
               </p>
-              <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-light leading-[0.95] tracking-[-0.02em] text-ink">
+              <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
                 <EditableText path={`${sectionPath}.data.title`} value={data.title} />
               </h2>
               <EditableText
@@ -57,7 +57,7 @@ export function ServicesSection({
                           as="p"
                           path={`${sectionPath}.data.services.${index}.day`}
                           value={service.day}
-                          className="font-display text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-accent-dark"
+                          className="font-display text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-accent-dark"
                         />
                         <EditableText
                           as="p"
@@ -109,7 +109,7 @@ export function ServicesSection({
                   as="h3"
                   path={`${sectionPath}.data.location.name`}
                   value={data.location.name}
-                  className="mt-5 font-serif text-[2rem] font-light leading-[1.05] sm:mt-7 sm:text-[2.6rem] sm:leading-none md:text-[3.4rem]"
+                  className="mt-5 font-serif text-[2rem] font-medium leading-[1.05] sm:mt-7 sm:text-[2.6rem] sm:leading-none md:text-[3.4rem]"
                 />
 
                 <div className="mt-7 space-y-1 text-white/90">

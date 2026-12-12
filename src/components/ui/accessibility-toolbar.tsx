@@ -117,7 +117,7 @@ export function AccessibilityToolbar() {
 
           <div className="mt-5 space-y-5 text-sm text-ink">
             <div>
-              <p className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-muted">
+              <p className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">
                 Text size
               </p>
               <div className="mt-2 flex items-center gap-2">
@@ -129,7 +129,7 @@ export function AccessibilityToolbar() {
                 >
                   <Minus className="h-4 w-4" strokeWidth={1.8} />
                 </button>
-                <span className="flex-1 text-center text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                <span className="flex-1 text-center text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-muted">
                   {sizeLabels[prefs.size]}
                 </span>
                 <button
@@ -144,13 +144,13 @@ export function AccessibilityToolbar() {
             </div>
 
             <div>
-              <p className="font-display text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-muted">
+              <p className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">
                 Theme
               </p>
               <button
                 type="button"
                 onClick={() => setPrefs((current) => ({ ...current, theme: current.theme === "dark" ? "light" : "dark" }))}
-                className="mt-2 inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-forest hover:text-white"
+                className="mt-2 inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-forest hover:text-white"
               >
                 {prefs.theme === "dark" ? <Sun className="h-4 w-4" strokeWidth={1.8} /> : <Moon className="h-4 w-4" strokeWidth={1.8} />}
                 {prefs.theme === "dark" ? "Light" : "Dark"}
@@ -202,7 +202,7 @@ export function AccessibilityToolbar() {
             >
               <span>
                 Reduce transparency
-                <span className="mt-1 block text-[0.62rem] normal-case tracking-normal text-muted">
+                <span className="mt-1 block text-[0.72rem] normal-case tracking-normal text-muted">
                   Solid backgrounds instead of frosted glass
                 </span>
               </span>
@@ -218,7 +218,7 @@ export function AccessibilityToolbar() {
             <button
               type="button"
               onClick={() => setPrefs(DEFAULTS)}
-              className="inline-flex min-h-[40px] items-center gap-2 py-2 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:text-accent-dark"
+              className="inline-flex min-h-[40px] items-center gap-2 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-muted transition-colors hover:text-accent-dark"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.8} />
               Reset preferences

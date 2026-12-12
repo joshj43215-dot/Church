@@ -13,7 +13,7 @@ import { CarParkVisual } from "@/components/ui/car-park-visual";
 const fieldClass =
   "glass-input w-full rounded-[1rem] px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/55";
 
-const labelClass = "mb-2 block text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-muted";
+const labelClass = "mb-2 block text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-muted";
 
 type TabId = ContactFormData["tabs"][number]["id"];
 
@@ -112,7 +112,7 @@ export function ContactPageContent() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-accent hover:text-accent"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-accent hover:text-accent"
                       >
                         {social.title}
                         <ArrowUpRight className="h-3 w-3" strokeWidth={1.7} />
@@ -194,7 +194,7 @@ export function ContactPageContent() {
                       type="button"
                       onClick={() => changeTab(item.id)}
                       aria-pressed={tab === item.id}
-                      className={`flex-1 rounded-full px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.12em] transition-all ${
+                      className={`flex-1 rounded-full px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.12em] transition-all ${
                         tab === item.id
                           ? "bg-forest text-white shadow-sm"
                           : "text-muted hover:text-ink"
