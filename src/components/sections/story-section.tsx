@@ -9,7 +9,6 @@ import {
 import { Icon } from "@/components/ui/icon";
 import { Reveal } from "@/components/ui/reveal";
 import type { StorySection } from "@/content/types";
-import { useLanguage } from "@/lib/i18n";
 
 export function StorySection({
   section,
@@ -19,7 +18,6 @@ export function StorySection({
   sectionPath: string;
 }) {
   const { data } = section;
-  const { t } = useLanguage();
 
   return (
     <section
@@ -153,15 +151,12 @@ export function StorySection({
                     className="mt-4 text-sm leading-7 text-muted"
                   />
                   {leader.message ? (
-                    <div className="mt-5 rounded-[1rem] border-l-4 border-gold/60 bg-cream/60 px-4 py-3">
-                      <p className="eyebrow text-accent-dark">{t("story.frMessage", "A message from Fr. Fanzwa")}</p>
-                      <EditableText
-                        as="p"
-                        path={`${sectionPath}.data.leaders.${index}.message`}
-                        value={leader.message}
-                        className="mt-2 font-serif text-[1.05rem] leading-7 text-ink/85"
-                      />
-                    </div>
+                    <EditableText
+                      as="p"
+                      path={`${sectionPath}.data.leaders.${index}.message`}
+                      value={leader.message}
+                      className="mt-4 border-l-2 border-line pl-4 text-sm italic leading-7 text-muted"
+                    />
                   ) : null}
                 </div>
               </Reveal>

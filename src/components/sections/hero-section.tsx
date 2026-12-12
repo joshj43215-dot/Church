@@ -264,7 +264,7 @@ export function HeroSection({
               language === "ml"
                 ? "text-[clamp(2rem,10vw,5.9rem)]"
                 : "text-[clamp(2.45rem,11.5vw,7.4rem)]"
-            } hero-rise hero-rise-2 text-reveal`}
+            } hero-rise hero-rise-2`}
           >
             <span aria-hidden="true" className="block">
             {data.titleLines.map((line, index) =>

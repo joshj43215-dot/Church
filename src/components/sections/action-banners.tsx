@@ -33,7 +33,7 @@ export function ActionBanners() {
               <p className="mt-4 max-w-sm text-sm leading-7 text-white/65">
                 {latestIssue?.label ?? "Read the latest parish newsletter"}
               </p>
-              <span className="learn-more mt-auto inline-flex items-center gap-3 pt-8 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-white/85">
+              <span className="mt-auto inline-flex items-center gap-3 pt-8 text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-white/85">
                 {t("action.readNewsletter", "Read the newsletter")}
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -45,7 +45,7 @@ export function ActionBanners() {
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="liquid-glass warm-card organic-shimmer flex h-full flex-col rounded-[1.75rem] p-8 md:p-10">
+          <div className="liquid-glass warm-card flex h-full flex-col rounded-[1.75rem] p-8 md:p-10">
             <HeartHandshake className="h-7 w-7 text-accent-dark" strokeWidth={1.5} />
             <p className="eyebrow mt-7 text-accent-dark">{t("action.support", "Support the mission")}</p>
             <h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-light leading-none text-ink">

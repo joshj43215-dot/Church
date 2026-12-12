@@ -53,9 +53,7 @@ export function NewsletterPageContent() {
                   aria-label="Search newsletters by date"
                   className="w-full bg-transparent text-base text-ink outline-none placeholder:text-muted/60 sm:text-sm"
                 />
-                {query ? (
-                  <button type="button" aria-label="Clear search" onClick={()=>{const el=document.querySelector('input[type=search]') as HTMLInputElement|null; if(el){el.classList.add('dissolve-out'); setTimeout(()=>{setQuery(''); el.classList.remove('dissolve-out');},220);} else {setQuery('');}}} className="text-muted hover:text-ink transition-colors px-1">×</button>
-                ) : null}
+
               </label>
 
               <div className="flex flex-wrap items-center gap-2">

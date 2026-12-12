@@ -74,7 +74,7 @@ export function MinistryTiles() {
               <Reveal key={group.id} delay={(index % 5) * 60}>
                 <Link
                   href={`/church-groups/${group.slug}`}
-                  className="liquid-glass-surface glass-lift tilt-3d card-stack group flex h-full flex-col rounded-[1.25rem] p-5"
+                  className="liquid-glass-surface glass-lift group flex h-full flex-col rounded-[1.25rem] p-5"
                 >
                   <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-accent/20 via-gold/25 to-teal/20 text-accent-dark">
                     <GroupIcon className="h-5 w-5" strokeWidth={1.6} />

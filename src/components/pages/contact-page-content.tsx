@@ -17,21 +17,6 @@ const labelClass = "mb-2 block text-[0.66rem] font-semibold uppercase tracking-[
 
 type TabId = ContactFormData["tabs"][number]["id"];
 
-function burstConfetti(x=window.innerWidth/2, y=window.innerHeight/2){
-  const colors=["#e8c96a","#5a8f72","#f2a65a","#fff3c4","#7bb89a","#e07a5f"];
-  for(let i=0;i<18;i++){
-    const d=document.createElement("span");
-    d.className="confetti-piece";
-    const angle=(Math.PI*2*i)/18; const dist=40+Math.random()*80;
-    d.style.left=x+"px"; d.style.top=y+"px";
-    d.style.background=colors[i%colors.length];
-    d.style.setProperty("--cx", Math.cos(angle)*dist+"px");
-    d.style.setProperty("--cy", Math.sin(angle)*dist+60+"px");
-    document.body.appendChild(d);
-    setTimeout(()=>d.remove(),950);
-  }
-}
-
 export function ContactPageContent() {
   const { content } = useSiteContent();
   const { t } = useLanguage();
