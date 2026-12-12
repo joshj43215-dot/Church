@@ -58,7 +58,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
             <p className="mt-2 text-center text-[0.74rem] text-muted">{t("visit.mapHint", "Pinch or scroll to zoom · drag to move the map")}</p>
           </>
         ) : (
-          <div aria-hidden="true" className="flex h-[320px] w-full items-center justify-center rounded-[1rem] border border-line/60 bg-[#2a0610]">
+          <div aria-hidden="true" className="flex h-[320px] w-full items-center justify-center rounded-[1rem] border border-line/60 bg-[#2a060f]">
             <p className="text-[0.72rem] text-muted">{t("visit.mapLoading", "Map loading…")}</p>
           </div>
         )}

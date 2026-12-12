@@ -31,7 +31,7 @@ export function FirstLoadIntro() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-[linear-gradient(160deg,#61051f_0%,#3d0314_100%)]"
+      className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-[#61051f]"
       style={{ transition: "opacity 500ms cubic-bezier(0.22,1,0.36,1)", opacity: leaving ? 0 : 1, pointerEvents: leaving ? "none" : "auto", animation: "introAutoFade 600ms ease 1750ms forwards" }}
     >
       <div className="absolute h-64 w-64 rounded-full bg-[#e9bcc7]/20 blur-3xl" style={{ animation: "introFloat 1.8s ease-in-out infinite" }} />
@@ -39,11 +39,11 @@ export function FirstLoadIntro() {
         <p className="text-[0.74rem] font-semibold uppercase tracking-[0.34em] text-[#efcbd4]" style={{ animation: "introRise .7s cubic-bezier(0.22,1,0.36,1) both" }}>
           Welcome to
         </p>
-        <p className="mt-4 font-serif text-[clamp(2.2rem,7vw,4rem)] leading-none tracking-[-0.03em] text-[#f7ecd6]" style={{ animation: "introRise .8s .08s cubic-bezier(0.22,1,0.36,1) both" }}>
+        <p className="mt-4 font-serif text-[clamp(2.2rem,7vw,4rem)] leading-none tracking-[-0.03em] text-[#f7d6de]" style={{ animation: "introRise .8s .08s cubic-bezier(0.22,1,0.36,1) both" }}>
           St. Benedict
         </p>
-        <div className="mx-auto mt-5 h-[2px] w-24 origin-left rounded-full bg-[#d9b265]" style={{ animation: "introLine .9s .18s cubic-bezier(0.22,1,0.36,1) both" }} />
-        <p className="mt-5 text-[0.72rem] font-medium tracking-[0.18em] text-[#e3c3c9]" style={{ animation: "introRise .8s .22s cubic-bezier(0.22,1,0.36,1) both" }}>
+        <div className="mx-auto mt-5 h-[2px] w-24 origin-left rounded-full bg-[#d96582]" style={{ animation: "introLine .9s .18s cubic-bezier(0.22,1,0.36,1) both" }} />
+        <p className="mt-5 text-[0.72rem] font-medium tracking-[0.18em] text-[#e3c3cb]" style={{ animation: "introRise .8s .22s cubic-bezier(0.22,1,0.36,1) both" }}>
           Saltley · Birmingham
         </p>
       </div>

@@ -106,7 +106,7 @@ export function SiteHeader() {
         <div
           className={`mx-auto max-w-[1440px] rounded-[2rem] transition-all duration-500 lg:max-w-[1600px] lg:rounded-[2.75rem] 2xl:max-w-[1760px] 2xl:rounded-[3rem] ${
             scrolled
-              ? "liquid-glass shadow-[0_16px_44px_rgba(40,2,12,0.45)]"
+              ? "liquid-glass shadow-[0_16px_44px_rgba(40, 2, 11, 0.45)]"
               : "bg-transparent border-transparent shadow-none"
           }`}
         >
@@ -174,7 +174,7 @@ export function SiteHeader() {
                 <div key={item.href} className="group relative">
                   {link}
                   <div className="pointer-events-none absolute left-1/2 top-full z-50 w-[32rem] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    <div className="liquid-glass rounded-[1.5rem] p-4 shadow-[0_24px_60px_rgba(40,2,12,0.45)]">
+                    <div className="liquid-glass rounded-[1.5rem] p-4 shadow-[0_24px_60px_rgba(40, 2, 11, 0.45)]">
                       <div className="grid grid-cols-2 gap-1">
                         {content.pages.groups.groups.map((group) => (
                           <Link
@@ -221,8 +221,8 @@ export function SiteHeader() {
                   : "max-w-[11rem] px-4 py-2.5 text-[0.72rem] tracking-[0.06em] lg:py-3 lg:text-[0.7rem] xl:py-3.5 laptop:px-5 laptop:text-[0.78rem] 2xl:max-w-[14rem] 2xl:text-[0.84rem]"
               } ${
                 scrolled
-                  ? "bg-[linear-gradient(180deg,#a3344d_0%,#7d0a2a_45%,#61051f_100%)] text-[#fbeee9] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_24px_-8px_rgba(70,0,18,0.55)] hover:brightness-105"
-                  : "border border-[#e9bcc7]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#e9bcc7] hover:text-[#fbeee9]"
+                  ? "bg-[linear-gradient(180deg,#a33450_0%,#7d0a27_45%,#61051f_100%)] text-[#fbe9ed] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_24px_-8px_rgba(70, 0, 17, 0.55)] hover:brightness-105"
+                  : "border border-[#e9bcc7]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#e9bcc7] hover:text-[#fbe9ed]"
               }`}
             >
               <span className="min-w-0 truncate">
@@ -242,7 +242,7 @@ export function SiteHeader() {
               className={`relative z-10 grid h-11 w-11 touch-manipulation place-items-center rounded-full border transition-colors duration-300 lg:h-12 lg:w-12 xl:hidden ${
                 scrolled
                   ? "border-line text-ink hover:bg-forest hover:text-white"
-                  : "border-[#e9bcc7]/50 text-white hover:bg-[#e9bcc7] hover:text-[#fbeee9]"
+                  : "border-[#e9bcc7]/50 text-white hover:bg-[#e9bcc7] hover:text-[#fbe9ed]"
               }`}
             >
               {open ? <X className="h-5 w-5" strokeWidth={1.7} /> : <Menu className="h-5 w-5" strokeWidth={1.7} />}
@@ -269,7 +269,7 @@ export function SiteHeader() {
 
         {showDrawer ? (
           <aside
-            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain border border-[#e9bcc7]/25 bg-[linear-gradient(160deg,#61051f_0%,#3d0314_100%)]/95 shadow-[0_30px_70px_rgba(10,8,4,0.55)] backdrop-none rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
+            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain border border-[#e9bcc7]/25 bg-[#61051f]/95 shadow-[0_30px_70px_rgba(10, 4, 5, 0.55)] backdrop-none rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
               open
                 ? "pointer-events-auto translate-y-0 opacity-100 shadow-2xl duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 : "pointer-events-none -translate-y-[110%] opacity-0 shadow-none duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"
@@ -277,14 +277,14 @@ export function SiteHeader() {
             style={{
               // The drawer is a fixed dark-gold sheet: pin the theme variables
               // locally so the sheet always stays gold-on-dark.
-              "--paper": "#3d0314",
-              "--ink": "#f7ece9",
-              "--muted": "#e3c3c9",
-              "--line": "#6d0f28",
-              "--accent": "#7d0a2a",
+              "--paper": "#3d0311",
+              "--ink": "#f7e9ec",
+              "--muted": "#e3c3cb",
+              "--line": "#6d0f26",
+              "--accent": "#7d0a27",
               "--accent-dark": "#efcbd4",
               "--forest": "#61051f",
-              "--cream": "#2a0610",
+              "--cream": "#2a060f",
             } as CSSProperties}
           >
           <nav className="mt-5 flex flex-col sm:mt-8" aria-label="Mobile navigation">
@@ -349,7 +349,7 @@ export function SiteHeader() {
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
               path="site.visitCtaLabel"
-              className="site-button flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 sm:px-6 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbeee9]"
+              className="site-button flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 sm:px-6 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbe9ed]"
             >
               {language === "en"
                 ? content.site.visitCtaLabel

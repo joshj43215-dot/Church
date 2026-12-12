@@ -79,7 +79,7 @@ export function ContactPageContent() {
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <Reveal className="space-y-8">
-              <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 67, 0.97) 0%, rgba(12, 36, 26, 0.99) 100%)" }}>
+              <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(92, 29, 45, 0.97) 0%, rgba(36, 12, 18, 0.99) 100%)" }}>
                 <p className="eyebrow text-accent">
                   <EditableText path="pages.contact.addressTitle" value={data.addressTitle} />
                 </p>
@@ -392,7 +392,7 @@ export function ContactPageContent() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbeee9] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbe9ed] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                       {submitting ? (
                         "Sending…"

@@ -21,7 +21,7 @@ export function ActionBanners() {
             href={latestIssue?.href ?? "/newsletter"}
             target={latestIssue ? "_blank" : undefined}
             rel={latestIssue ? "noopener noreferrer" : undefined}
-            className="liquid-glass-dark group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 67, 0.97) 0%, rgba(12, 36, 26, 0.99) 100%)" }}
+            className="liquid-glass-dark group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(92, 29, 45, 0.97) 0%, rgba(36, 12, 18, 0.99) 100%)" }}
           >
             <div className="location-pattern absolute inset-0 opacity-40" />
             <div className="relative flex h-full flex-col">
@@ -60,7 +60,7 @@ export function ActionBanners() {
                   href={giftAid.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbeee9]"
+                  className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e9bcc7] hover:text-[#fbe9ed]"
                 >
                   {t("action.giftAidForm", "Gift Aid form")}
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />

@@ -73,7 +73,7 @@ export function ServicesSection({
                         />
                       </div>
                     </div>
-                    <span className="hidden h-10 w-10 place-items-center rounded-full bg-white/10 text-ink transition-all duration-300 group-hover:bg-[#e9bcc7] group-hover:text-[#fbeee9] sm:grid">
+                    <span className="hidden h-10 w-10 place-items-center rounded-full bg-white/10 text-ink transition-all duration-300 group-hover:bg-[#e9bcc7] group-hover:text-[#fbe9ed] sm:grid">
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                     </span>
                   </div>
@@ -87,7 +87,7 @@ export function ServicesSection({
               className="shine-card personality-card liquid-glass-dark relative w-full overflow-hidden rounded-[1.5rem] p-5 text-white sm:rounded-[2rem] sm:p-8 md:p-12"
               style={{
                 backgroundImage:
-                  "linear-gradient(160deg, rgba(29, 92, 67, 0.97) 0%, rgba(12, 36, 26, 0.99) 100%)",
+                  "linear-gradient(160deg, rgba(92, 29, 45, 0.97) 0%, rgba(36, 12, 18, 0.99) 100%)",
               }}
             >
               <div className="location-pattern absolute inset-0 opacity-60" />
