@@ -450,7 +450,7 @@ section[id] {
   bottom: -0.04em;
   width: 98%;
   height: 0.14em;
-  background: linear-gradient(90deg, rgba(255, 191, 71, 0.75), rgba(255, 90, 61, 0.5), rgba(46, 196, 182, 0.38));
+  background: rgba(255,255,255,0.35);
   border-radius: 999px;
   z-index: -1;
   transform: rotate(-0.5deg);
