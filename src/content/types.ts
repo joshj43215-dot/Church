@@ -145,7 +145,7 @@ export interface StoryData {
   image: ImageAsset;
   verse: { text: string; reference: string };
   values: { id: string; title: string; description: string; icon: IconName }[];
-  leaders: { id: string; name: string; role: string; bio: string; image: ImageAsset }[];
+  leaders: { id: string; name: string; role: string; bio: string; message?: string; image: ImageAsset }[];
 }
 
 export interface EventsData {
