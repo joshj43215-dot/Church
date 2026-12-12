@@ -127,12 +127,6 @@ export function SiteFooter() {
             ) : (
               <p>{t("footer.photoCredit", content.site.photoCredit)}</p>
             )}
-            <a
-              href="/emulator"
-              className="inline-flex min-h-[36px] items-center py-1 font-semibold uppercase tracking-[0.16em] text-gold/90 transition-colors hover:text-gold"
-            >
-              Phone preview
-            </a>
           </div>
         </div>
         </div>
