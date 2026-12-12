@@ -38,7 +38,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
             {t("visit.parkingTitle", "Easy parking, short walk")}
           </p>
         </div>
-        <span className="shrink-0 whitespace-nowrap rounded-full bg-forest/8 px-3 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-forest">
+        <span className="shrink-0 whitespace-nowrap rounded-full bg-[#e8c678]/15 px-3 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#e8c678]">
           B8 1EP
         </span>
       </div>

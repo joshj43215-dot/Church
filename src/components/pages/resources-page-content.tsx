@@ -55,7 +55,7 @@ export function ResourcesPageContent() {
 
               return (
                 <Reveal key={item.id} delay={index * 90}>
-                  <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-7 shadow-[0_18px_45px_rgba(29,42,36,0.05)] md:p-9">
+                  <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-7 shadow-[0_18px_45px_rgba(20,14,6,0.35)] md:p-9">
                     <div className="flex items-start justify-between gap-4">
                       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-cream text-accent-dark">
                         <FileText className="h-5 w-5" strokeWidth={1.6} />

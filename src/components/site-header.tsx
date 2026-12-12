@@ -106,7 +106,7 @@ export function SiteHeader() {
         <div
           className={`mx-auto max-w-[1440px] rounded-[2rem] transition-all duration-500 lg:max-w-[1600px] lg:rounded-[2.75rem] 2xl:max-w-[1760px] 2xl:rounded-[3rem] ${
             scrolled
-              ? "liquid-glass shadow-[0_16px_44px_rgba(28,25,23,0.12)]"
+              ? "liquid-glass shadow-[0_16px_44px_rgba(20,14,6,0.45)]"
               : "bg-transparent border-transparent shadow-none"
           }`}
         >
@@ -174,7 +174,7 @@ export function SiteHeader() {
                 <div key={item.href} className="group relative">
                   {link}
                   <div className="pointer-events-none absolute left-1/2 top-full z-50 w-[32rem] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    <div className="liquid-glass rounded-[1.5rem] p-4 shadow-[0_24px_60px_rgba(20,59,45,0.22)]">
+                    <div className="liquid-glass rounded-[1.5rem] p-4 shadow-[0_24px_60px_rgba(20,14,6,0.45)]">
                       <div className="grid grid-cols-2 gap-1">
                         {content.pages.groups.groups.map((group) => (
                           <Link
@@ -221,7 +221,7 @@ export function SiteHeader() {
                   : "max-w-[11rem] px-4 py-2.5 text-[0.72rem] tracking-[0.06em] lg:py-3 lg:text-[0.7rem] xl:py-3.5 laptop:px-5 laptop:text-[0.78rem] 2xl:max-w-[14rem] 2xl:text-[0.84rem]"
               } ${
                 scrolled
-                  ? "bg-gradient-to-r from-accent to-gold text-white shadow-[0_12px_28px_rgba(255,90,61,0.35)] hover:brightness-105"
+                  ? "bg-[linear-gradient(180deg,#f3d37a_0%,#d4a84a_45%,#b8872f_100%)] text-[#2a1d08] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_24px_-8px_rgba(120,85,25,0.55)] hover:brightness-105"
                   : "border border-[#e8c678]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#e8c678] hover:text-[#2a1d08]"
               }`}
             >
