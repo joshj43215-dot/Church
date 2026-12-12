@@ -107,7 +107,7 @@ export function SiteHeader() {
           className={`mx-auto max-w-[1440px] rounded-[2rem] transition-all duration-500 lg:max-w-[1600px] lg:rounded-[2.75rem] 2xl:max-w-[1760px] 2xl:rounded-[3rem] ${
             scrolled
               ? "liquid-glass shadow-[0_16px_44px_rgba(28,25,23,0.12)]"
-              : "liquid-glass-dark border-white/20 shadow-[0_12px_34px_rgba(0,0,0,0.16)]"
+              : "bg-transparent border-transparent shadow-none"
           }`}
         >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-1.5 sm:px-5 sm:py-2 md:px-8 lg:max-w-[1600px] lg:py-3 xl:px-6 xl:py-4 laptop:gap-4 2xl:max-w-[1760px] 2xl:py-5">
