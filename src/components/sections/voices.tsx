@@ -28,7 +28,7 @@ export function Voices() {
   ];
 
   return (
-    <section className="section-pad relative isolate overflow-hidden bg-gradient-to-br from-[#f8f1e8] via-[#fbf7f1] to-[#efe4d4] text-ink dark:from-[#121815] dark:via-[#0f1513] dark:to-[#141d18]">
+    <section className="section-pad relative isolate overflow-hidden bg-[linear-gradient(160deg,#332a17_0%,#241d11_55%,#1d170d_100%)] text-ink">
       <div className="location-pattern absolute inset-0 opacity-20" />
 
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">

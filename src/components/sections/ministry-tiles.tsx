@@ -40,7 +40,7 @@ export function MinistryTiles() {
   if (groups.length === 0) return null;
 
   return (
-    <section className="section-pad relative overflow-hidden bg-[#fbf7f1] dark:bg-[#101613]">
+    <section className="section-pad relative overflow-hidden bg-paper">
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <Reveal>

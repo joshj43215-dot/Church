@@ -138,7 +138,7 @@ export function SermonsSection({
                 target="_blank"
                 rel="noopener noreferrer"
                 path={`${sectionPath}.data.watchLabel`}
-                className="site-button inline-flex items-center gap-2 rounded-full bg-white px-4 sm:px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-forest transition-colors hover:bg-accent hover:text-white"
+                className="site-button inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,#f3d37a_0%,#d4a84a_45%,#b8872f_100%)] px-4 sm:px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#2a1d08] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-all hover:brightness-105"
               >
                 <Play className="h-4 w-4" strokeWidth={1.8} />
                 {data.watchLabel}

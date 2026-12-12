@@ -180,7 +180,7 @@ export function SiteHeader() {
                           <Link
                             key={group.id}
                             href={`/church-groups/${group.slug}`}
-                            className="group/item rounded-xl px-3 py-2.5 transition-colors hover:bg-white/60"
+                            className="group/item rounded-xl px-3 py-2.5 transition-colors hover:bg-white/10"
                           >
                             <span className="block font-serif text-[1.2rem] leading-none text-ink">
                               {group.title}
@@ -222,7 +222,7 @@ export function SiteHeader() {
               } ${
                 scrolled
                   ? "bg-gradient-to-r from-accent to-gold text-white shadow-[0_12px_28px_rgba(255,90,61,0.35)] hover:brightness-105"
-                  : "border border-white/35 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-white hover:text-forest"
+                  : "border border-[#e8c678]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#e8c678] hover:text-[#2a1d08]"
               }`}
             >
               <span className="min-w-0 truncate">
@@ -242,7 +242,7 @@ export function SiteHeader() {
               className={`relative z-10 grid h-11 w-11 touch-manipulation place-items-center rounded-full border transition-colors duration-300 lg:h-12 lg:w-12 xl:hidden ${
                 scrolled
                   ? "border-line text-ink hover:bg-forest hover:text-white"
-                  : "border-white/50 text-white hover:bg-white hover:text-forest"
+                  : "border-[#e8c678]/50 text-white hover:bg-[#e8c678] hover:text-[#2a1d08]"
               }`}
             >
               {open ? <X className="h-5 w-5" strokeWidth={1.7} /> : <Menu className="h-5 w-5" strokeWidth={1.7} />}
@@ -269,22 +269,22 @@ export function SiteHeader() {
 
         {showDrawer ? (
           <aside
-            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain border border-white/70 bg-[#fff8f1]/95 shadow-[0_30px_70px_rgba(10,25,18,0.35)] backdrop-none rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
+            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain border border-[#e8c678]/25 bg-[linear-gradient(160deg,#3b2f18_0%,#241c10_100%)]/95 shadow-[0_30px_70px_rgba(10,8,4,0.55)] backdrop-none rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
               open
                 ? "pointer-events-auto translate-y-0 opacity-100 shadow-2xl duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 : "pointer-events-none -translate-y-[110%] opacity-0 shadow-none duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"
             }`}
             style={{
-              // The drawer is a fixed light sheet: pin the theme variables locally so
-              // dark mode never turns its text light-on-cream (unreadable).
-              "--paper": "#fff8f1",
-              "--ink": "#1f1a17",
-              "--muted": "#6a625a",
-              "--line": "#eadfd2",
-              "--accent": "#ff5a3d",
-              "--accent-dark": "#d9422b",
-              "--forest": "#2a2116",
-              "--cream": "#fff1e4",
+              // The drawer is a fixed dark-gold sheet: pin the theme variables
+              // locally so the sheet always stays gold-on-dark.
+              "--paper": "#241c10",
+              "--ink": "#f5ecd8",
+              "--muted": "#cbbca1",
+              "--line": "#4a3f2c",
+              "--accent": "#d4a84a",
+              "--accent-dark": "#e2c184",
+              "--forest": "#3a2f1a",
+              "--cream": "#2a2318",
             } as CSSProperties}
           >
           <nav className="mt-5 flex flex-col sm:mt-8" aria-label="Mobile navigation">
@@ -349,7 +349,7 @@ export function SiteHeader() {
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
               path="site.visitCtaLabel"
-              className="site-button flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 sm:px-6 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-accent-dark"
+              className="site-button flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 sm:px-6 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#e8c678] hover:text-[#2a1d08]"
             >
               {language === "en"
                 ? content.site.visitCtaLabel

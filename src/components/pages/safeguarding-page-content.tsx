@@ -21,7 +21,7 @@ export function SafeguardingPageContent() {
         descriptionPath="pages.safeguarding.intro"
       />
 
-      <section className="section-pad relative overflow-hidden bg-white">
+      <section className="section-pad relative overflow-hidden bg-cream">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow flex items-center gap-3 text-accent-dark">
@@ -74,7 +74,7 @@ export function SafeguardingPageContent() {
         </div>
       </section>
 
-      <section className="section-pad relative overflow-hidden bg-white">
+      <section className="section-pad relative overflow-hidden bg-cream">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow flex items-center gap-3 text-accent-dark">
@@ -186,7 +186,7 @@ export function SafeguardingPageContent() {
         </div>
       </section>
 
-      <section className="section-pad relative overflow-hidden bg-white">
+      <section className="section-pad relative overflow-hidden bg-cream">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
             <p className="eyebrow text-accent-dark">

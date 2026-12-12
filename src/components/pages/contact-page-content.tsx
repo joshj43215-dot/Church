@@ -392,7 +392,7 @@ export function ContactPageContent() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#e8c678] hover:text-[#2a1d08] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                       {submitting ? (
                         "Sending…"
@@ -420,7 +420,7 @@ export function ContactPageContent() {
         </div>
       </section>
 
-      <section className="section-pad relative overflow-hidden bg-white">
+      <section className="section-pad relative overflow-hidden bg-cream">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
             <p className="eyebrow text-accent-dark">{data.privacyTitle}</p>

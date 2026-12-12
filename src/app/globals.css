@@ -8,16 +8,16 @@
   --ink: #f5ecd8;
   --muted: #d2c6ae;
   --line: #4a3f2c;
-  --accent: #ff5a3d;
-  --accent-dark: #d9422b;
+  --accent: #b98a33;
+  --accent-dark: #e2c184;
   --forest: #2a2116;
   --forest-soft: #3b2f1d;
   --cream: #2a2318;
   --overlay: rgba(35, 28, 18, 0.46);
-  --gold: #ffbf47;
-  --rose: #ffd7cc;
-  --teal: #796db8;
-  --violet: #7c6cff;
+  --gold: #e8c678;
+  --rose: #e6cfa8;
+  --teal: #c9a86a;
+  --violet: #d8c08a;
   /* Apple-like Liquid Glass tokens */
   --glass-tint: rgba(255, 255, 255, 0.14);
   --glass-tint-strong: rgba(255, 255, 255, 0.22);
@@ -43,8 +43,8 @@ html.dark .site-theme-root {
   --ink: #f3efe6 !important;
   --muted: #c9beb0 !important;
   --line: #3a322c !important;
-  --accent: #ff7a62 !important;
-  --accent-dark: #ff9a86 !important;
+  --accent: #b98a33 !important;
+  --accent-dark: #e2c184 !important;
   --forest: #1c1812 !important;
   --forest-soft: #2a241a !important;
   --cream: #1b1815 !important;
@@ -56,13 +56,13 @@ html.dark {
   --ink: #f6efe6;
   --muted: #c9beb0;
   --line: #3a322c;
-  --accent: #ff8a6a;
-  --accent-dark: #ffb08f;
+  --accent: #b98a33;
+  --accent-dark: #e2c184;
   --forest: #1c1812;
   --forest-soft: #2a241a;
   --cream: #1b1815;
   --overlay: rgba(10, 8, 6, 0.62);
-  --gold: #e5b96b;
+  --gold: #e8c678;
   --rose: #5a3a36;
   --teal: #ab9bcb;
   --violet: #b0a0ff;
@@ -275,9 +275,15 @@ section[id] {
 .liquid-glass-surface {
   position: relative;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid rgba(42, 36, 30, 0.1);
-  box-shadow: none;
+  background:
+    radial-gradient(120% 90% at 6% -18%, rgba(255, 232, 170, 0.16) 0%, rgba(255, 232, 170, 0.03) 46%, transparent 64%),
+    linear-gradient(160deg, rgba(74, 60, 32, 0.92) 0%, rgba(40, 32, 18, 0.95) 62%, rgba(28, 22, 12, 0.96) 100%);
+  border: 1px solid rgba(232, 198, 120, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 233, 174, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 14px 34px -14px rgba(12, 8, 4, 0.65);
+  color: #f5ecd8;
 }
 
 .liquid-glass-dark {
@@ -772,47 +778,29 @@ html.reduce-transparency .liquid-glass-surface {
 }
 
 html.reduce-transparency .liquid-glass-dark {
-  background-color: rgba(40, 32, 24, 0.92) !important;
+  background-color: rgba(50, 40, 20, 0.96) !important;
   background-image: none !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
   box-shadow: 0 12px 30px rgba(8, 24, 18, 0.18) !important;
   color: #fff !important;
 }
 
-html.dark .liquid-glass {
-  background:
-    radial-gradient(130% 100% at 6% -20%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 62%),
-    radial-gradient(90% 85% at 105% 112%, rgba(112, 219, 255, 0.1) 0%, transparent 58%),
-    linear-gradient(160deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 48%, rgba(18, 24, 21, 0.08) 100%);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.16),
-    inset 1px 0 0 0 rgba(255, 255, 255, 0.2),
-    inset -1px 0 0 0 rgba(255, 255, 255, 0.2),
-    inset 0 0 24px rgba(255, 255, 255, 0.06),
-    0 28px 70px rgba(0, 0, 0, 0.4),
-    0 6px 18px rgba(0, 0, 0, 0.2);
-}
+html.dark .liquid-glass,
 html.dark .liquid-glass-surface {
   background:
-    radial-gradient(130% 100% at 6% -18%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 44%, transparent 62%),
-    radial-gradient(90% 80% at 104% 112%, rgba(112, 219, 255, 0.08) 0%, transparent 56%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.02) 0%, rgba(16, 22, 19, 0.08) 100%);
-  border-color: rgba(255, 255, 255, 0.2);
+    radial-gradient(120% 90% at 6% -18%, rgba(255, 232, 170, 0.16) 0%, rgba(255, 232, 170, 0.03) 46%, transparent 64%),
+    linear-gradient(160deg, rgba(74, 60, 32, 0.92) 0%, rgba(40, 32, 18, 0.95) 62%, rgba(28, 22, 12, 0.96) 100%);
+  border-color: rgba(232, 198, 120, 0.22);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.14),
-    inset 1px 0 0 0 rgba(255, 255, 255, 0.18),
-    inset -1px 0 0 0 rgba(255, 255, 255, 0.18),
-    inset 0 0 20px rgba(255, 255, 255, 0.05),
-    0 22px 54px rgba(0, 0, 0, 0.34),
-    0 4px 12px rgba(30, 24, 20, 0.2);
+    inset 0 1px 0 rgba(255, 233, 174, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 14px 34px -14px rgba(12, 8, 4, 0.65);
 }
+
 html.dark .warm-card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(24, 35, 31, 0.20) 52%, rgba(255, 255, 255, 0.02) 100%);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: linear-gradient(160deg, rgba(74, 60, 32, 0.55) 0%, rgba(40, 32, 18, 0.85) 100%);
+  border-color: rgba(232, 198, 120, 0.22);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 233, 174, 0.18);
 }
 html.dark .glass-input {
   background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
@@ -1211,12 +1199,12 @@ img, video, iframe { max-width: 100%; }
 
 /* polish rules */
 :focus-visible {
-  outline: 2px solid #8a6a32;
+  outline: 2px solid #e2c184;
   outline-offset: 3px;
 }
 ::selection {
-  background: #efe6d8;
-  color: #1f1a17;
+  background: #8a6a32;
+  color: #f7ecd6;
 }
 html.dark ::selection {
   background: #8a6a32;

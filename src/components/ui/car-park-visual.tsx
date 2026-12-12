@@ -58,7 +58,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
             <p className="mt-2 text-center text-[0.74rem] text-muted">{t("visit.mapHint", "Pinch or scroll to zoom · drag to move the map")}</p>
           </>
         ) : (
-          <div aria-hidden="true" className="flex h-[320px] w-full items-center justify-center rounded-[1rem] border border-line/60 bg-[#f3efe4]">
+          <div aria-hidden="true" className="flex h-[320px] w-full items-center justify-center rounded-[1rem] border border-line/60 bg-[#2a2318]">
             <p className="text-[0.72rem] text-muted">{t("visit.mapLoading", "Map loading…")}</p>
           </div>
         )}
@@ -68,9 +68,9 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
         <p><span className="font-semibold text-ink">Car park:</span> St Saviours Rd, B8 1EP</p>
       </div>
       <div className="flex flex-wrap gap-2 border-t border-line/60 px-5 py-4">
-        <button type="button" onClick={() => navigator.clipboard?.writeText('B8 1EP')} className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.copyPostcode", "Copy B8 1EP")}</button>
-        <a href={CHURCH_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.openChurchMaps", "Open church in Maps")}</a>
-        <a href={CAR_PARK_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white/70 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:bg-white">{t("visit.openCarParkMaps", "Open car park in Maps")}</a>
+        <button type="button" onClick={() => navigator.clipboard?.writeText('B8 1EP')} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:border-[#e8c678]/50 hover:bg-white/15">{t("visit.copyPostcode", "Copy B8 1EP")}</button>
+        <a href={CHURCH_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:border-[#e8c678]/50 hover:bg-white/15">{t("visit.openChurchMaps", "Open church in Maps")}</a>
+        <a href={CAR_PARK_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ink hover:border-[#e8c678]/50 hover:bg-white/15">{t("visit.openCarParkMaps", "Open car park in Maps")}</a>
       </div>
     </div>
   );

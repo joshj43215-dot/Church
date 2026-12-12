@@ -92,7 +92,7 @@ export function EventsSection({
                     as="span"
                     path={`${sectionPath}.data.events.${index}.date`}
                     value={event.date}
-                    className="absolute left-4 top-4 rounded-full bg-white/80 px-3 py-2 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-ink backdrop-blur-md"
+                    className="absolute left-4 top-4 rounded-full bg-[#3a2f1a]/90 px-3 py-2 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#f5ecd8] backdrop-blur-md"
                   />
                 </div>
 

@@ -73,7 +73,7 @@ export function ServicesSection({
                         />
                       </div>
                     </div>
-                    <span className="hidden h-10 w-10 place-items-center rounded-full bg-white/70 text-ink transition-all duration-300 group-hover:bg-accent group-hover:text-white sm:grid">
+                    <span className="hidden h-10 w-10 place-items-center rounded-full bg-white/10 text-ink transition-all duration-300 group-hover:bg-[#e8c678] group-hover:text-[#2a1d08] sm:grid">
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                     </span>
                   </div>

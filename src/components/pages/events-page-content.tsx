@@ -118,7 +118,7 @@ export function EventsPageContent() {
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.7} />
                 </a>
               </div>
-              <div className="bg-white/40 p-2 md:p-4">
+              <div className="bg-white/[0.06] p-2 md:p-4">
                 <iframe
                   title="St. Benedict Mission parish calendar"
                   src="https://timetreeapp.com/public_calendars/stbenedictmission/embed"
