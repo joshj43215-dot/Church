@@ -104,7 +104,7 @@ export function LanguageSwitcher({
             onClick={(e) => { if (movedRef.current) { e.preventDefault(); e.stopPropagation(); movedRef.current=false; return; } apply(option); }}
             aria-pressed={active}
             aria-label={`Switch language to ${languageLabels[option]}`}
-            className={`relative z-10 grid h-[34px] lg:h-[42px] xl:h-[46px] 2xl:h-[50px] place-items-center cursor-pointer select-none whitespace-nowrap rounded-full px-2 text-center text-[0.76rem] font-semibold lg:text-[0.9rem] xl:text-[0.95rem] tracking-[0.01em] transition-all duration-200 active:scale-[0.96] ${
+            className={`relative z-30 grid h-[34px] lg:h-[42px] xl:h-[46px] 2xl:h-[50px] place-items-center cursor-pointer select-none whitespace-nowrap rounded-full px-2 text-center text-[0.76rem] font-semibold lg:text-[0.9rem] xl:text-[0.95rem] tracking-[0.01em] transition-all duration-200 active:scale-[0.96] ${
               active
                 ? dark ? "text-white" : "text-ink"
                 : dark ? "text-white/75 hover:text-white" : "text-ink/70 hover:text-ink"
