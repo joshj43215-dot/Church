@@ -42,6 +42,9 @@ export function SiteHeader() {
     return pathname === "/" && effectiveHash === `#${linkHash}`;
   };
 
+  const onHome = pathname === "/";
+  const useLightHero = onHome && !scrolled;
+
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -107,14 +110,16 @@ export function SiteHeader() {
           className={`mx-auto max-w-[1440px] rounded-[2rem] transition-all duration-500 lg:max-w-[1600px] lg:rounded-[2.75rem] 2xl:max-w-[1760px] 2xl:rounded-[3rem] ${
             scrolled
               ? "liquid-glass shadow-[0_16px_44px_rgba(2, 40, 22, 0.45)]"
-              : "bg-transparent border-transparent shadow-none"
+              : onHome
+                ? "bg-transparent border-transparent shadow-none"
+                : "liquid-glass shadow-[0_8px_24px_rgba(24,32,44,0.08)]"
           }`}
         >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-1.5 sm:px-5 sm:py-2 md:px-8 lg:max-w-[1600px] lg:py-3 xl:px-6 xl:py-4 laptop:gap-4 2xl:max-w-[1760px] 2xl:py-5">
           <Link
             href="/"
             className={`group -my-2 flex shrink-0 items-baseline gap-[0.22em] px-1 py-2 transition-colors duration-300 ${
-              scrolled ? "text-ink" : "text-white"
+              useLightHero ? "text-white" : "text-ink"
             }`}
           >
             <EditableText
@@ -145,13 +150,13 @@ export function SiteHeader() {
                   } ${
                     active ? "is-active" : ""
                   } ${
-                    scrolled
+                    useLightHero
                       ? active
-                        ? "text-accent-dark"
-                        : "text-ink/80 hover:text-ink"
-                      : active
                         ? "text-gold"
                         : "text-white/92 hover:text-white"
+                      : active
+                        ? "text-accent"
+                        : "text-ink/80 hover:text-ink"
                   }`}
                 >
                   {language === "en" ? (
@@ -207,7 +212,7 @@ export function SiteHeader() {
 
           <div className="site-button-row flex items-center gap-2 laptop:gap-3">
             <div className="shrink-0">
-              <LanguageSwitcher tone="dark" />
+              <LanguageSwitcher tone={useLightHero ? "dark" : "light"} />
             </div>
 
             <EditableZone
@@ -322,7 +327,7 @@ export function SiteHeader() {
               <span className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">
                 {t("header.language", "Language")}
               </span>
-              <LanguageSwitcher tone="dark" full tabIndex={open ? 0 : -1} />
+              <LanguageSwitcher tone="light" full tabIndex={open ? 0 : -1} />
             </div>
           </div>
 

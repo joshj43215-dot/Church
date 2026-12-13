@@ -118,12 +118,12 @@ export function SafeguardingPageContent() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {data.representatives.map((person, index) => (
               <Reveal key={person.id} delay={index * 90}>
-                <article className="h-full liquid-glass-dark rounded-[var(--radius-card)] p-7 text-white" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 63, 0.97) 0%, rgba(12, 36, 25, 0.99) 100%)" }}>
+                <article className="h-full liquid-glass-dark rounded-[var(--radius-card)] p-7 text-white">
                   <EditableText
                     as="p"
                     path={`pages.safeguarding.representatives.${index}.role`}
                     value={person.role}
-                    className="eyebrow text-accent-dark"
+                    className="eyebrow text-[#D4B978]"
                   />
                   <EditableText
                     as="h3"
@@ -232,7 +232,7 @@ export function SafeguardingPageContent() {
         <div className="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <Reveal>
-              <p className="eyebrow text-accent-dark">
+              <p className="eyebrow text-[#D4B978]">
                 <EditableText path="pages.safeguarding.policyTitle" value={data.policyTitle} />
               </p>
               <EditableText
