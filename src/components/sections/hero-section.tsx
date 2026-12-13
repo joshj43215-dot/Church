@@ -215,7 +215,7 @@ export function HeroSection({
                   onLoadedData={() => setVideoReady(true)}
                   onCanPlay={() => setVideoReady(true)}
                   onPlaying={() => setVideoReady(true)}
-                  className="hero-image absolute inset-0 h-full w-full object-cover object-center saturate-[1.15]"
+                  className="hero-image absolute inset-0 h-full w-full object-cover object-center"
                   style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", opacity: videoReady ? 1 : 0, transition: "opacity 400ms ease" }}
                 >
                   <source src={data.videoSrc} />
@@ -228,7 +228,7 @@ export function HeroSection({
                 fill
                 priority
                 sizes="100vw"
-                className="hero-image object-cover object-center saturate-[1.15]"
+                className="hero-image object-cover object-center"
               />
             )}
           </div>
