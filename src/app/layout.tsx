@@ -7,6 +7,7 @@ import { SeasonTheme } from "@/components/ui/season-theme";
 import { SeasonThemeSync } from "@/components/ui/season-theme-sync";
 import { RouteWash } from "@/components/ui/route-wash";
 import { GlassPointer } from "@/components/ui/glass-pointer";
+import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { FirstLoadIntro } from "@/components/ui/first-load-intro";
 import { LanguageProvider } from "@/lib/i18n";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <span className="skip-ml">പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക</span>
         </a>
         <LanguageProvider>
+          <SmoothScroll />
           <SeasonThemeSync />
           <FirstLoadIntro />
           <GlassPointer />
