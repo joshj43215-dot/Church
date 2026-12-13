@@ -73,7 +73,7 @@ export function DownloadsPageContent() {
           </div>
 
           <Reveal className="mt-14 border-t border-line pt-10">
-            <p className="max-w-3xl text-sm leading-7 text-muted">{data.note}</p>
+            {data.note ? <p className="max-w-3xl text-sm leading-7 text-muted">{data.note}</p> : null}
           </Reveal>
         </div>
       </section>
