@@ -32,74 +32,74 @@ export function StorySection({
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 py-[var(--section-y)] md:px-10">
-<div className="grid gap-10 sm:gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-          <div>
-            <Reveal>
-              <p className="eyebrow flex items-center gap-3 text-accent-dark">
-                <span className="h-px w-8 bg-accent" />
-                <EditableText path={`${sectionPath}.data.eyebrow`} value={t("story.eyebrow", data.eyebrow)} />
-              </p>
-              <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
-                <EditableText path={`${sectionPath}.data.title`} value={t("story.title", data.title)} />
-              </h2>
-            </Reveal>
+<div className="grid gap-10 sm:gap-14 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-20">
+          <Reveal>
+            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+              <span className="h-px w-8 bg-accent" />
+              <EditableText path={`${sectionPath}.data.eyebrow`} value={t("story.eyebrow", data.eyebrow)} />
+            </p>
+            <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
+              <EditableText path={`${sectionPath}.data.title`} value={t("story.title", data.title)} />
+            </h2>
+          </Reveal>
 
-            <Reveal delay={100}>
-              <blockquote className="mt-8 border-l-2 border-accent pl-5 sm:mt-12 sm:pl-6">
-                <Quote className="h-6 w-6 text-accent-dark" strokeWidth={1.4} />
-                <EditableText
-                  as="p"
-                  path={`${sectionPath}.data.verse.text`}
-                  value={t("story.verse.text", data.verse.text)}
-                  className="mt-4 font-serif text-[1.3rem] leading-[1.35] text-ink sm:mt-5 sm:text-[1.65rem]"
-                />
-                <EditableText
-                  as="cite"
-                  path={`${sectionPath}.data.verse.reference`}
-                  value={t("story.verse.reference", data.verse.reference)}
-                  className="mt-5 block text-[0.7rem] font-semibold uppercase not-italic tracking-[0.2em] text-muted"
-                />
-              </blockquote>
-            </Reveal>
-          </div>
+          <Reveal delay={100}>
+            <blockquote className="border-l-2 border-accent pl-5 sm:pl-6 lg:mb-2">
+              <Quote className="h-6 w-6 text-accent-dark" strokeWidth={1.4} />
+              <EditableText
+                as="p"
+                path={`${sectionPath}.data.verse.text`}
+                value={t("story.verse.text", data.verse.text)}
+                className="mt-4 font-serif text-[1.25rem] leading-[1.35] text-ink sm:mt-5 sm:text-[1.5rem]"
+              />
+              <EditableText
+                as="cite"
+                path={`${sectionPath}.data.verse.reference`}
+                value={t("story.verse.reference", data.verse.reference)}
+                className="mt-4 block text-[0.7rem] font-semibold uppercase not-italic tracking-[0.2em] text-muted"
+              />
+            </blockquote>
+          </Reveal>
+        </div>
 
-          <div>
+        <div className="mt-10 sm:mt-14 lg:mt-16">
+          <div className="max-w-5xl lg:columns-2 lg:gap-14">
             {data.body.map((paragraph, index) => (
-              <Reveal key={paragraph} delay={index * 90}>
+              <Reveal key={paragraph} delay={index * 60}>
                 <EditableText
                   as="p"
                   path={`${sectionPath}.data.body.${index}`}
                   value={t(`story.body.${index}`, paragraph)}
-                  className={`mb-6 text-base leading-7 text-muted sm:mb-7 sm:text-[1.05rem] sm:leading-9 ${
+                  className={`mb-6 break-inside-avoid text-base leading-7 text-muted sm:mb-7 sm:text-[1.02rem] sm:leading-8 ${
                     index === 0 ? "drop-cap" : ""
                   }`}
                 />
               </Reveal>
             ))}
+          </div>
 
-            <div className="mt-10 grid gap-5 border-t border-line pt-8 sm:mt-14 sm:grid-cols-2 sm:gap-6 sm:pt-12 lg:grid-cols-3">
-              {data.values.map((value, index) => (
-                <Reveal key={value.id} delay={index * 90}>
-                  <div className="liquid-glass-surface glass-lift h-full rounded-[1.5rem] p-6">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-paper text-[#cbefde]">
-                      <Icon name={value.icon} className="h-5 w-5" />
-                    </span>
-                    <EditableText
-                      as="h3"
-                      path={`${sectionPath}.data.values.${index}.title`}
-                      value={t(`story.values.${index}.title`, value.title)}
-                      className="mt-5 font-serif text-[1.55rem] leading-none text-ink"
-                    />
-                    <EditableText
-                      as="p"
-                      path={`${sectionPath}.data.values.${index}.description`}
-                      value={t(`story.values.${index}.description`, value.description)}
-                      className="mt-3 text-sm leading-7 text-muted"
-                    />
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+          <div className="mt-10 grid gap-5 border-t border-line pt-8 sm:mt-14 sm:grid-cols-2 sm:gap-6 sm:pt-12 lg:grid-cols-3">
+            {data.values.map((value, index) => (
+              <Reveal key={value.id} delay={index * 90}>
+                <div className="liquid-glass-surface glass-lift h-full rounded-[1.5rem] p-6">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-paper text-[#cbefde]">
+                    <Icon name={value.icon} className="h-5 w-5" />
+                  </span>
+                  <EditableText
+                    as="h3"
+                    path={`${sectionPath}.data.values.${index}.title`}
+                    value={t(`story.values.${index}.title`, value.title)}
+                    className="mt-5 font-serif text-[1.55rem] leading-none text-ink"
+                  />
+                  <EditableText
+                    as="p"
+                    path={`${sectionPath}.data.values.${index}.description`}
+                    value={t(`story.values.${index}.description`, value.description)}
+                    className="mt-3 text-sm leading-7 text-muted"
+                  />
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
 
