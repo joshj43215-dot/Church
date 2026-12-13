@@ -85,10 +85,6 @@ export function ServicesSection({
           <Reveal delay={140} className="flex items-start">
             <div
               className="shine-card personality-card liquid-glass-dark relative w-full overflow-hidden rounded-[1.5rem] p-5 text-white sm:rounded-[2rem] sm:p-8 md:p-12"
-              style={{
-                backgroundImage:
-                  "linear-gradient(160deg, rgba(29, 92, 63, 0.97) 0%, rgba(12, 36, 25, 0.99) 100%)",
-              }}
             >
               <div className="location-pattern absolute inset-0 opacity-60" />
               <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-gold/25 blur-2xl" />

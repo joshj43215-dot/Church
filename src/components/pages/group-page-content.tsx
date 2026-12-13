@@ -90,7 +90,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
             <div className="space-y-8">
               {group.coordinator ? (
                 <Reveal>
-                  <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 63, 0.97) 0%, rgba(12, 36, 25, 0.99) 100%)" }}>
+                  <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white">
                     <p className="eyebrow text-accent-dark">{group.coordinatorLabel}</p>
                     <h2 className="mt-4 font-serif text-[2rem] leading-none">
                       {group.coordinator}

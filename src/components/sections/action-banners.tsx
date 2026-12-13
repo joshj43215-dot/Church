@@ -21,7 +21,7 @@ export function ActionBanners() {
             href={latestIssue?.href ?? "/newsletter"}
             target={latestIssue ? "_blank" : undefined}
             rel={latestIssue ? "noopener noreferrer" : undefined}
-            className="liquid-glass-dark group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 63, 0.97) 0%, rgba(12, 36, 25, 0.99) 100%)" }}
+            className="liquid-glass-dark group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10"
           >
             <div className="location-pattern absolute inset-0 opacity-40" />
             <div className="relative flex h-full flex-col">

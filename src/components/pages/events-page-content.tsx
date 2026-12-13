@@ -71,7 +71,7 @@ export function EventsPageContent() {
                 </div>
               </article>
 
-              <article className="liquid-glass-dark relative overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 63, 0.97) 0%, rgba(12, 36, 25, 0.99) 100%)" }}>
+              <article className="liquid-glass-dark relative overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10">
                 <div className="location-pattern absolute inset-0 opacity-30" />
                 <div className="relative flex h-full flex-col">
                   <p className="eyebrow text-gold/80">{t("eventsPage.stayInTouch", "Stay in touch")}</p>

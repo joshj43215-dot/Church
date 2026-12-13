@@ -79,7 +79,7 @@ export function ContactPageContent() {
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <Reveal className="space-y-8">
-              <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white md:p-10" style={{ backgroundImage: "linear-gradient(160deg, rgba(29, 92, 63, 0.97) 0%, rgba(12, 36, 25, 0.99) 100%)" }}>
+              <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white md:p-10">
                 <p className="eyebrow text-accent-dark">
                   <EditableText path="pages.contact.addressTitle" value={data.addressTitle} />
                 </p>
