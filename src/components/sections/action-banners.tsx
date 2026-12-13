@@ -60,7 +60,7 @@ export function ActionBanners() {
                   href={giftAid.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#bce9d4] hover:text-[#002b17]"
+                  className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
                 >
                   {t("action.giftAidForm", "Gift Aid form")}
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />

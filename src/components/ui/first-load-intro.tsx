@@ -34,9 +34,9 @@ export function FirstLoadIntro() {
       className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-paper"
       style={{ transition: "opacity 500ms cubic-bezier(0.22,1,0.36,1)", opacity: leaving ? 0 : 1, pointerEvents: leaving ? "none" : "auto", animation: "introAutoFade 600ms ease 1750ms forwards" }}
     >
-      <div className="absolute h-64 w-64 rounded-full bg-[#bce9d4]/20 blur-3xl" style={{ animation: "introFloat 1.8s ease-in-out infinite" }} />
+      <div className="absolute h-64 w-64 rounded-full bg-[#9E7B3E]/20 blur-3xl" style={{ animation: "introFloat 1.8s ease-in-out infinite" }} />
       <div className="relative px-4 sm:px-6 text-center" style={{ transition: "opacity 500ms cubic-bezier(0.22,1,0.36,1), transform 500ms cubic-bezier(0.22,1,0.36,1)", opacity: leaving ? 0 : 1, transform: leaving ? "translateY(-8px) scale(0.98)" : "translateY(0) scale(1)" }}>
-        <p className="text-[0.74rem] font-semibold uppercase tracking-[0.34em] text-[#cbefde]" style={{ animation: "introRise .7s cubic-bezier(0.22,1,0.36,1) both" }}>
+        <p className="text-[0.74rem] font-semibold uppercase tracking-[0.34em] text-[#6E262C]" style={{ animation: "introRise .7s cubic-bezier(0.22,1,0.36,1) both" }}>
           Welcome to
         </p>
         <p className="mt-4 font-serif text-[clamp(2.2rem,7vw,4rem)] leading-none tracking-[-0.03em] text-[#d6f7e8]" style={{ animation: "introRise .8s .08s cubic-bezier(0.22,1,0.36,1) both" }}>

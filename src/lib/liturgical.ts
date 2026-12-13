@@ -11,7 +11,7 @@
  *   - secondaryText: a light tint of the complement for contrasting labels
  */
 
-export type LiturgicalColourKey = "green" | "violet" | "white" | "red" | "rose" | "black";
+export type LiturgicalColourKey = "green" | "violet" | "white" | "red" | "rose" | "black" | "blue";
 
 export interface LiturgicalSeason {
   key: string;
@@ -59,6 +59,7 @@ const COLOURS: Record<LiturgicalColourKey, string> = {
   red: "#b3261e",
   rose: "#e8aab9",
   black: "#3a3440",
+  blue: "#7ea7d8",
 };
 
 function hexToHsl(hex: string): [number, number, number] {
@@ -208,39 +209,33 @@ interface Feast {
 
 /** Fixed-date feasts (month is 0-based). */
 const FIXED_FEASTS: Array<{ month: number; day: number; name: string; colour: LiturgicalColourKey }> = [
-  { month: 0, day: 1, name: "Mary, Mother of God", colour: "white" },
-  { month: 1, day: 2, name: "Presentation of the Lord", colour: "white" },
-  { month: 2, day: 19, name: "St Joseph", colour: "white" },
-  { month: 2, day: 25, name: "Annunciation", colour: "white" },
-  { month: 5, day: 24, name: "Nativity of John the Baptist", colour: "white" },
-  { month: 5, day: 29, name: "Saints Peter and Paul", colour: "red" },
-  { month: 6, day: 3, name: "St Thomas the Apostle", colour: "red" },
+  { month: 0, day: 1, name: "Divine Motherhood of Mary", colour: "blue" },
+  { month: 1, day: 2, name: "Presentation of Our Lady", colour: "blue" },
+  { month: 1, day: 5, name: "Commemoration of the Dead", colour: "violet" },
+  { month: 2, day: 25, name: "Annunciation", colour: "blue" },
+  { month: 6, day: 3, name: "Dukhrana of St. Thomas", colour: "red" },
+  { month: 6, day: 4, name: "Feast of the Twelve Apostles", colour: "red" },
   { month: 7, day: 6, name: "Transfiguration", colour: "white" },
-  { month: 7, day: 15, name: "Assumption of Mary", colour: "white" },
-  { month: 8, day: 14, name: "Exaltation of the Holy Cross", colour: "red" },
-  { month: 9, day: 1, name: "St Thérèse of Lisieux", colour: "white" },
+  { month: 7, day: 15, name: "Assumption of Our Lady", colour: "blue" },
+  { month: 8, day: 8, name: "Nativity of Our Lady", colour: "blue" },
+  { month: 8, day: 14, name: "Exaltation of the Holy Cross", colour: "white" },
+  { month: 9, day: 7, name: "Our Lady of the Rosary", colour: "blue" },
   { month: 10, day: 1, name: "All Saints", colour: "white" },
-  { month: 10, day: 2, name: "All Souls", colour: "violet" },
-  { month: 11, day: 8, name: "Immaculate Conception", colour: "white" },
-  { month: 11, day: 25, name: "Christmas Day", colour: "white" },
-  { month: 11, day: 26, name: "St Stephen", colour: "red" },
-  { month: 11, day: 27, name: "St John the Evangelist", colour: "white" },
-  { month: 11, day: 28, name: "Holy Innocents", colour: "red" },
+  { month: 10, day: 2, name: "Commemoration of the Dead", colour: "violet" },
+  { month: 11, day: 8, name: "Immaculate Conception", colour: "blue" },
+  { month: 11, day: 25, name: "Nativity of Our Lord", colour: "white" },
 ];
 
-/** Feasts tied to Easter Sunday (offset in days). */
 const EASTER_FEASTS: Array<{ offset: number; name: string; colour: LiturgicalColourKey }> = [
-  { offset: -7, name: "Palm Sunday", colour: "red" },
-  { offset: -3, name: "Holy Thursday", colour: "white" },
-  { offset: -2, name: "Good Friday", colour: "red" },
-  { offset: -1, name: "Holy Saturday", colour: "violet" },
+  { offset: -7, name: "Palm Sunday", colour: "green" },
+  { offset: -3, name: "Pesaha Thursday", colour: "white" },
+  { offset: -2, name: "Passion Friday", colour: "red" },
+  { offset: -1, name: "Great Saturday", colour: "violet" },
   { offset: 0, name: "Easter Sunday", colour: "white" },
-  { offset: 7, name: "Divine Mercy Sunday", colour: "white" },
   { offset: 39, name: "Ascension of the Lord", colour: "white" },
   { offset: 49, name: "Pentecost", colour: "red" },
-  { offset: 56, name: "Trinity Sunday", colour: "white" },
+  { offset: 56, name: "Holy Trinity", colour: "white" },
   { offset: 60, name: "Corpus Christi", colour: "white" },
-  { offset: 68, name: "Sacred Heart of Jesus", colour: "white" },
 ];
 
 function seasonsForYear(year: number): Bounds[] {
@@ -390,21 +385,25 @@ export function getLiturgicalSeason(date: Date = todayInLondon()): LiturgicalSea
   return buildResult(season, feast, feast?.colour ?? season.colour);
 }
 
-export function getLiturgicalTheme(date: Date = todayInLondon()): LiturgicalTheme {
+export function getLiturgicalTheme(date: Date = todayInLondon()): LiturgicalTheme | null {
   const season = getLiturgicalSeason(date);
+  // Only apply colour changes on feast days (not ordinary season days).
+  if (!season.feast) return null;
+
   const [hue, saturation] = hexToHsl(season.primary);
   const [sh, ss] = hexToHsl(season.secondary);
 
-  const surface = hslToHex(hue, saturation * 0.85, 0.15);
-  const surfaceSoft = hslToHex(hue, saturation * 0.8, 0.22);
-  const accent = hslToHex(hue, saturation * 0.9, 0.34);
-  const accentTop = hslToHex(hue, saturation * 0.85, 0.46);
-  const accentBottom = hslToHex(hue, saturation * 0.95, 0.24);
-  const accentText = hslToHex(hue, saturation * 0.55, 0.8);
-  const secondaryText = hslToHex(sh, ss * 0.55, 0.8);
-  const secondaryMid = hslToHex(sh, ss * 0.5, 0.66);
-  const secondarySoft = hslToHex(sh, ss * 0.45, 0.56);
-  const line = hslToHex(hue, saturation * 0.75, 0.3);
+  const isLight = season.colour === "blue";
+  const surface = isLight ? hslToHex(hue, saturation * 0.35, 0.88) : hslToHex(hue, saturation * 0.85, 0.15);
+  const surfaceSoft = isLight ? hslToHex(hue, saturation * 0.30, 0.82) : hslToHex(hue, saturation * 0.8, 0.22);
+  const accent = isLight ? hslToHex(hue, saturation * 0.55, 0.42) : hslToHex(hue, saturation * 0.9, 0.34);
+  const accentTop = isLight ? hslToHex(hue, saturation * 0.50, 0.52) : hslToHex(hue, saturation * 0.85, 0.46);
+  const accentBottom = isLight ? hslToHex(hue, saturation * 0.60, 0.32) : hslToHex(hue, saturation * 0.95, 0.24);
+  const accentText = isLight ? hslToHex(hue, saturation * 0.55, 0.28) : hslToHex(hue, saturation * 0.55, 0.8);
+  const secondaryText = isLight ? hslToHex(sh, ss * 0.45, 0.30) : hslToHex(sh, ss * 0.55, 0.8);
+  const secondaryMid = isLight ? hslToHex(sh, ss * 0.40, 0.40) : hslToHex(sh, ss * 0.5, 0.66);
+  const secondarySoft = isLight ? hslToHex(sh, ss * 0.35, 0.50) : hslToHex(sh, ss * 0.45, 0.56);
+  const line = isLight ? hslToHex(hue, saturation * 0.30, 0.72) : hslToHex(hue, saturation * 0.75, 0.3);
 
   return {
     ...season,
@@ -418,20 +417,20 @@ export function getLiturgicalTheme(date: Date = todayInLondon()): LiturgicalThem
     accentTop,
     accentBottom,
     line,
-    ink: "#f7f2ea",
-    muted: "#d9cfc2",
+    ink: isLight ? "#18202C" : "#f7f2ea",
+    muted: isLight ? "#525863" : "#d9cfc2",
   };
 }
 
 /**
  * Stylesheet that repaints the whole site with the current liturgical colour.
  *
- * The content theme (editable in the admin) is applied as inline CSS variables
- * on `.site-theme-root`, so this needs `!important` to win. The doubled class
- * in the selector also outranks `html.dark .site-theme-root`.
+ * Only feast days get a colour override. Normal days return an empty string so
+ * the default (parchment) theme remains.
  */
 export function seasonThemeCss(date: Date = todayInLondon()): string {
   const theme = getLiturgicalTheme(date);
+  if (!theme) return "";
   return `
     html, body { background: ${theme.surface} !important; }
     html .site-theme-root.site-theme-root,

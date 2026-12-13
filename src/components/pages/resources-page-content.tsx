@@ -104,7 +104,7 @@ export function ResourcesPageContent() {
                       <button
                         type="button"
                         onClick={() => downloadResource(item)}
-                        className="site-button inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#bce9d4] hover:text-[#002b17]"
+                        className="site-button inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
                       >
                         <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
                         <EditableText

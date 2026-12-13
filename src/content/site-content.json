@@ -1,39 +1,39 @@
 {
   "theme": {
     "colors": {
-      "paper": "#056136",
+      "paper": "#F7F4EE",
       "white": "#FFFFFF",
-      "ink": "#E9F7F0",
-      "muted": "#C2E0D2",
-      "line": "#108A51",
-      "accent": "#2A7A4F",
-      "accentDark": "#CBEFDE",
-      "forest": "#056136",
-      "forestSoft": "#2A7A4F",
-      "cream": "#056136",
-      "overlay": "rgba(2, 40, 22, 0.62)"
+      "ink": "#18202C",
+      "muted": "#525863",
+      "line": "#D8D1C5",
+      "accent": "#6E262C",
+      "accentDark": "#6E262C",
+      "forest": "#18202C",
+      "forestSoft": "#2A3442",
+      "cream": "#EDE8DE",
+      "overlay": "rgba(24, 32, 44, 0.55)"
     },
     "fonts": {
-      "pairing": "Cormorant Garamond + Inter",
-      "sans": "var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif",
-      "serif": "var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif"
+      "pairing": "EB Garamond + Source Sans 3",
+      "sans": "var(--font-source-sans), 'Source Sans 3', ui-sans-serif, system-ui, sans-serif",
+      "serif": "var(--font-eb-garamond), 'EB Garamond', Georgia, 'Times New Roman', serif"
     },
     "typography": {
-      "baseSize": 16,
+      "baseSize": 17,
       "headingScale": 1
     },
     "buttons": {
-      "style": "fill",
-      "radius": "999px"
+      "style": "outline",
+      "radius": "0px"
     },
     "mobile": {
       "headingScale": 1,
-      "buttonAlign": "center",
+      "buttonAlign": "left",
       "paddingScale": 0.72
     },
     "radii": {
-      "button": "999px",
-      "card": "28px"
+      "button": "0px",
+      "card": "0px"
     },
     "spacing": {
       "sectionY": "clamp(2.5rem, 6vw, 6rem)"

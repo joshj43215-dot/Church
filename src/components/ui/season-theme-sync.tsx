@@ -15,8 +15,13 @@ export function SeasonThemeSync() {
       const theme = getLiturgicalTheme();
       const styleEl = document.getElementById("liturgical-season-theme");
       if (styleEl) styleEl.textContent = seasonThemeCss();
-      document.documentElement.dataset.season = theme.key;
-      document.documentElement.dataset.seasonName = theme.feast ?? theme.name;
+      if (theme) {
+        document.documentElement.dataset.season = theme.key;
+        document.documentElement.dataset.seasonName = theme.feast ?? theme.name;
+      } else {
+        delete document.documentElement.dataset.season;
+        delete document.documentElement.dataset.seasonName;
+      }
     };
 
     apply();

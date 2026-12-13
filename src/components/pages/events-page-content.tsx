@@ -54,7 +54,7 @@ export function EventsPageContent() {
                   <a
                     href="/st-benedict-qurbana.ics"
                     download
-                    className="group inline-flex items-center gap-2 rounded-full bg-forest px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#bce9d4] hover:text-[#002b17]"
+                    className="group inline-flex items-center gap-2 rounded-full bg-forest px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
                   >
                     {t("eventsPage.addCalendar", "Add to calendar")}
                     <ArrowUpRight

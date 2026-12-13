@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
-import { DM_Sans } from "next/font/google";
+import { EB_Garamond, Source_Sans_3 } from "next/font/google";
 import { AccessibilityToolbar } from "@/components/ui/accessibility-toolbar";
 import { SeasonTheme } from "@/components/ui/season-theme";
 import { SeasonThemeSync } from "@/components/ui/season-theme-sync";
@@ -13,8 +13,15 @@ import { FirstLoadIntro } from "@/components/ui/first-load-intro";
 import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -64,8 +71,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#044b2a" },
-    { media: "(prefers-color-scheme: dark)", color: "#044b2a" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F4EE" },
+    { media: "(prefers-color-scheme: dark)", color: "#18202C" },
   ],
 };
 
@@ -74,7 +81,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${dmSans.variable} h-full antialiased`}
+      className={`${ebGaramond.variable} ${sourceSans.variable} h-full antialiased`}
     >
       <head>
         <style

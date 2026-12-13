@@ -3,73 +3,73 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #056136;
+  --paper: #F7F4EE;
   --white: #ffffff;
-  --ink: #e9f7f0;
-  --muted: #c2e0d2;
-  --line: #108a51;
-  --accent: #2a7a4f;
-  --accent-dark: #cbefde;
-  --forest: #056136;
-  --forest-soft: #2a7a4f;
-  --cream: #056136;
-  --overlay: rgba(2, 40, 22, 0.55);
-  --gold: #bce9d4;
-  --rose: #cbefde;
-  --teal: #8ec9ad;
-  --violet: #b7e0cd;
-  /* Apple-like Liquid Glass tokens */
-  --glass-tint: rgba(255, 255, 255, 0.14);
-  --glass-tint-strong: rgba(255, 255, 255, 0.22);
-  --glass-bg: rgba(255, 255, 255, 0.38);
-  --glass-bg-strong: rgba(255, 255, 255, 0.56);
-  --glass-border: rgba(255, 255, 255, 0.45);
-  --glass-highlight: rgba(255, 255, 255, 0.55);
-  --glass-shadow: 0 12px 32px -8px rgba(2, 40, 22, 0.18), 0 1px 2px rgba(0,0,0,0.04);
-  --radius-card: 24px;
-  --radius-control: 14px;
-  --radius-pill: 999px;
+  --ink: #18202C;
+  --muted: #525863;
+  --line: #D8D1C5;
+  --accent: #6E262C;
+  --accent-dark: #6E262C;
+  --forest: #18202C;
+  --forest-soft: #2A3442;
+  --cream: #EDE8DE;
+  --overlay: rgba(24, 32, 44, 0.55);
+  --gold: #9E7B3E;
+  --rose: #9E7B3E;
+  --teal: #9E7B3E;
+  --violet: #9E7B3E;
+  /* Traditional / flat tokens */
+  --glass-tint: rgba(237, 232, 222, 0.6);
+  --glass-tint-strong: rgba(237, 232, 222, 0.85);
+  --glass-bg: #EDE8DE;
+  --glass-bg-strong: #EDE8DE;
+  --glass-border: #D8D1C5;
+  --glass-highlight: transparent;
+  --glass-shadow: none;
+  --radius-card: 0px;
+  --radius-control: 0px;
+  --radius-pill: 0px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --font-sans-source: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-dm-sans), system-ui, sans-serif;
-  --font-serif-source: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-display-source: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sora), system-ui, sans-serif;
+  --ease-bounce: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans-source: var(--font-source-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-source: var(--font-eb-garamond), "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-display-source: var(--font-source-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --section-y: clamp(2.5rem, 6vw, 6rem);
   color-scheme: light;
 }
 
 html.dark .site-theme-root {
-  --paper: #056136 !important;
-  --ink: #ecf9f3 !important;
-  --muted: #c6e6d7 !important;
-  --line: #108a51 !important;
-  --accent: #2a7a4f !important;
-  --accent-dark: #cbefde !important;
-  --forest: #056136 !important;
-  --forest-soft: #2a7a4f !important;
-  --cream: #056136 !important;
-  --overlay: rgba(6, 10, 8, 0.62) !important;
+  --paper: #18202C !important;
+  --ink: #F7F4EE !important;
+  --muted: #C9C4BA !important;
+  --line: #3A4350 !important;
+  --accent: #C08A8F !important;
+  --accent-dark: #D8AEB1 !important;
+  --forest: #111821 !important;
+  --forest-soft: #232D39 !important;
+  --cream: #1E2732 !important;
+  --overlay: rgba(10, 14, 18, 0.72) !important;
 }
 
 html.dark {
-  --paper: #056136;
-  --ink: #ecf9f3;
-  --muted: #c6e6d7;
-  --line: #108a51;
-  --accent: #2a7a4f;
-  --accent-dark: #cbefde;
-  --forest: #056136;
-  --forest-soft: #2a7a4f;
-  --cream: #056136;
-  --overlay: rgba(6, 10, 8, 0.62);
-  --gold: #bce9d4;
-  --rose: #155a3a;
-  --teal: #9bc7b2;
-  --violet: #a9d0be;
-  --glass-bg: rgba(20, 28, 24, 0.52);
-  --glass-bg-strong: rgba(24, 34, 29, 0.72);
-  --glass-border: rgba(205, 255, 232, 0.14);
-  --glass-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(205, 255, 232, 0.12);
+  --paper: #18202C;
+  --ink: #F7F4EE;
+  --muted: #C9C4BA;
+  --line: #3A4350;
+  --accent: #C08A8F;
+  --accent-dark: #D8AEB1;
+  --forest: #111821;
+  --forest-soft: #232D39;
+  --cream: #1E2732;
+  --overlay: rgba(10, 14, 18, 0.72);
+  --gold: #C8A96A;
+  --rose: #C8A96A;
+  --teal: #C8A96A;
+  --violet: #C8A96A;
+  --glass-bg: #1E2732;
+  --glass-bg-strong: #232D39;
+  --glass-border: #3A4350;
+  --glass-shadow: none;
   color-scheme: dark;
 }
 
@@ -152,8 +152,8 @@ button:not(:disabled):active, [role="button"]:not([aria-disabled="true"]):active
 
 
 body {
-  background: #056136;
-  color: #e9f7f0;
+  background: #F7F4EE;
+  color: #18202C;
   font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   font-weight: 500;
   overflow-x: hidden;
@@ -165,7 +165,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 html.dark body {
-  background: #056136;
+  background: #F7F4EE;
   color: #dfece6;
 }
 
@@ -294,19 +294,19 @@ html[lang="ml"] .uppercase {
   background:
     radial-gradient(120% 90% at 6% -18%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 46%, transparent 64%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.10) 62%, rgba(0, 0, 0, 0.16) 100%),
-    #056136;
+     #18202C;
   border: 1px solid rgba(188, 233, 212, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     inset 0 -1px 0 rgba(0, 0, 0, 0.3),
     0 14px 34px -14px rgba(0, 22, 12, 0.6);
-  color: #e9f7f0;
+  color: #18202C;
 }
 
 .liquid-glass-dark {
   position: relative;
   overflow: hidden;
-  background: #056136;
+  background: #F7F4EE;
   border: 1px solid rgba(255,255,255,0.12);
   color: #fff;
   box-shadow: none;
@@ -693,7 +693,7 @@ html[lang="ml"] .uppercase {
 }
 
 .gallery-photo-bg {
-  background: linear-gradient(135deg, #d6f8e8 0%, #c0f3db 45%, #e7efeb 100%);
+  background: linear-gradient(135deg, #EDE8DE 0%, #D8D1C5 45%, #F7F4EE 100%);
 }
 html.dark .gallery-photo-bg {
   background: linear-gradient(135deg, #2b3530 0%, #24382f 55%, #1d2b24 100%);
@@ -710,7 +710,7 @@ html.dark .gallery-photo-bg {
 .warm-card {
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.10) 100%),
-    #056136;
+     #18202C;
   border: 1px solid rgba(188, 233, 212, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
@@ -804,7 +804,7 @@ html.dark .liquid-glass-surface {
   background:
     radial-gradient(120% 90% at 6% -18%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 46%, transparent 64%),
     linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.10) 62%, rgba(0, 0, 0, 0.16) 100%),
-    #056136;
+     #18202C;
   border-color: rgba(188, 233, 212, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
@@ -815,7 +815,7 @@ html.dark .liquid-glass-surface {
 html.dark .warm-card {
   background:
     linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.10) 100%),
-    #056136;
+     #18202C;
   border-color: rgba(188, 233, 212, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
@@ -1207,6 +1207,26 @@ html[lang="ml"] .skip-en { display: none; }
 html, body { overflow-x: clip; }
 img, video, iframe { max-width: 100%; }
 
+body { background: var(--paper); color: var(--ink); }
+
+/* Traditional parish style: sharp corners, no shadows */
+[class*="rounded"] { border-radius: 0 !important; }
+[class*="shadow"] { box-shadow: none !important; }
+.glass-lift, .glass-lift:hover { transform: none !important; box-shadow: none !important; }
+.liquid-glass, .liquid-glass-dark, .liquid-glass-surface, .glass-input, .warm-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  background: var(--cream) !important;
+  border: 1px solid var(--line) !important;
+}
+.liquid-glass-dark {
+  background: var(--forest) !important;
+  color: #F7F4EE !important;
+  border-color: rgba(216,209,197,0.2) !important;
+}
+
+
 /* Malayalam + small-phone readability */
 @media (max-width: 640px) {
   [class*="text-[0.64rem]"] { font-size: 0.76rem !important; line-height: 1.45 !important; letter-spacing: 0.12em !important; }
@@ -1235,16 +1255,16 @@ html[lang="ml"] body {
 
 /* polish rules */
 :focus-visible {
-  outline: 2px solid #cbefde;
+  outline: 2px solid #6E262C;
   outline-offset: 3px;
 }
 ::selection {
-  background: #bce9d4;
-  color: #d6f7e8;
+  background: #9E7B3E;
+  color: #F7F4EE;
 }
 html.dark ::selection {
-  background: #bce9d4;
-  color: #ecf9f3;
+  background: #9E7B3E;
+  color: #F7F4EE;
 }
 code, pre, kbd, samp {
   font-variant-numeric: slashed-zero tabular-nums;
