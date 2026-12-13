@@ -221,7 +221,7 @@ export function SiteHeader() {
                   : "max-w-[11rem] px-4 py-2.5 text-[0.72rem] tracking-[0.06em] lg:py-3 lg:text-[0.7rem] xl:py-3.5 laptop:px-5 laptop:text-[0.78rem] 2xl:max-w-[14rem] 2xl:text-[0.84rem]"
               } ${
                 scrolled
-                  ? "bg-[linear-gradient(180deg,#2a7a4f_0%,#1b5c3b_45%,#0b4a2e_100%)] text-[#e9fbf3] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_24px_-8px_rgba(0, 70, 37, 0.55)] hover:brightness-105"
+                  ? "bg-[linear-gradient(180deg,var(--accent-top,#2a7a4f)_0%,var(--accent,#2a7a4f)_55%,var(--accent-bottom,#0b4a2e)_100%)] text-[#e9fbf3] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_24px_-8px_rgba(0, 70, 37, 0.55)] hover:brightness-105"
                   : "border border-[#bce9d4]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#bce9d4] hover:text-[#002b17]"
               }`}
             >
@@ -269,7 +269,7 @@ export function SiteHeader() {
 
         {showDrawer ? (
           <aside
-            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain border border-[#bce9d4]/25 bg-[#056136]/95 shadow-[0_30px_70px_rgba(4, 10, 7, 0.55)] backdrop-none rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
+            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain border border-[#bce9d4]/25 bg-paper/95 shadow-[0_30px_70px_rgba(4, 10, 7, 0.55)] backdrop-none rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
               open
                 ? "pointer-events-auto translate-y-0 opacity-100 shadow-2xl duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 : "pointer-events-none -translate-y-[110%] opacity-0 shadow-none duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"

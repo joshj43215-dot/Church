@@ -31,7 +31,7 @@ export function FirstLoadIntro() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-[#056136]"
+      className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-paper"
       style={{ transition: "opacity 500ms cubic-bezier(0.22,1,0.36,1)", opacity: leaving ? 0 : 1, pointerEvents: leaving ? "none" : "auto", animation: "introAutoFade 600ms ease 1750ms forwards" }}
     >
       <div className="absolute h-64 w-64 rounded-full bg-[#bce9d4]/20 blur-3xl" style={{ animation: "introFloat 1.8s ease-in-out infinite" }} />

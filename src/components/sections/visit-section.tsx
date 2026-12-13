@@ -114,7 +114,7 @@ export function VisitSection({
         <Reveal delay={80}>
           <div className="warm-card mt-8 flex flex-col gap-5 rounded-[1.5rem] p-6 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-4">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#056136] text-accent-dark">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-paper text-accent-dark">
                 <HeartHandshake className="h-5 w-5" strokeWidth={1.6} />
               </span>
               <div>

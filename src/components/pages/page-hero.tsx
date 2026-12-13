@@ -28,7 +28,7 @@ export function PageHero({
   const localizedDescription = pageHero(pathname, "description", description);
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#056136] pt-28 pb-14 text-white sm:pt-36 sm:pb-24 md:pt-44 md:pb-32">
+    <section className="relative isolate overflow-hidden bg-paper pt-28 pb-14 text-white sm:pt-36 sm:pb-24 md:pt-44 md:pb-32">
       <div className="location-pattern absolute inset-0 opacity-35" />
 
 

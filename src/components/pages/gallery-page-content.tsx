@@ -132,7 +132,7 @@ export function GalleryPageContent() {
               onClick={() => setSelectedYear("all")}
               className={`min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 selectedYear === "all"
-                  ? "text-[#e9fbf3] bg-[linear-gradient(180deg,#2a7a4f_0%,#1b5c3b_45%,#0b4a2e_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(0, 70, 37, 0.5)]"
+                  ? "text-[#e9fbf3] bg-[linear-gradient(180deg,var(--accent-top,#2a7a4f)_0%,var(--accent,#2a7a4f)_55%,var(--accent-bottom,#0b4a2e)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(0, 70, 37, 0.5)]"
                   : "liquid-glass-surface glass-lift text-ink"
               }`}
             >
@@ -149,7 +149,7 @@ export function GalleryPageContent() {
                   onClick={() => setSelectedYear(year)}
                   className={`min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isActive
-                      ? "text-[#e9fbf3] bg-[linear-gradient(180deg,#2a7a4f_0%,#1b5c3b_45%,#0b4a2e_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(0, 70, 37, 0.5)]"
+                      ? "text-[#e9fbf3] bg-[linear-gradient(180deg,var(--accent-top,#2a7a4f)_0%,var(--accent,#2a7a4f)_55%,var(--accent-bottom,#0b4a2e)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(0, 70, 37, 0.5)]"
                       : "liquid-glass-surface glass-lift text-ink"
                   }`}
                 >

@@ -15,15 +15,21 @@ export function SeasonBadge({ className = "" }: { className?: string }) {
     "Ordinary Time": t("season.ordinary", "Ordinary Time"),
   };
 
+  const label = season.feast ?? names[season.name] ?? season.name;
+
   return (
     <span
       className={`liquid-glass-dark inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 font-display text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-white/85 ${className}`}
     >
       <span
-        className="h-2 w-2 rounded-full"
-        style={{ backgroundColor: season.color, boxShadow: `0 0 0 4px ${season.accent}33` }}
+        aria-hidden
+        className="h-2.5 w-2.5 shrink-0 rounded-full"
+        style={{
+          backgroundColor: season.primary,
+          boxShadow: `0 0 0 3px ${season.secondary}66`,
+        }}
       />
-      {names[season.name] ?? season.name}
+      {label}
     </span>
   );
 }

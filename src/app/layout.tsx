@@ -3,6 +3,8 @@ import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { DM_Sans } from "next/font/google";
 import { AccessibilityToolbar } from "@/components/ui/accessibility-toolbar";
+import { SeasonTheme } from "@/components/ui/season-theme";
+import { SeasonThemeSync } from "@/components/ui/season-theme-sync";
 import { RouteWash } from "@/components/ui/route-wash";
 import { GlassPointer } from "@/components/ui/glass-pointer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
@@ -86,16 +88,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: `(()=>{try{const root=document.documentElement;root.classList.add('js');const stored=localStorage.getItem('sbm-accessibility');let pref=null;try{pref=stored?JSON.parse(stored):null}catch{}const t=pref&&pref.theme;const dark=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);root.classList.toggle('dark',dark);root.dataset.theme=dark?'dark':'light';}catch(e){document.documentElement.classList.add('js');}})();`,
           }}
         />
+        <SeasonTheme />
       </head>
       <body className="min-h-full overflow-x-hidden">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-forest focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
         >
           <span className="skip-en">Skip to main content</span>
           <span className="skip-ml">പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക</span>
         </a>
         <LanguageProvider>
+          <SeasonThemeSync />
           <FirstLoadIntro />
           <GlassPointer />
           <ScrollProgress />

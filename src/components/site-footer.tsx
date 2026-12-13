@@ -10,7 +10,7 @@ export function SiteFooter() {
   const { language, t } = useLanguage();
 
   return (
-    <footer className="relative overflow-hidden bg-[#056136] text-white">
+    <footer className="relative overflow-hidden bg-paper text-white">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
 
 <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-16 md:px-10 md:py-20">
