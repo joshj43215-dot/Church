@@ -26,7 +26,7 @@ export function ServicesSection({
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
 <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
-        <div className="grid gap-10 sm:gap-16 lg:grid-cols-2 lg:gap-24">
+        <div className="grid items-start gap-10 sm:gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <Reveal>
               <p className="eyebrow flex items-center gap-3 text-accent-dark">
@@ -95,50 +95,52 @@ export function ServicesSection({
               <div className="absolute -left-8 bottom-10 h-28 w-28 rounded-full bg-accent/20 blur-2xl" />
 
               <div className="relative flex h-full flex-col">
-                <div className="flex items-center gap-3 text-white/80">
-                  <MapPin className="h-4 w-4 text-accent-dark" strokeWidth={1.5} />
-                  <EditableText
-                    as="p"
-                    path={`${sectionPath}.data.location.locationLabel`}
-                    value={data.location.locationLabel}
-                    className="eyebrow"
-                  />
-                </div>
-
-                <EditableText
-                  as="h3"
-                  path={`${sectionPath}.data.location.name`}
-                  value={data.location.name}
-                  className="mt-5 font-serif text-[2rem] font-medium leading-[1.05] sm:mt-7 sm:text-[2.6rem] sm:leading-none md:text-[3.4rem]"
-                />
-
-                <div className="mt-7 space-y-1 text-white/90">
-                  {data.location.addressLines.map((line, index) => (
+                <div>
+                  <div className="flex items-center gap-3 text-white/80">
+                    <MapPin className="h-4 w-4 text-accent-dark" strokeWidth={1.5} />
                     <EditableText
-                      key={line}
                       as="p"
-                      path={`${sectionPath}.data.location.addressLines.${index}`}
-                      value={line}
-                      className="text-[1.05rem]"
+                      path={`${sectionPath}.data.location.locationLabel`}
+                      value={data.location.locationLabel}
+                      className="eyebrow"
                     />
-                  ))}
-                </div>
+                  </div>
 
-                <EditableZone
-                  as="a"
-                  type="button"
-                  href={data.location.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  path={`${sectionPath}.data.location.mapLabel`}
-                  className="group mt-7 inline-flex min-h-[44px] w-fit items-center gap-3 border-b border-white/35 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-accent hover:text-accent sm:mt-9"
-                >
-                  {data.location.mapLabel}
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    strokeWidth={1.6}
+                  <EditableText
+                    as="h3"
+                    path={`${sectionPath}.data.location.name`}
+                    value={data.location.name}
+                    className="mt-5 font-serif text-[2rem] font-medium leading-[1.05] sm:mt-7 sm:text-[2.6rem] sm:leading-none md:text-[3.4rem]"
                   />
-                </EditableZone>
+
+                  <div className="mt-7 space-y-1 text-white/90">
+                    {data.location.addressLines.map((line, index) => (
+                      <EditableText
+                        key={line}
+                        as="p"
+                        path={`${sectionPath}.data.location.addressLines.${index}`}
+                        value={line}
+                        className="text-[1.05rem]"
+                      />
+                    ))}
+                  </div>
+
+                  <EditableZone
+                    as="a"
+                    type="button"
+                    href={data.location.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    path={`${sectionPath}.data.location.mapLabel`}
+                    className="group mt-7 inline-flex min-h-[44px] w-fit items-center gap-3 border-b border-white/35 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:border-accent hover:text-accent sm:mt-9"
+                  >
+                    {data.location.mapLabel}
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      strokeWidth={1.6}
+                    />
+                  </EditableZone>
+                </div>
 
                 <div className="mt-8 border-t border-white/15 pt-6 sm:mt-12 sm:pt-8">
                   <EditableText
