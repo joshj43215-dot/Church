@@ -21,7 +21,7 @@ export function ServicesSection({
     <section
       id={section.id}
       style={sectionOverlayStyle(section.styles)}
-      className={`section-pad scroll-mt-24 relative isolate overflow-hidden ${sectionSurfaceClass(section.styles)}`}
+      className={`scroll-mt-24 relative isolate overflow-hidden pb-10 pt-[var(--section-y)] sm:pb-12 md:pb-14 ${sectionSurfaceClass(section.styles)}`}
     >
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
