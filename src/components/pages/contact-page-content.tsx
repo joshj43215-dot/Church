@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Check, Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Mail, MapPin, Phone, Printer } from "lucide-react";
 import { EditableText } from "@/components/editor/editable";
 import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
@@ -151,35 +151,34 @@ export function ContactPageContent() {
                   value={data.director.role}
                   className="mt-3 text-sm text-muted"
                 />
-                <div className="mt-7 space-y-3 border-t border-line pt-6 text-sm text-muted">
-                  <a href={`mailto:${data.director.email}`} className="flex items-start gap-3 hover:text-accent-dark">
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
+                <div className="mt-7 grid grid-cols-[1rem_minmax(0,1fr)] gap-x-3 gap-y-3 border-t border-line pt-6 text-sm text-muted">
+                  <Mail className="mt-0.5 h-4 w-4 text-accent-dark" strokeWidth={1.6} />
+                  <a href={`mailto:${data.director.email}`} className="min-w-0 break-words hover:text-accent-dark">
                     <EditableText
                       path="pages.contact.director.email"
                       value={data.director.email}
                     />
                   </a>
-                  <a href={`tel:${data.director.phone.replace(/[^+\d]/g, "")}`} className="flex items-start gap-3 hover:text-accent-dark">
-                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
-                    <span>
-                      <EditableText path="pages.contact.director.phone" value={data.director.phone} />
-                      <span className="text-line"> / </span>
-                      <EditableText path="pages.contact.director.mobile" value={data.director.mobile} />
-                    </span>
+
+                  <Phone className="mt-0.5 h-4 w-4 text-accent-dark" strokeWidth={1.6} />
+                  <a href={`tel:${data.director.phone.replace(/[^+\d]/g, "")}`} className="min-w-0 hover:text-accent-dark">
+                    <EditableText path="pages.contact.director.phone" value={data.director.phone} />
+                    <span className="text-line"> / </span>
+                    <EditableText path="pages.contact.director.mobile" value={data.director.mobile} />
                   </a>
-                  <p className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
+
+                  <MapPin className="mt-0.5 h-4 w-4 text-accent-dark" strokeWidth={1.6} />
+                  <p className="min-w-0">
                     <EditableText
                       path="pages.contact.practicalInfo"
                       value={data.practicalInfo}
                     />
                   </p>
-                  <p className="flex items-start gap-3">
-                    <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
-                    <span>
-                      <span>Fax: </span>
-                      <EditableText path="pages.contact.director.fax" value={data.director.fax} />
-                    </span>
+
+                  <Printer className="mt-0.5 h-4 w-4 text-accent-dark" strokeWidth={1.6} />
+                  <p className="min-w-0">
+                    <span>Fax: </span>
+                    <EditableText path="pages.contact.director.fax" value={data.director.fax} />
                   </p>
                 </div>
               </article>
