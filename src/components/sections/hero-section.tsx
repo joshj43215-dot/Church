@@ -173,7 +173,7 @@ export function HeroSection({
     <section
       id={section.id}
       style={sectionOverlayStyle(section.styles)}
-      className={`relative isolate h-auto min-h-[100svh] overflow-hidden bg-paper md:min-h-[max(100svh,680px)] ${sectionSurfaceClass(section.styles)}`}
+      className={`relative isolate h-[100svh] min-h-[100svh] w-full overflow-hidden bg-paper md:h-auto md:min-h-[max(100svh,680px)] ${sectionSurfaceClass(section.styles)}`}
     >
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
