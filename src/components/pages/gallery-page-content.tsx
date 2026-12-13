@@ -173,9 +173,9 @@ export function GalleryPageContent() {
         descriptionPath="pages.gallery.description"
       />
 
-      <section className="section-pad relative overflow-hidden bg-paper">
+      <section className="relative overflow-hidden bg-paper pb-[var(--section-y)] pt-8 sm:pt-10">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
-          <div className="mb-8 max-w-xl">
+          <div className="mb-6 max-w-xl">
             <label htmlFor="gallery-search" className="eyebrow text-accent-dark">
               {t("gallery.searchLabel", "Search gallery")}
             </label>
