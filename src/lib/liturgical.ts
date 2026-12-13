@@ -57,7 +57,7 @@ const COLOURS: Record<LiturgicalColourKey, string> = {
   // on-screen accent, and gold is the traditional substitute for white.
   white: "#c9a24b",
   red: "#b3261e",
-  rose: "#d98a9e",
+  rose: "#e8aab9",
   black: "#3a3440",
 };
 
@@ -395,11 +395,15 @@ export function getLiturgicalTheme(date: Date = todayInLondon()): LiturgicalThem
   const [hue, saturation] = hexToHsl(season.primary);
   const [sh, ss] = hexToHsl(season.secondary);
 
-  const surface = hslToHex(hue, saturation * 0.85, 0.15);
-  const surfaceSoft = hslToHex(hue, saturation * 0.8, 0.22);
-  const accent = hslToHex(hue, saturation * 0.9, 0.34);
-  const accentTop = hslToHex(hue, saturation * 0.85, 0.46);
-  const accentBottom = hslToHex(hue, saturation * 0.95, 0.24);
+  // Rose (Gaudete/Laetare) reads better as a lighter, softer shade than the
+  // other seasons, so lift its whole surface rather than keeping it near-black.
+  const lift = season.colour === "rose" ? 0.09 : 0;
+
+  const surface = hslToHex(hue, saturation * 0.85, 0.15 + lift);
+  const surfaceSoft = hslToHex(hue, saturation * 0.8, 0.22 + lift * 0.8);
+  const accent = hslToHex(hue, saturation * 0.9, 0.34 + lift * 0.9);
+  const accentTop = hslToHex(hue, saturation * 0.85, 0.46 + lift * 0.6);
+  const accentBottom = hslToHex(hue, saturation * 0.95, 0.24 + lift * 0.8);
   const accentText = hslToHex(hue, saturation * 0.55, 0.8);
   const secondaryText = hslToHex(sh, ss * 0.55, 0.8);
   const secondaryMid = hslToHex(sh, ss * 0.5, 0.66);
