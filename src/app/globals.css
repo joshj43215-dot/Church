@@ -25,10 +25,10 @@
   --glass-bg-strong: #EDE8DE;
   --glass-border: #D8D1C5;
   --glass-highlight: transparent;
-  --glass-shadow: none;
-  --radius-card: 0px;
-  --radius-control: 0px;
-  --radius-pill: 0px;
+  --glass-shadow: 0 8px 24px -8px rgba(24, 32, 44, 0.12), 0 1px 2px rgba(24,32,44,0.04);
+  --radius-card: 20px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans-source: var(--font-source-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
@@ -69,7 +69,7 @@ html.dark {
   --glass-bg: #1E2732;
   --glass-bg-strong: #232D39;
   --glass-border: #3A4350;
-  --glass-shadow: none;
+  --glass-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -1208,23 +1208,6 @@ html, body { overflow-x: clip; }
 img, video, iframe { max-width: 100%; }
 
 body { background: var(--paper); color: var(--ink); }
-
-/* Traditional parish style: sharp corners, no shadows */
-[class*="rounded"] { border-radius: 0 !important; }
-[class*="shadow"] { box-shadow: none !important; }
-.glass-lift, .glass-lift:hover { transform: none !important; box-shadow: none !important; }
-.liquid-glass, .liquid-glass-dark, .liquid-glass-surface, .glass-input, .warm-card {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
-  background: var(--cream) !important;
-  border: 1px solid var(--line) !important;
-}
-.liquid-glass-dark {
-  background: var(--forest) !important;
-  color: #F7F4EE !important;
-  border-color: rgba(216,209,197,0.2) !important;
-}
 
 
 /* Malayalam + small-phone readability */

@@ -23,8 +23,8 @@
       "headingScale": 1
     },
     "buttons": {
-      "style": "outline",
-      "radius": "0px"
+      "style": "fill",
+      "radius": "999px"
     },
     "mobile": {
       "headingScale": 1,
@@ -32,8 +32,8 @@
       "paddingScale": 0.72
     },
     "radii": {
-      "button": "0px",
-      "card": "0px"
+      "button": "999px",
+      "card": "20px"
     },
     "spacing": {
       "sectionY": "clamp(2.5rem, 6vw, 6rem)"
