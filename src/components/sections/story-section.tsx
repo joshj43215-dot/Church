@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { Quote } from "lucide-react";
 import { EditableText, EditableZone } from "@/components/editor/editable";
@@ -8,6 +10,7 @@ import {
 } from "@/components/editor/section-styles";
 import { Icon } from "@/components/ui/icon";
 import { Reveal } from "@/components/ui/reveal";
+import { useLanguage } from "@/lib/i18n";
 import type { StorySection } from "@/content/types";
 
 export function StorySection({
@@ -18,6 +21,7 @@ export function StorySection({
   sectionPath: string;
 }) {
   const { data } = section;
+  const { t } = useLanguage();
 
   return (
     <section
@@ -33,10 +37,10 @@ export function StorySection({
             <Reveal>
               <p className="eyebrow flex items-center gap-3 text-accent-dark">
                 <span className="h-px w-8 bg-accent" />
-                <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
+                <EditableText path={`${sectionPath}.data.eyebrow`} value={t("story.eyebrow", data.eyebrow)} />
               </p>
               <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
-                <EditableText path={`${sectionPath}.data.title`} value={data.title} />
+                <EditableText path={`${sectionPath}.data.title`} value={t("story.title", data.title)} />
               </h2>
             </Reveal>
 
@@ -46,13 +50,13 @@ export function StorySection({
                 <EditableText
                   as="p"
                   path={`${sectionPath}.data.verse.text`}
-                  value={data.verse.text}
+                  value={t("story.verse.text", data.verse.text)}
                   className="mt-4 font-serif text-[1.3rem] leading-[1.35] text-ink sm:mt-5 sm:text-[1.65rem]"
                 />
                 <EditableText
                   as="cite"
                   path={`${sectionPath}.data.verse.reference`}
-                  value={data.verse.reference}
+                  value={t("story.verse.reference", data.verse.reference)}
                   className="mt-5 block text-[0.7rem] font-semibold uppercase not-italic tracking-[0.2em] text-muted"
                 />
               </blockquote>
@@ -65,7 +69,7 @@ export function StorySection({
                 <EditableText
                   as="p"
                   path={`${sectionPath}.data.body.${index}`}
-                  value={paragraph}
+                  value={t(`story.body.${index}`, paragraph)}
                   className={`mb-6 text-base leading-7 text-muted sm:mb-7 sm:text-[1.05rem] sm:leading-9 ${
                     index === 0 ? "drop-cap" : ""
                   }`}
@@ -83,13 +87,13 @@ export function StorySection({
                     <EditableText
                       as="h3"
                       path={`${sectionPath}.data.values.${index}.title`}
-                      value={value.title}
+                      value={t(`story.values.${index}.title`, value.title)}
                       className="mt-5 font-serif text-[1.55rem] leading-none text-ink"
                     />
                     <EditableText
                       as="p"
                       path={`${sectionPath}.data.values.${index}.description`}
-                      value={value.description}
+                      value={t(`story.values.${index}.description`, value.description)}
                       className="mt-3 text-sm leading-7 text-muted"
                     />
                   </div>
@@ -104,13 +108,13 @@ export function StorySection({
             <EditableText
               as="p"
               path={`${sectionPath}.data.leadershipLabel`}
-              value={data.leadershipLabel}
+              value={t("story.leadershipLabel", data.leadershipLabel)}
               className="eyebrow text-accent-dark"
             />
             <EditableText
               as="h3"
               path={`${sectionPath}.data.leadershipTitle`}
-              value={data.leadershipTitle}
+              value={t("story.leadershipTitle", data.leadershipTitle)}
               className="mt-5 font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-medium leading-none text-ink"
             />
           </Reveal>
@@ -135,26 +139,26 @@ export function StorySection({
                   <EditableText
                     as="p"
                     path={`${sectionPath}.data.leaders.${index}.role`}
-                    value={leader.role}
+                    value={t(`story.leaders.${index}.role`, leader.role)}
                     className="eyebrow text-accent-dark"
                   />
                   <EditableText
                     as="h4"
                     path={`${sectionPath}.data.leaders.${index}.name`}
-                    value={leader.name}
+                    value={t(`story.leaders.${index}.name`, leader.name)}
                     className="mt-3 font-serif text-[1.55rem] leading-tight text-ink sm:mt-4 sm:text-[2rem] sm:leading-none"
                   />
                   <EditableText
                     as="p"
                     path={`${sectionPath}.data.leaders.${index}.bio`}
-                    value={leader.bio}
+                    value={t(`story.leaders.${index}.bio`, leader.bio)}
                     className="mt-4 text-sm leading-7 text-muted"
                   />
                   {leader.message ? (
                     <EditableText
                       as="blockquote"
                       path={`${sectionPath}.data.leaders.${index}.message`}
-                      value={leader.message}
+                      value={t(`story.leaders.${index}.message`, leader.message)}
                       className="hang-quote mt-4 border-l-2 border-line pl-4 text-sm italic leading-7 text-muted"
                     />
                   ) : null}
