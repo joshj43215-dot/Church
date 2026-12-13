@@ -238,8 +238,8 @@ html[lang="ml"] .uppercase {
 }
 
 .hero-image {
-  transform: scale(1.035);
-  animation: hero-drift 18s ease-out forwards;
+  transform: none;
+  animation: none;
 }
 
 @keyframes hero-rise {
@@ -264,8 +264,7 @@ html[lang="ml"] .uppercase {
 .hero-rise-7 { animation-delay: 1580ms; }
 
 .hero-overlay {
-  background:
-    linear-gradient(180deg, rgba(9, 7, 8, 0.7) 0%, rgba(9, 7, 8, 0.5) 45%, rgba(9, 7, 8, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.45) 100%);
 }
 
 .location-pattern {
