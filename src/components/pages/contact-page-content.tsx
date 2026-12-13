@@ -152,18 +152,20 @@ export function ContactPageContent() {
                   className="mt-3 text-sm text-muted"
                 />
                 <div className="mt-7 space-y-3 border-t border-line pt-6 text-sm text-muted">
-                  <a href={`mailto:${data.director.email}`} className="flex items-center gap-3 hover:text-accent-dark">
-                    <Mail className="h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
+                  <a href={`mailto:${data.director.email}`} className="flex items-start gap-3 hover:text-accent-dark">
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
                     <EditableText
                       path="pages.contact.director.email"
                       value={data.director.email}
                     />
                   </a>
-                  <a href={`tel:${data.director.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-3 hover:text-accent-dark">
-                    <Phone className="h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
-                    <EditableText path="pages.contact.director.phone" value={data.director.phone} />
-                    <span className="text-line">/</span>
-                    <EditableText path="pages.contact.director.mobile" value={data.director.mobile} />
+                  <a href={`tel:${data.director.phone.replace(/[^+\d]/g, "")}`} className="flex items-start gap-3 hover:text-accent-dark">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
+                    <span>
+                      <EditableText path="pages.contact.director.phone" value={data.director.phone} />
+                      <span className="text-line"> / </span>
+                      <EditableText path="pages.contact.director.mobile" value={data.director.mobile} />
+                    </span>
                   </a>
                   <p className="flex items-start gap-3">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
@@ -172,10 +174,12 @@ export function ContactPageContent() {
                       value={data.practicalInfo}
                     />
                   </p>
-                  <p className="flex items-center gap-3">
-                    <Clock3 className="h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
-                    <span>Fax: </span>
-                    <EditableText path="pages.contact.director.fax" value={data.director.fax} />
+                  <p className="flex items-start gap-3">
+                    <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
+                    <span>
+                      <span>Fax: </span>
+                      <EditableText path="pages.contact.director.fax" value={data.director.fax} />
+                    </span>
                   </p>
                 </div>
               </article>
