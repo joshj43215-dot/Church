@@ -67,18 +67,40 @@ export function ResourcesPageContent() {
                       />
                     </div>
 
-                    <EditableText
-                      as="p"
-                      path={`pages.resources.items.${index}.category`}
-                      value={item.category}
-                      className="eyebrow mt-7 text-accent-dark"
-                    />
-                    <EditableText
-                      as="h2"
-                      path={`pages.resources.items.${index}.title`}
-                      value={item.title}
-                      className="mt-4 font-serif text-[1.9rem] leading-tight text-ink sm:text-[2.6rem] sm:leading-none"
-                    />
+                    {item.href ? (
+                      <a href={item.href} className="mt-7 inline-block">
+                        <EditableText
+                          as="p"
+                          path={`pages.resources.items.${index}.category`}
+                          value={item.category}
+                          className="eyebrow text-accent-dark underline decoration-line underline-offset-4 hover:text-accent"
+                        />
+                      </a>
+                    ) : (
+                      <EditableText
+                        as="p"
+                        path={`pages.resources.items.${index}.category`}
+                        value={item.category}
+                        className="eyebrow mt-7 text-accent-dark"
+                      />
+                    )}
+                    {item.href ? (
+                      <a href={item.href} className="group/link mt-4 block">
+                        <EditableText
+                          as="h2"
+                          path={`pages.resources.items.${index}.title`}
+                          value={item.title}
+                          className="font-serif text-[1.9rem] leading-tight text-ink underline decoration-line underline-offset-4 transition-colors group-hover/link:text-accent sm:text-[2.6rem] sm:leading-none"
+                        />
+                      </a>
+                    ) : (
+                      <EditableText
+                        as="h2"
+                        path={`pages.resources.items.${index}.title`}
+                        value={item.title}
+                        className="mt-4 font-serif text-[1.9rem] leading-tight text-ink sm:text-[2.6rem] sm:leading-none"
+                      />
+                    )}
                     <EditableText
                       as="p"
                       path={`pages.resources.items.${index}.description`}

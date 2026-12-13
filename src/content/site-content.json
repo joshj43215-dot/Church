@@ -484,7 +484,8 @@
           "viewLabel": "View schedule",
           "description": "Sunday Qurbana times, feast days and where to find the latest schedule.",
           "updatedLabel": "Updated weekly",
-          "downloadLabel": "Download"
+          "downloadLabel": "Download",
+          "href": "/events"
         },
         {
           "id": "parish-newsletter",
@@ -518,7 +519,8 @@
           "viewLabel": "View calendar",
           "description": "The 2026–27 Catechism calendar and contact details for the head teacher.",
           "updatedLabel": "2026–27 calendar",
-          "downloadLabel": "Download"
+          "downloadLabel": "Download",
+          "href": "/downloads"
         },
         {
           "id": "parish-forms",

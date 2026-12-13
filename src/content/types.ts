@@ -248,6 +248,7 @@ export interface ResourceItem {
   description: string;
   updatedLabel: string;
   fileName: string;
+  href?: string;
   viewLabel: string;
   downloadLabel: string;
   body: string[];
