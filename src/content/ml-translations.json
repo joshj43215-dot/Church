@@ -510,7 +510,7 @@
   "Parish & Catechism Day 2019": "ഇടവക & മതബോധന ദിനം 2019",
   "Palm Sunday 2025": "പാം ഞായറാഴ്ച 2025",
   "St Benedict Mission Declaration 30 Nov 2018": "സെൻ്റ് ബെനഡിക്റ്റ് മിഷൻ പ്രഖ്യാപനം 30 നവംബർ 2018",
-  "Photographs open in a shared photo album.": "പങ്കിട്ട ഫോട്ടോ ആൽബത്തിൽ ഫോട്ടോഗ്രാഫുകൾ തുറക്കുന്നു.",
+  "Photographs open in a shared photo album.": "ഫോട്ടോകൾ പങ്കിട്ട ഫോട്ടോ ആൽബത്തിൽ തുറക്കും.",
   "Pastoral Visit Sept 2024": "പാസ്റ്ററൽ സന്ദർശനം സെപ്തംബർ 2024",
   "Palm Sunday 2024": "പാം ഞായറാഴ്ച 2024",
   "Easter 2024": "ഈസ്റ്റർ 2024",
@@ -813,5 +813,13 @@
   "gallery.result": "ഫലം",
   "gallery.results": "ഫലങ്ങൾ",
   "gallery.latestHint": "ഏറ്റവും പുതിയ 6 ഫോട്ടോകൾ കാണിക്കുന്നു. കൂടുതൽ കാണാൻ തിരയുക.",
-  "gallery.noResults": "ഫോട്ടോകൾ കണ്ടെത്തിയില്ല. മറ്റൊരു തിരച്ചിൽ ശ്രമിക്കുക."
+  "gallery.noResults": "ഫോട്ടോകൾ കണ്ടെത്തിയില്ല. മറ്റൊരു തിരച്ചിൽ ശ്രമിക്കുക.",
+  "gallery.all": "എല്ലാം",
+  "gallery.other": "മറ്റുള്ളവ",
+  "gallery.filterByYear": "വർഷം പ്രകാരം ഫിൽട്ടർ ചെയ്യുക",
+  "Photos from parish life": "പാരിഷ് ജീവിതത്തിൽ നിന്നുള്ള ഫോട്ടോകൾ",
+  "Feast days, sports day, family gatherings and ordinary Sundays. Tap an album to see the photos.": "തിരുന്നാൾ ദിവസങ്ങൾ, സ്പോർട്സ് ഡേ, കുടുംബ ഒത്തുചേരലുകൾ, സാധാരണ ഞായറാഴ്ചകൾ. ഫോട്ടോകൾ കാണാൻ ഒരു ആൽബത്തിൽ ടാപ്പ് ചെയ്യുക.",
+  "View photos": "ഫോട്ടോകൾ കാണുക",
+  "photos": "ഫോട്ടോകൾ",
+  "gallery.note": "ഫോട്ടോകൾ പങ്കിട്ട ഫോട്ടോ ആൽബത്തിൽ തുറക്കും."
 }

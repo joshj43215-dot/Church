@@ -276,7 +276,7 @@ export function GalleryPageContent() {
           </div>
 
           <Reveal className="mt-14 border-t border-line pt-10">
-            <p className="max-w-3xl text-sm leading-7 text-muted">{data.note}</p>
+            <p className="max-w-3xl text-sm leading-7 text-muted">{t("gallery.note", data.note)}</p>
           </Reveal>
         </div>
       </section>
