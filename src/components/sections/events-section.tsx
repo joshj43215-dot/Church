@@ -82,6 +82,7 @@ export function EventsSection({
                         src={event.image.src}
                         alt={event.image.alt}
                         fill
+                        quality={90}
                         sizes="(max-width: 768px) 100vw, 33vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105 saturate-[1.08]"
                       />
