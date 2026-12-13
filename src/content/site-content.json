@@ -57,6 +57,10 @@
         "label": "Who We Are"
       },
       {
+        "href": "/history",
+        "label": "History"
+      },
+      {
         "href": "/#services",
         "label": "Services"
       },
@@ -2672,6 +2676,84 @@
           "coordinator": "",
           "coordinatorLabel": ""
         }
+      ]
+    },
+    "history": {
+      "eyebrow": "History",
+      "title": "Our history",
+      "description": "The story of our local church in Saltley and the wider Syro-Malabar Catholic Church.",
+      "localEyebrow": "Our church in Saltley",
+      "localTitle": "Our Lady of the Rosary & St. Therese of Lisieux",
+      "localParagraphs": [
+        "Our mission worships at Our Lady of the Rosary & St. Therese of Lisieux Roman Catholic Church in Saltley, Birmingham. The church is an interwar basilican design by George Drysdale, modest on the outside but remarkably rich inside, with marble, mosaic and a carillon of twenty-three bells — one of only twelve in the United Kingdom.",
+        "Mass was first said for Belgian refugees in Saltley in 1914, in a room above a bank, and later at Highfield Road School. The parish’s real growth began after the appointment of Mgr John Power in 1930. A presbytery was built in 1931–32, and on 4 April 1932 Archbishop Williams of Birmingham blessed the foundation stone, brought from the Church of the Annunciation in Nazareth.",
+        "The church was designed in a Lombard Romanesque style by George Drysdale. In April 1932 the marble work — including columns, pulpit and altar rails — was ordered from Pietrasanta, Carrara. When the work was held up after the chief sculptor went bankrupt, Mgr Power travelled to Rome and, through the British Embassy, obtained the help of Benito Mussolini to release the marble. It arrived in Saltley in 1933.",
+        "The tower and its carillon, given by the Power family and made by Gillett & Johnston of Croydon, were completed by the end of 1932. The church was consecrated by Archbishop Williams on 8 June 1934. Built and furnished for around £43,000, raised in a short time in a poor parish with support from Ireland, it stands as a tribute to Fr Power’s determination.",
+        "During the Second World War the church was badly damaged by bombing in 1940–41. The parish rebuilt quickly: marble and mosaic work were restored, the bells were returned from Mount St Bernard Abbey in 1944, and war repairs were completed by Easter 1947. Further mosaic enrichment continued in the early 1950s. In 2016 the church was listed Grade II for its artistic and historic interest, including its marble and mosaic scheme, stained glass by Hardman & Co., and mosaic roundels by Elphege Pippet."
+      ],
+      "syroEyebrow": "The Syro-Malabar Church",
+      "syroTitle": "An apostolic Church with roots in St. Thomas",
+      "syroIntro": [
+        "The Syro-Malabar Catholic Church is one of the 22 Eastern Catholic Churches in full communion with Rome. It is the largest St. Thomas Christian community and the second largest Eastern Catholic Church. Led by the Major Archbishop and the Synod of Bishops, it is known for its deep-rooted spirituality and strong tradition of vocations to priesthood and religious life."
+      ],
+      "syroSections": [
+        {
+          "id": "nazranis",
+          "title": "The St. Thomas Christians",
+          "body": [
+            "The Syro-Malabar Church traces its origin to St. Thomas the Apostle, who is believed to have reached Cranganore (Muziris) in AD 52. He founded Christian communities in Kerala at Palayur, Cranganore, Kokkamangalam, Kottakavu (Parur), Quilon, Niranam and Chayal, and was martyred at Mylapore near Chennai in AD 72.",
+            "These early Christians came to be known as St. Thomas Christians, or Nazranis — followers of Jesus of Nazareth."
+          ]
+        },
+        {
+          "id": "chaldean",
+          "title": "East Syrian connection",
+          "body": [
+            "From the early centuries, the St. Thomas Christians were in contact with the East Syrian Church, which also traces its origins to St. Thomas. From the 4th century to the late 16th century, bishops sent by the Patriarch of the East Syrian Church cared for their liturgical and spiritual needs.",
+            "At the same time, local church life was led by the Archdeacon of All India and the palliyogam (an early form of synod). This gave the community an East Syrian liturgical heritage while remaining distinctively Indian in its culture and daily life."
+          ]
+        },
+        {
+          "id": "portuguese",
+          "title": "Portuguese arrival and Latin influence",
+          "body": [
+            "The arrival of the Portuguese in the 16th century brought major changes. East Syrian bishops stopped coming, the Archdeacon’s authority was reduced, and Latin prelates took over administration for nearly three centuries, leading to increasing Latinisation of liturgy and governance.",
+            "After the Coonan Cross Oath of 1653, the St. Thomas Christians divided. Those who remained in communion with Rome became known as the Syro-Malabar Church — meaning Syrian Christians of the Malabar Coast (Kerala)."
+          ]
+        },
+        {
+          "id": "hierarchy",
+          "title": "Growth of the Syro-Malabar hierarchy",
+          "body": [
+            "In 1887 Pope Leo XIII reorganised the Syro-Malabar Catholics into the vicariates of Kottayam and Trissur, and in 1896 into Trissur, Changanacherry and Ernakulam with local bishops. The Syro-Malabar hierarchy was established on 21 December 1923 by Pope Pius XI, with Ernakulam as the metropolitan see.",
+            "In the decades that followed, the Church was reorganised, new dioceses were established in Kerala and beyond, and mission centres in northern India grew into dioceses. Liturgical reforms also helped restore the Church’s oriental identity."
+          ]
+        },
+        {
+          "id": "major-archiepiscopal",
+          "title": "Major Archiepiscopal Church",
+          "body": [
+            "On 16 December 1992, Pope John Paul II raised the Syro-Malabar Church to the status of a Major Archiepiscopal sui iuris Church, with Ernakulam-Angamaly as the major archiepiscopal see. This gave the Church fuller synodal governance in line with Eastern Catholic tradition.",
+            "Over time the Church received wider authority in liturgical matters and in the election of bishops. In 2017 its pastoral responsibility across India was further clarified, and today the Church continues to serve Syro-Malabar faithful around the world."
+          ]
+        },
+        {
+          "id": "today",
+          "title": "The Church today",
+          "body": [
+            "Today the Syro-Malabar Church is a global Church with dioceses in India and abroad, serving millions of faithful. Alongside its liturgical and pastoral life, it is widely involved in education, healthcare and charitable work, and continues to contribute to the life of the wider Catholic Church and society."
+          ]
+        }
+      ],
+      "malayalamEyebrow": "മലയാളത്തിൽ",
+      "malayalamTitle": "സീറോ മലബാർ മേജർ ആർക്ക് എപ്പിസ്കോപ്പൽ സഭ — രജതജൂബിലി",
+      "malayalamParagraphs": [
+        "ഈശോയുടെ ശിഷ്യനും ഭാരതത്തിന്റെ അപ്പസ്തോലനുമായ തോമാശ്ലീഹായാൽ സ്ഥാപിതമായ സീറോമലബാർ സഭയെ, മേജർ ആർക്ക് എപ്പിസ്കോപ്പൽ സഭയായി ജോൺ പോൾ രണ്ടാമൻ മാർപാപ്പ ഉയർത്തിയിട്ട് 2017 ഡിസംബർ 16 ന് 25 വർഷങ്ങൾ പൂർത്തിയായി. ലോകമെമ്പാടുമായി വ്യാപിച്ചുകിടക്കുന്ന 34 രൂപതകളിലും, കാനഡയിലെ എക്സാർക്കേറ്റിലും, യൂറോപ്പിലെയും ന്യൂസിലൻഡിലെയും അപ്പസ്റ്റോളിക് വിസിറ്റേഷനുകളിലുമായി അമ്പതുലക്ഷത്തോളം വിശ്വാസികളും, 62 മെത്രാന്മാരും ഒൻപതിനായിരത്തോളം വൈദികരും, ഇരുനൂറോളം സന്യാസ സഹോദരന്മാരും, മുപ്പത്താറായിരത്തോളം സന്യാസിനികളുമടങ്ങിയ ഈ സഭയുടെ ഒരു ലഘു ചരിത്രം, വളർച്ച, ഭാവി എന്നിവയെപ്പറ്റിയുള്ള ഏതാനും ചിന്തകളാണ് ഈ ലേഖനത്തിന്റെ ഉള്ളടക്കം.",
+        "1887 മേയ് 20-ന് ലെയോ 13-ാമൻ പാപ്പ ക്വോദ് യാം പ്രീദം എന്ന ശ്ലൈഹിക തിരുവെഴുത്തുവഴി വരാപ്പുഴ അതിരൂപതയിൽ നിന്ന് പൗരസ്ത്യ കത്തോലിക്കരെ വേർതിരിച്ച് തൃശ്ശൂർ, കോട്ടയം, വികാരിയാത്തുകൾ സ്ഥാപിച്ചു. തദ്ദേശീയരായ മെത്രാന്മാരെ ലഭിക്കുന്നതിനുള്ള മാർത്തോമാക്രിസ്ത്യാനികളുടെ ആഗ്രഹത്തിന്റെയും പരിശ്രമത്തിന്റെയും ഫലമായി 1896-ൽ തൃശ്ശൂർ, എറണാകുളം, ചങ്ങനാശ്ശേരി എന്നീ മൂന്ന് വികാരിയാത്തുകളായി പുനർനിർണ്ണയിക്കപ്പെടുകയും നാട്ടുമെത്രാന്മാർ അപ്പസ്തോലികവികാരിമാരായി നിയമിക്കപ്പെടുകയും ചെയ്തു. 1911-ൽ തെക്കുംഭാഗക്കാർക്ക് മാത്രമായി ഒരു വികാരിയാത്തും സ്ഥാപിക്കപ്പെട്ടു.",
+        "നാട്ടുമെത്രാന്മാരുടെ നിയമനത്തോടെ സീറോമലബാർസഭ അഭൂതപൂർവമായ വളർച്ചയും പുരോഗതിയും കൈവരിക്കുന്നുവെന്ന് മനസ്സിലാക്കിയാണ് 1923 ഡിസം. 21-ന് 11-ാം പീയൂസ് പാപ്പ സീറോമലബാർ ഹയരാർക്കി സ്ഥാപിച്ചത്. മാർപാപ്പ എറണാകുളം വികാരിയാത്തിനെ അതിരൂപതാ പദവിയിലേക്ക് ഉയർത്തുകയും തൃശ്ശൂർ, ചങ്ങനാശ്ശേരി, കോട്ടയം, എന്നിവയെ അതിന്റെ സാമന്തരൂപതകളായി നിശ്ചയിക്കുകയും ചെയ്തു. 1956-ൽ ചങ്ങനാശ്ശേരിയിൽ രണ്ടാം സഭാപ്രവിശ്യ സ്ഥാപിക്കപ്പെട്ടു.",
+        "പൗരസ്ത്യപാരമ്പര്യമനുസരിച്ചുള്ള സഭാഭരണഘടനയിൽപ്പെട്ടതാണ് മേജർ ആർക്ക് എപ്പിസ്കോപ്പൽ ഭരണസംവിധാനം. 1992 ഡിസംബർ 16-ന് ക്വേ മയോരി എന്ന ശ്ലൈഹികരേഖ വഴി ജോൺ പോൾ രണ്ടാമൻ മാർപാപ്പ ഈ സഭയെ മേജർ ആർക്ക് എപ്പിസ്കോപ്പൽ സഭയായി ഉയർത്തുകയും സഭയുടെ പിതാവും തലവനുമായി മേജർആർച്ചുബിഷപ്പിനെ നിയമിക്കുകയും ചെയ്തു. തുടർന്ന് സിനഡിന് ആരാധനക്രമപരമായ അധികാരങ്ങളും, പിന്നീട് മെത്രാന്മാരെ തിരഞ്ഞെടുക്കാനുള്ള അധികാരവും ലഭിച്ചു; അങ്ങനെ സീറോ മലബാർ സഭ പൗരസ്ത്യ കാനോൻസംഹിത അനുസരിച്ച് നൈയാമിക പൂർണ്ണതയുള്ള മേജർ ആർക്ക് എപ്പിസ്കോപ്പൽ സഭയായി തീർന്നു.",
+        "സീറോമലബാർ സഭ, മേജർ ആർക്ക് എപ്പിസ്കോപ്പൽ പദവിയിലേയ്ക്ക് ഉയർത്തപ്പെട്ടശേഷം ആരാധനക്രമവിഷയങ്ങളിൽ നിർണ്ണായകമായ നേട്ടം കൈവരിക്കുകയുണ്ടായി. വിശുദ്ധ ഗ്രന്ഥം, സഭാപിതാക്കന്മാരുടെ പാരമ്പര്യം, തോമാശ്ലീഹായുടെ ആദ്ധ്യാത്മിക പൈതൃകം, കത്തോലിക്കാസഭയുടെ പ്രബോധനാധികാരം എന്നിവയിൽ അധിഷ്ഠിതമായ ഭാരതീയ പൗരസ്ത്യ ദൈവശാസ്ത്രം വളർത്തിയെടുക്കാനുള്ള പരിശ്രമം ഇന്ന് നടന്നു കൊണ്ടിരിക്കുന്നു. 2017 ഒക്ടോബർ 9 ന് ഫ്രാൻസിസ് മാർപാപ്പയുടെ കത്ത് പ്രകാരം ഭാരതം മുഴുവനിലുമുള്ള സീറോമലബാർ വിശ്വാസികളുടെ അജപാലന ശുശ്രൂഷയ്ക്കുള്ള ചുമതല സീറോമലബാർ സഭയുടെ മേജർ ആർച്ച്ബിഷപ്പിനെയും സിനഡിനെയും ഏൽപ്പിച്ചു.",
+        "വൈദിക സന്യസ്ത ദൈവവിളികളാലും കുടുംബ ഭദ്രതയാലും അത്മായ പ്രേഷിതത്വത്താലും സമ്പന്നമായ സീറോമലബാർ സഭ ഇനിയും വളർച്ചയുടെ പാതയിൽ അനേകം കാതങ്ങൾ മുന്നേറട്ടെ."
       ]
     }
   },

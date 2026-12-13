@@ -30,6 +30,7 @@ const navKeys: Record<string, string> = {
   "/": "nav.home",
   "/#home": "nav.home",
   "/#story": "nav.whoWeAre",
+  "/history": "nav.history",
   "/#services": "nav.services",
   "/events": "nav.events",
   "/gallery": "nav.gallery",

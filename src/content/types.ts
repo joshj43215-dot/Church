@@ -470,6 +470,28 @@ export interface EventsPageData {
   calendarDescription: string;
 }
 
+export interface HistorySyroSection {
+  id: string;
+  title: string;
+  body: string[];
+}
+
+export interface HistoryPageData {
+  eyebrow: string;
+  title: string;
+  description: string;
+  localEyebrow: string;
+  localTitle: string;
+  localParagraphs: string[];
+  syroEyebrow: string;
+  syroTitle: string;
+  syroIntro: string[];
+  syroSections: HistorySyroSection[];
+  malayalamEyebrow: string;
+  malayalamTitle: string;
+  malayalamParagraphs: string[];
+}
+
 export interface SitePages {
   resources: ResourcesPageData;
   safeguarding: SafeguardingPageData;
@@ -480,6 +502,7 @@ export interface SitePages {
   gallery: GalleryPageData;
   groups: GroupsPageData;
   events: EventsPageData;
+  history: HistoryPageData;
 }
 
 export interface SiteContent {
