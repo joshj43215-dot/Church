@@ -140,15 +140,27 @@ export function ResourcesPageContent() {
                       <div className="mt-8 border-t border-line pt-7">
                         <p className="eyebrow text-muted">Contents</p>
                         <div className="mt-5 space-y-4">
-                          {item.body.map((line, lineIndex) => (
-                            <EditableText
-                              key={lineIndex}
-                              as="p"
-                              path={`pages.resources.items.${index}.body.${lineIndex}`}
-                              value={line}
-                              className="text-sm leading-7 text-muted"
-                            />
-                          ))}
+                          {item.body.map((line, lineIndex) => {
+                            const urlMatch = line.match(/https?:\/\/[^\s]+/);
+                            const href = urlMatch?.[0] || (lineIndex === 0 ? item.href : undefined);
+                            return href ? (
+                              <a key={lineIndex} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined} className="block text-sm leading-7 text-accent underline decoration-line underline-offset-4 hover:text-accent-dark">
+                                <EditableText
+                                  as="span"
+                                  path={`pages.resources.items.${index}.body.${lineIndex}`}
+                                  value={line}
+                                />
+                              </a>
+                            ) : (
+                              <EditableText
+                                key={lineIndex}
+                                as="p"
+                                path={`pages.resources.items.${index}.body.${lineIndex}`}
+                                value={line}
+                                className="text-sm leading-7 text-muted"
+                              />
+                            );
+                          })}
                         </div>
                       </div>
                     ) : null}
