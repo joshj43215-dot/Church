@@ -352,9 +352,9 @@ function feastsFor(date: Date): Feast[] {
   const adventOne = addDays(sundayOnOrBefore(new Date(year, 11, 24)), -21);
   feasts.push({ name: "Christ the King", colour: "white", date: addDays(adventOne, -7) });
 
-  // Gaudete / Laetare (optional rose).
-  feasts.push({ name: "Gaudete Sunday", colour: "rose", date: addDays(adventOne, 14) });
-  feasts.push({ name: "Laetare Sunday", colour: "rose", date: addDays(easter, -21) });
+  // Gaudete / Laetare are deliberately not treated as colour changes: rose is
+  // optional in the rubrics and the parish prefers to stay in Advent/Lent
+  // violet on those Sundays.
 
   return feasts;
 }
@@ -395,15 +395,11 @@ export function getLiturgicalTheme(date: Date = todayInLondon()): LiturgicalThem
   const [hue, saturation] = hexToHsl(season.primary);
   const [sh, ss] = hexToHsl(season.secondary);
 
-  // Rose (Gaudete/Laetare) reads better as a lighter, softer shade than the
-  // other seasons, so lift its whole surface rather than keeping it near-black.
-  const lift = season.colour === "rose" ? 0.09 : 0;
-
-  const surface = hslToHex(hue, saturation * 0.85, 0.15 + lift);
-  const surfaceSoft = hslToHex(hue, saturation * 0.8, 0.22 + lift * 0.8);
-  const accent = hslToHex(hue, saturation * 0.9, 0.34 + lift * 0.9);
-  const accentTop = hslToHex(hue, saturation * 0.85, 0.46 + lift * 0.6);
-  const accentBottom = hslToHex(hue, saturation * 0.95, 0.24 + lift * 0.8);
+  const surface = hslToHex(hue, saturation * 0.85, 0.15);
+  const surfaceSoft = hslToHex(hue, saturation * 0.8, 0.22);
+  const accent = hslToHex(hue, saturation * 0.9, 0.34);
+  const accentTop = hslToHex(hue, saturation * 0.85, 0.46);
+  const accentBottom = hslToHex(hue, saturation * 0.95, 0.24);
   const accentText = hslToHex(hue, saturation * 0.55, 0.8);
   const secondaryText = hslToHex(sh, ss * 0.55, 0.8);
   const secondaryMid = hslToHex(sh, ss * 0.5, 0.66);
