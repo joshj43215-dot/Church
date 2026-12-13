@@ -169,11 +169,16 @@ section[id] {
 
 .eyebrow {
   font-family: var(--font-display-source);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
-  line-height: 1.4;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
   text-transform: uppercase;
+}
+
+html[lang="ml"] .eyebrow,
+html[lang="ml"] .uppercase {
+  letter-spacing: 0.02em;
 }
 
 .font-display {
@@ -1198,6 +1203,25 @@ html[lang="ml"] .skip-en { display: none; }
 /* prevent accidental sideways scroll on phones */
 html, body { overflow-x: clip; }
 img, video, iframe { max-width: 100%; }
+
+/* Malayalam + small-phone readability */
+@media (max-width: 640px) {
+  [class*="text-[0.64rem]"] { font-size: 0.76rem !important; line-height: 1.45 !important; letter-spacing: 0.12em !important; }
+  [class*="text-[0.7rem]"]  { font-size: 0.82rem !important; line-height: 1.45 !important; letter-spacing: 0.1em !important; }
+  [class*="text-[0.72rem]"] { font-size: 0.82rem !important; line-height: 1.45 !important; }
+  [class*="text-[0.74rem]"] { font-size: 0.84rem !important; line-height: 1.45 !important; }
+}
+
+html[lang="ml"] [class*="tracking-[0.18em]"],
+html[lang="ml"] [class*="tracking-[0.2em]"],
+html[lang="ml"] [class*="tracking-[0.22em]"],
+html[lang="ml"] [class*="tracking-[0.24em]"] {
+  letter-spacing: 0.03em !important;
+}
+
+html[lang="ml"] body {
+  line-height: 1.75;
+}
 
 /* simplified / less decorative */
 .marquee-track { animation: none !important; }
