@@ -53,7 +53,7 @@ export function LanguageSwitcher({
       className={`relative inline-flex h-[40px] lg:h-[48px] xl:h-[52px] 2xl:h-[56px] shrink-0 touch-none select-none items-center rounded-full p-[3px] backdrop-blur-[20px] backdrop-saturate-[180%] transition-all duration-300 ${
         dark
           ? "border border-white/25 bg-white/10"
-          : "border border-line bg-cream/80"
+          : "border border-[#18202C]/20 bg-white/90 shadow-sm"
       }`}
       style={{ width: segW * 2 + 6 }}
       onPointerDown={(e) => {
@@ -107,7 +107,7 @@ export function LanguageSwitcher({
             className={`relative z-10 grid h-[34px] lg:h-[42px] xl:h-[46px] 2xl:h-[50px] place-items-center cursor-pointer select-none whitespace-nowrap rounded-full px-2 text-center text-[0.76rem] font-semibold lg:text-[0.9rem] xl:text-[0.95rem] tracking-[0.01em] transition-all duration-200 active:scale-[0.96] ${
               active
                 ? dark ? "text-white" : "text-ink"
-                : dark ? "text-white/75 hover:text-white" : "text-ink/60 hover:text-ink"
+                : dark ? "text-white/75 hover:text-white" : "text-ink/70 hover:text-ink"
             }`}
             style={{ width: segW }}
           >
