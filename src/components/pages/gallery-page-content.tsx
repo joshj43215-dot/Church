@@ -110,7 +110,7 @@ export function GalleryPageContent() {
         ? data.albums
         : data.albums.filter((album) => albumYear(album) === selectedYear);
     const q = query.trim();
-    if (!q) return byYear.slice(0, 5);
+    if (!q) return byYear.slice(0, 6);
     return byYear.filter((album) => fuzzyMatch(`${album.title} ${albumYear(album)}`, q));
   }, [data.albums, selectedYear, query]);
 
@@ -193,12 +193,12 @@ export function GalleryPageContent() {
             <p className="mt-3 text-sm text-muted">
               {hasQuery
                 ? `${filteredAlbums.length} ${filteredAlbums.length === 1 ? t("gallery.result", "result") : t("gallery.results", "results")}`
-                : t("gallery.latestHint", "Showing the latest 5 photos. Search to find more.")}
+                : t("gallery.latestHint", "Showing the latest 6 photos. Search to find more.")}
             </p>
           </div>
 
           <div
-            className="mb-10 flex flex-wrap items-center gap-2 sm:mb-12 sm:gap-3"
+            className="mb-10 hidden flex-wrap items-center gap-2 sm:mb-12 sm:gap-3"
             role="group"
             aria-label={t("gallery.filterByYear", "Filter albums by year")}
           >
