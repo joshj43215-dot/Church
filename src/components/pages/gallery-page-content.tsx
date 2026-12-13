@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Heart } from "lucide-react";
+import { ArrowUpRight, Heart, Search } from "lucide-react";
 import { PageHero } from "@/components/pages/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
@@ -25,11 +25,58 @@ function albumYear(album: GalleryAlbum): string {
   return FALLBACK_YEARS[album.id] ?? "Other";
 }
 
+function normalizeText(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function levenshtein(a: string, b: string) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  if (Math.abs(a.length - b.length) > 2) return 3;
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  const curr = new Array<number>(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    let rowMin = curr[0];
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+      if (curr[j] < rowMin) rowMin = curr[j];
+    }
+    if (rowMin > 2) return 3;
+    for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+  }
+  return prev[b.length];
+}
+
+function fuzzyMatch(haystack: string, query: string) {
+  const h = normalizeText(haystack);
+  const q = normalizeText(query);
+  if (!q) return true;
+  if (h.includes(q)) return true;
+
+  const qTokens = q.split(" ").filter(Boolean);
+  const hTokens = h.split(" ").filter(Boolean);
+  return qTokens.every((qt) => {
+    if (qt.length < 2) return h.includes(qt);
+    if (hTokens.some((ht) => ht.includes(qt) || qt.includes(ht))) return true;
+    const maxDist = qt.length >= 7 ? 2 : 1;
+    return hTokens.some((ht) => levenshtein(ht, qt) <= maxDist);
+  });
+}
+
 export function GalleryPageContent() {
   const { content } = useSiteContent();
   const { t } = useLanguage();
   const data = content.pages.gallery;
   const [selectedYear, setSelectedYear] = useState<string>("all");
+  const [query, setQuery] = useState("");
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const [popped, setPopped] = useState<string | null>(null);
   const toggleLike = (id: string, e: React.MouseEvent) => {
@@ -57,10 +104,17 @@ export function GalleryPageContent() {
       });
   }, [data.albums]);
 
-  const filteredAlbums =
-    selectedYear === "all"
-      ? data.albums
-      : data.albums.filter((album) => albumYear(album) === selectedYear);
+  const filteredAlbums = useMemo(() => {
+    const byYear =
+      selectedYear === "all"
+        ? data.albums
+        : data.albums.filter((album) => albumYear(album) === selectedYear);
+    const q = query.trim();
+    if (!q) return byYear.slice(0, 5);
+    return byYear.filter((album) => fuzzyMatch(`${album.title} ${albumYear(album)}`, q));
+  }, [data.albums, selectedYear, query]);
+
+  const hasQuery = query.trim().length > 0;
 
   // Phone only: albums auto-rotate through the snap carousel, looping back
   // to the first. Pauses while the visitor is swiping, and stays still for
@@ -121,6 +175,28 @@ export function GalleryPageContent() {
 
       <section className="section-pad relative overflow-hidden bg-paper">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
+          <div className="mb-8 max-w-xl">
+            <label htmlFor="gallery-search" className="eyebrow text-accent-dark">
+              {t("gallery.searchLabel", "Search gallery")}
+            </label>
+            <div className="relative mt-3">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" strokeWidth={1.8} />
+              <input
+                id="gallery-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("gallery.searchPlaceholder", "Search by name (typos ok)…")}
+                className="w-full rounded-full border border-line bg-white/80 py-3 pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent"
+              />
+            </div>
+            <p className="mt-3 text-sm text-muted">
+              {hasQuery
+                ? `${filteredAlbums.length} ${filteredAlbums.length === 1 ? t("gallery.result", "result") : t("gallery.results", "results")}`
+                : t("gallery.latestHint", "Showing the latest 5 photos. Search to find more.")}
+            </p>
+          </div>
+
           <div
             className="mb-10 flex flex-wrap items-center gap-2 sm:mb-12 sm:gap-3"
             role="group"
@@ -160,6 +236,11 @@ export function GalleryPageContent() {
             })}
           </div>
 
+          {filteredAlbums.length === 0 ? (
+            <p className="rounded-[1rem] border border-line bg-cream/60 px-5 py-6 text-sm text-muted">
+              {t("gallery.noResults", "No photos found. Try a different search.")}
+            </p>
+          ) : null}
           <div key={selectedYear} ref={trackRef} className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:snap-none sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 sm:pt-0 lg:grid-cols-3">
             {filteredAlbums.map((album, index) => (
               <Reveal key={album.id} delay={(index % 3) * 90} className="w-[82%] shrink-0 snap-center sm:w-auto">
