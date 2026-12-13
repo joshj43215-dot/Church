@@ -225,9 +225,9 @@ export function SiteHeader() {
                   ? "max-w-[15rem] px-5 py-3 text-[0.72rem] tracking-[0.14em] lg:py-3.5 xl:py-4 xl:tracking-[0.1em] laptop:px-6 laptop:text-[0.85rem] 2xl:max-w-[18rem] 2xl:text-[0.9rem]"
                   : "max-w-[11rem] px-4 py-2.5 text-[0.72rem] tracking-[0.06em] lg:py-3 lg:text-[0.7rem] xl:py-3.5 laptop:px-5 laptop:text-[0.78rem] 2xl:max-w-[14rem] 2xl:text-[0.84rem]"
               } ${
-                scrolled
-                  ? "bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] text-[#e9fbf3] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_10px_24px_-8px_rgba(0, 70, 37, 0.55)] hover:brightness-105"
-                  : "border border-[#9E7B3E]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+                useLightHero
+                  ? "border border-[#9E7B3E]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+                  : "bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] text-[#F7F4EE] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-8px_rgba(24,32,44,0.28)] hover:brightness-105"
               }`}
             >
               <span className="min-w-0 truncate">
@@ -245,9 +245,9 @@ export function SiteHeader() {
               aria-expanded={open}
               onClick={() => { setBarHidden(false); setOpen((v) => !v); }}
               className={`relative z-10 grid h-11 w-11 touch-manipulation place-items-center rounded-full border transition-colors duration-300 lg:h-12 lg:w-12 xl:hidden ${
-                scrolled
-                  ? "border-line text-ink hover:bg-forest hover:text-white"
-                  : "border-[#9E7B3E]/50 text-white hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+                useLightHero
+                  ? "border-[#9E7B3E]/50 text-white hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+                  : "border-line text-ink hover:bg-forest hover:text-white"
               }`}
             >
               {open ? <X className="h-5 w-5" strokeWidth={1.7} /> : <Menu className="h-5 w-5" strokeWidth={1.7} />}
