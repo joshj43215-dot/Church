@@ -2240,8 +2240,8 @@
       "ctaLabel": "Read the latest newsletter",
       "ctaHref": "/newsletter",
       "calendarLabel": "Open parish calendar",
-      "calendarHref": "https://timetreeapp.com/public_calendars/stbenedictmission",
-      "calendarDescription": "View the live parish calendar on TimeTree for feast days, meetings and community events."
+      "calendarHref": "https://calendar.google.com/calendar/embed?src=josh.j43215%40gmail.com&ctz=Europe%2FLondon",
+      "calendarDescription": "View the live parish calendar for feast days, meetings and community events."
     },
     "groups": {
       "eyebrow": "Church Group",

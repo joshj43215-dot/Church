@@ -121,9 +121,11 @@ export function EventsPageContent() {
               <div className="bg-white/[0.06] p-2 md:p-4">
                 <iframe
                   title="St. Benedict Mission parish calendar"
-                  src="https://timetreeapp.com/public_calendars/stbenedictmission/embed"
-                  className="h-[520px] w-full rounded-[1rem] border-0 md:h-[720px]"
+                  src="https://calendar.google.com/calendar/embed?src=josh.j43215%40gmail.com&ctz=Europe%2FLondon&showTitle=0&showPrint=0&showTabs=1&showCalendars=0"
+                  className="h-[560px] w-full rounded-[1rem] border-0 md:h-[720px]"
+                  style={{ border: 0 }}
                   loading="lazy"
+                  scrolling="no"
                 />
               </div>
             </article>
