@@ -4,10 +4,12 @@ import { ArrowUpRight, Mail, Phone, ShieldCheck } from "lucide-react";
 import { EditableText } from "@/components/editor/editable";
 import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
+import { useLanguage } from "@/lib/i18n";
 import { PageHero } from "@/components/pages/page-hero";
 
 export function SafeguardingPageContent() {
   const { content } = useSiteContent();
+  const { t } = useLanguage();
   const data = content.pages.safeguarding;
 
   return (
@@ -111,7 +113,7 @@ export function SafeguardingPageContent() {
               />
             </p>
             <h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none text-ink">
-              People you can talk to.
+              {t("safeguarding.peopleTitle", "People you can talk to.")}
             </h2>
           </Reveal>
 

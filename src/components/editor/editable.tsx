@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useEditor } from "@/components/editor/editor-context";
 import { useSiteContent } from "@/content";
+import { useLanguage } from "@/lib/i18n";
 
 export function sanitizeRichText(html: string) {
   return DOMPurify.sanitize(html, {
@@ -35,8 +36,10 @@ export function EditableText({
 }) {
   const editor = useEditor();
   const { updatePath } = useSiteContent();
+  const { language, t } = useLanguage();
   const isEditable = editor.mode === "edit" && Boolean(path);
   const selected = Boolean(path && editor.selectedPath === path);
+  const displayValue = !isEditable && language !== "en" ? t(path ?? value, value) : value;
 
   const handleClick = (event: MouseEvent<HTMLElement>) => {
     if (!isEditable || !path) return;
@@ -66,7 +69,7 @@ export function EditableText({
     onClick: handleClick,
     onBlur: isEditable ? handleBlur : undefined,
     suppressContentEditableWarning: true,
-    dangerouslySetInnerHTML: { __html: sanitizeRichText(value) },
+    dangerouslySetInnerHTML: { __html: sanitizeRichText(displayValue) },
   });
 }
 

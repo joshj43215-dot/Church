@@ -92,31 +92,6 @@ export function HistoryPageContent() {
         </div>
       </section>
 
-      <section className="section-pad relative overflow-hidden bg-paper">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
-          <div className="mx-auto max-w-4xl">
-            <Reveal>
-              <p className="eyebrow flex items-center gap-3 text-accent-dark">
-                <span className="h-px w-8 bg-accent" />
-                {data.malayalamEyebrow}
-              </p>
-              <h2 className="mt-6 font-serif text-[clamp(2rem,5vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.02em] text-ink">
-                {data.malayalamTitle}
-              </h2>
-            </Reveal>
-
-            <div className="mt-10 space-y-6">
-              {data.malayalamParagraphs.map((paragraph, index) => (
-                <Reveal key={index} delay={index * 40}>
-                  <p className="text-base leading-8 text-muted sm:text-[1.02rem]">
-                    {paragraph}
-                  </p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

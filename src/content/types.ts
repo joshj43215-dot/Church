@@ -487,9 +487,6 @@ export interface HistoryPageData {
   syroTitle: string;
   syroIntro: string[];
   syroSections: HistorySyroSection[];
-  malayalamEyebrow: string;
-  malayalamTitle: string;
-  malayalamParagraphs: string[];
 }
 
 export interface SitePages {
