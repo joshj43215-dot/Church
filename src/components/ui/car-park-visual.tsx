@@ -59,7 +59,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
           </>
         ) : (
           <div aria-hidden="true" className="flex h-[320px] w-full items-center justify-center rounded-[1rem] border border-line/60 bg-[#18202C]">
-            <p className="text-[0.72rem] text-muted">{t("visit.mapLoading", "Map loading…")}</p>
+            <p className="text-[0.72rem] text-white/70">{t("visit.mapLoading", "Map loading…")}</p>
           </div>
         )}
       </div>

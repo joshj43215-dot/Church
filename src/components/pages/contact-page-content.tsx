@@ -163,7 +163,7 @@ export function ContactPageContent() {
                   <Phone className="mt-0.5 h-4 w-4 text-accent-dark" strokeWidth={1.6} />
                   <a href={`tel:${data.director.phone.replace(/[^+\d]/g, "")}`} className="min-w-0 hover:text-accent-dark">
                     <EditableText path="pages.contact.director.phone" value={data.director.phone} />
-                    <span className="text-line"> / </span>
+                    <span className="text-muted"> / </span>
                     <EditableText path="pages.contact.director.mobile" value={data.director.mobile} />
                   </a>
 
