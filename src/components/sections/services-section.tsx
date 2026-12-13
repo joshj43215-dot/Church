@@ -82,7 +82,7 @@ export function ServicesSection({
             </div>
           </div>
 
-          <Reveal delay={140} className="flex items-stretch">
+          <Reveal delay={140} className="flex items-start">
             <div
               className="shine-card personality-card liquid-glass-dark relative w-full overflow-hidden rounded-[1.5rem] p-5 text-white sm:rounded-[2rem] sm:p-8 md:p-12"
               style={{
