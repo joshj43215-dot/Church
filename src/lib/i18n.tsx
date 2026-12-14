@@ -26,6 +26,8 @@ export const languageShortLabels: Record<Language, string> = {
   ml: "മല",
 };
 
+let langSwitchTimeout: number | undefined;
+
 const navKeys: Record<string, string> = {
   "/": "nav.home",
   "/#home": "nav.home",
@@ -95,7 +97,21 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setLanguage = useCallback((next: Language) => {
-    setLanguageState((current) => (current === next ? current : next));
+    setLanguageState((current) => {
+      if (current === next) return current;
+      try {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce) {
+          document.documentElement.classList.add("lang-switching");
+          if (langSwitchTimeout) window.clearTimeout(langSwitchTimeout);
+          langSwitchTimeout = window.setTimeout(() => {
+            document.documentElement.classList.remove("lang-switching");
+            langSwitchTimeout = undefined;
+          }, 220);
+        }
+      } catch {}
+      return next;
+    });
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {}
