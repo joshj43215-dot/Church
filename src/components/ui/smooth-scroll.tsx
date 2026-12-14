@@ -6,6 +6,11 @@ import Lenis from "lenis";
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Keep smooth scroll on PC/desktop; disable on phones to avoid scroll issues.
+    const isPhone =
+      window.matchMedia("(pointer: coarse)").matches &&
+      (window.innerWidth <= 767 || window.innerHeight <= 540);
+    if (isPhone) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -16,6 +21,7 @@ export function SmoothScroll() {
       wheelMultiplier: 1,
       anchors: true,
     });
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
     let raf = 0;
     const loop = (time: number) => {
@@ -43,6 +49,7 @@ export function SmoothScroll() {
     return () => {
       document.removeEventListener("click", onClick);
       cancelAnimationFrame(raf);
+      (window as unknown as { __lenis?: Lenis }).__lenis = undefined;
       lenis.destroy();
     };
   }, []);
