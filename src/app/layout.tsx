@@ -11,6 +11,7 @@ import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { FirstLoadIntro } from "@/components/ui/first-load-intro";
 import { LanguageProvider } from "@/lib/i18n";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const ebGaramond = EB_Garamond({
