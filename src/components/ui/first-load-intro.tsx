@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/lib/i18n";
 
 export function FirstLoadIntro() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [show, setShow] = useState(true);
   const [leaving, setLeaving] = useState(false);
   const [runId, setRunId] = useState(0);
@@ -34,17 +36,17 @@ export function FirstLoadIntro() {
       className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden bg-paper"
       style={{ transition: "opacity 500ms cubic-bezier(0.22,1,0.36,1)", opacity: leaving ? 0 : 1, pointerEvents: leaving ? "none" : "auto", animation: "introAutoFade 600ms ease 1750ms forwards" }}
     >
-      <div className="absolute h-64 w-64 rounded-full bg-[#9E7B3E]/20 blur-3xl" style={{ animation: "introFloat 1.8s ease-in-out infinite" }} />
+      <div className="absolute h-64 w-64 rounded-full bg-[#9E7B3E]/15 blur-3xl" style={{ animation: "introFloat 1.8s ease-in-out infinite" }} />
       <div className="relative px-4 sm:px-6 text-center" style={{ transition: "opacity 500ms cubic-bezier(0.22,1,0.36,1), transform 500ms cubic-bezier(0.22,1,0.36,1)", opacity: leaving ? 0 : 1, transform: leaving ? "translateY(-8px) scale(0.98)" : "translateY(0) scale(1)" }}>
-        <p className="text-[0.74rem] font-semibold uppercase tracking-[0.34em] text-[#6E262C]" style={{ animation: "introRise .7s cubic-bezier(0.22,1,0.36,1) both" }}>
-          Welcome to
+        <p className="text-[0.74rem] font-semibold uppercase tracking-[0.34em] text-forest" style={{ animation: "introRise .7s cubic-bezier(0.22,1,0.36,1) both" }}>
+          {t("intro.welcome", "Welcome to")}
         </p>
-        <p className="mt-4 font-serif text-[clamp(2.2rem,7vw,4rem)] leading-none tracking-[-0.03em] text-[#d6f7e8]" style={{ animation: "introRise .8s .08s cubic-bezier(0.22,1,0.36,1) both" }}>
-          St. Benedict
+        <p className="mt-4 font-serif text-[clamp(2.2rem,7vw,4rem)] leading-none tracking-[-0.03em] text-ink" style={{ animation: "introRise .8s .08s cubic-bezier(0.22,1,0.36,1) both" }}>
+          {t("intro.name", "St. Benedict")}
         </p>
-        <div className="mx-auto mt-5 h-[2px] w-24 origin-left rounded-full bg-[#65d9a3]" style={{ animation: "introLine .9s .18s cubic-bezier(0.22,1,0.36,1) both" }} />
-        <p className="mt-5 text-[0.72rem] font-medium tracking-[0.18em] text-[#c3e3d4]" style={{ animation: "introRise .8s .22s cubic-bezier(0.22,1,0.36,1) both" }}>
-          Saltley · Birmingham
+        <div className="mx-auto mt-5 h-[2px] w-24 origin-left rounded-full bg-gold" style={{ animation: "introLine .9s .18s cubic-bezier(0.22,1,0.36,1) both" }} />
+        <p className="mt-5 text-[0.72rem] font-medium tracking-[0.18em] text-muted" style={{ animation: "introRise .8s .22s cubic-bezier(0.22,1,0.36,1) both" }}>
+          {t("intro.location", "Saltley · Birmingham")}
         </p>
       </div>
       <style>{`

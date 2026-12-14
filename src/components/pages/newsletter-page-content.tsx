@@ -5,9 +5,11 @@ import { FileText, Search } from "lucide-react";
 import { PageHero } from "@/components/pages/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
+import { useLanguage } from "@/lib/i18n";
 
 export function NewsletterPageContent() {
   const { content } = useSiteContent();
+  const { t } = useLanguage();
   const data = content.pages.newsletter;
   const [query, setQuery] = useState("");
   const [activeYear, setActiveYear] = useState("all");
@@ -49,8 +51,8 @@ export function NewsletterPageContent() {
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search by date, e.g. January"
-                  aria-label="Search newsletters by date"
+                  placeholder={t("Search by date, e.g. January", "Search by date, e.g. January")}
+                  aria-label={t("Search newsletters by date", "Search newsletters by date")}
                   className="w-full bg-transparent text-base text-ink outline-none placeholder:text-muted/60 sm:text-sm"
                 />
 
@@ -66,7 +68,7 @@ export function NewsletterPageContent() {
                       : "border border-line text-muted hover:text-ink"
                   }`}
                 >
-                  All years
+                  {t("All years", "All years")}
                 </button>
                 {data.years.map((year) => (
                   <button
@@ -83,7 +85,7 @@ export function NewsletterPageContent() {
                   </button>
                 ))}
                 <span className="ml-1 text-[0.7rem] uppercase tracking-[0.16em] text-muted">
-                  {totalResults} issues
+                  {totalResults} {t("issues", "issues")}
                 </span>
               </div>
             </div>
@@ -91,7 +93,7 @@ export function NewsletterPageContent() {
 
           {filteredYears.length === 0 ? (
             <p className="liquid-glass-surface rounded-[1.5rem] border-dashed px-4 sm:px-6 py-12 text-center text-sm text-muted">
-              No newsletters match your search. Try a different date or year.
+              {t("No newsletters match your search. Try a different date or year.", "No newsletters match your search. Try a different date or year.")}
             </p>
           ) : null}
 
@@ -102,7 +104,7 @@ export function NewsletterPageContent() {
             >
               <Reveal>
                 <h2 className="font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-medium leading-none text-ink">
-                  Newsletters {year.year}
+                  {t("Newsletters", "Newsletters")} {year.year}
                 </h2>
               </Reveal>
 

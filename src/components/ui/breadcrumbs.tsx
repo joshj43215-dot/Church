@@ -35,8 +35,9 @@ export function Breadcrumbs() {
     crumbs.push({ label: group?.title ?? "Ministry" });
   } else {
     const fallback = pathname.split("/").filter(Boolean).pop() ?? "Page";
+    const label = fallback.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
     crumbs.push({
-      label: fallback.replace(/-/g, " ").replace(/\b\w/g, (char) => char.toUpperCase()),
+      label: language === "en" ? label : t(label, label),
     });
   }
 
