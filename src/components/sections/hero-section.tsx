@@ -173,7 +173,7 @@ export function HeroSection({
     <section
       id={section.id}
       style={sectionOverlayStyle(section.styles)}
-      className={`relative isolate h-[100svh] min-h-[100svh] w-full overflow-hidden bg-paper ${sectionSurfaceClass(section.styles)}`}
+      className={`relative isolate min-h-[100svh] w-full overflow-clip bg-paper ${sectionSurfaceClass(section.styles)}`}
     >
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
@@ -237,7 +237,7 @@ export function HeroSection({
 
         {/* No bottom fade: the video fills the first screen edge-to-edge. */}      </div>
 
-      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-center px-3 pb-16 pt-28 sm:px-6 sm:pt-32 md:px-10 lg:pb-24">
+      <div className="hero-content-wrap relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-center px-3 pb-10 pt-24 sm:px-6 sm:pb-16 sm:pt-32 md:px-10 lg:pb-24">
         <Reveal className="max-w-6xl">
           <div className="lg:max-w-[68rem]">
           <p className="eyebrow hero-rise hero-rise-1 flex items-center gap-3 text-white/90 sm:gap-4">

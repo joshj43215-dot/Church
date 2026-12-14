@@ -1236,6 +1236,22 @@ blockquote, .hang-quote {
   hanging-punctuation: first;
 }
 
+/* Phone landscape hero fit */
+@media (orientation: landscape) and (max-height: 500px) {
+  #home .hero-content-wrap {
+    padding-top: 4.75rem !important;
+    padding-bottom: 1.25rem !important;
+    justify-content: flex-start !important;
+  }
+  #home h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem) !important;
+    line-height: 1.0 !important;
+  }
+  #home .hero-rise-3,
+  #home .hero-rise-4,
+  #home .hero-rise-5 { margin-top: 0.75rem !important; }
+}
+
 /* Readability fixes on dark surfaces */
 .liquid-glass-dark .text-gold,
 .liquid-glass-dark.text-gold,
