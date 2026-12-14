@@ -127,6 +127,9 @@ export function EventsPageContent() {
                   loading="lazy"
                   scrolling="no"
                 />
+                <p className="px-2 pt-3 text-xs text-muted sm:px-1">
+                  {t("eventsPage.calendarFallback", "If the calendar does not load, use the button above to open it in Google Calendar.")}
+                </p>
               </div>
             </article>
           </Reveal>

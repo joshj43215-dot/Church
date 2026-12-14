@@ -3703,7 +3703,9 @@
     "No newsletters match your search. Try a different date or year.": "നിങ്ങളുടെ തിരച്ചിലിന് വാർത്താക്കുറിപ്പുകൾ ഇല്ല. മറ്റൊരു തീയതിയോ വർഷമോ ശ്രമിക്കുക.",
     "intro.welcome": "സ്വാഗതം",
     "intro.name": "സെന്റ് ബെനഡിക്ട്",
-    "intro.location": "സാൾട്ട്ലി · ബർമിംഗ്ഹാം"
+    "intro.location": "സാൾട്ട്ലി · ബർമിംഗ്ഹാം",
+    "eventsPage.calendarFallback": "കലണ്ടർ ലോഡ് ಆಗുന്നില്ലെങ്കിൽ, മുകളിൽ ഉള്ള ബട്ടൺ ഉപയോഗിച്ച് Google Calendar-ൽ തുറക്കുക.",
+    "If the calendar does not load, use the button above to open it in Google Calendar.": "കലണ്ടർ ലോഡ് ആകുന്നില്ലെങ്കിൽ, മുകളിൽ ഉള്ള ബട്ടൺ ഉപയോഗിച്ച് Google Calendar-ൽ തുറക്കുക."
   },
   "ml": {
     "Holy Qurbana times.": "വിശുദ്ധ കുർബാന സമയങ്ങൾ.",

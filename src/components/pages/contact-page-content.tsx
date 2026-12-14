@@ -240,7 +240,7 @@ export function ContactPageContent() {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="site-button-row mt-9 space-y-5">
+                  <form method="post" action="#" onSubmit={handleSubmit} className="site-button-row mt-9 space-y-5">
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <EditableText
