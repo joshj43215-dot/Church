@@ -1191,7 +1191,7 @@ body { background: var(--paper); color: var(--ink); }
 
 
 /* Malayalam + small-phone readability */
-@media (max-width: 640px) {
+@media (max-width: 640px), (orientation: landscape) and (max-height: 500px) {
   [class*="text-[0.64rem]"] { font-size: 0.76rem !important; line-height: 1.45 !important; letter-spacing: 0.12em !important; }
   [class*="text-[0.7rem]"]  { font-size: 0.82rem !important; line-height: 1.45 !important; letter-spacing: 0.1em !important; }
   [class*="text-[0.72rem]"] { font-size: 0.82rem !important; line-height: 1.45 !important; }
