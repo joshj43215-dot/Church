@@ -87,51 +87,50 @@ export function SiteHeader() {
 
     const body = document.body;
     const html = document.documentElement;
-    const scrollY = window.scrollY;
     const prev = {
-      bodyOverflow: body.style.overflow,
-      bodyPosition: body.style.position,
-      bodyTop: body.style.top,
-      bodyLeft: body.style.left,
-      bodyRight: body.style.right,
-      bodyWidth: body.style.width,
       htmlOverscroll: html.style.overscrollBehavior,
+      bodyOverscroll: body.style.overscrollBehavior,
     };
 
-    body.style.overflow = "hidden";
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.width = "100%";
+    body.style.overscrollBehavior = "none";
     html.style.overscrollBehavior = "none";
+    const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
+    lenis?.stop();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
 
-    // Prevent background scroll on all devices (Android/iOS/desktop) while
-    // allowing scroll inside the menu drawer.
+    // Block touch scroll outside the drawer (covers Android/iOS).
     const onTouchMove = (event: TouchEvent) => {
       const target = event.target as HTMLElement | null;
       if (target?.closest?.("[data-mobile-drawer]")) return;
       event.preventDefault();
     };
 
+    const onWheel = (event: WheelEvent) => {
+      const target = event.target as HTMLElement | null;
+      const drawer = target?.closest?.("[data-mobile-drawer]") as HTMLElement | null;
+      if (!drawer) {
+        event.preventDefault();
+        return;
+      }
+      // Scroll the drawer manually so it works even with page locked.
+      drawer.scrollTop += event.deltaY;
+      event.preventDefault();
+    };
+
     window.addEventListener("keydown", onKeyDown);
     document.addEventListener("touchmove", onTouchMove, { passive: false });
+    document.addEventListener("wheel", onWheel, { passive: false });
 
     return () => {
-      body.style.overflow = prev.bodyOverflow;
-      body.style.position = prev.bodyPosition;
-      body.style.top = prev.bodyTop;
-      body.style.left = prev.bodyLeft;
-      body.style.right = prev.bodyRight;
-      body.style.width = prev.bodyWidth;
+      body.style.overscrollBehavior = prev.bodyOverscroll;
       html.style.overscrollBehavior = prev.htmlOverscroll;
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("touchmove", onTouchMove);
-      window.scrollTo(0, scrollY);
+      document.removeEventListener("wheel", onWheel);
+      (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis?.start();
     };
   }, [open]);
 
