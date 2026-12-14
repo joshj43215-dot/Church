@@ -95,7 +95,6 @@ export function SiteHeader() {
       bodyLeft: body.style.left,
       bodyRight: body.style.right,
       bodyWidth: body.style.width,
-      htmlOverflow: html.style.overflow,
       htmlOverscroll: html.style.overscrollBehavior,
     };
 
@@ -105,7 +104,6 @@ export function SiteHeader() {
     body.style.left = "0";
     body.style.right = "0";
     body.style.width = "100%";
-    html.style.overflow = "hidden";
     html.style.overscrollBehavior = "none";
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -130,7 +128,6 @@ export function SiteHeader() {
       body.style.left = prev.bodyLeft;
       body.style.right = prev.bodyRight;
       body.style.width = prev.bodyWidth;
-      html.style.overflow = prev.htmlOverflow;
       html.style.overscrollBehavior = prev.htmlOverscroll;
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("touchmove", onTouchMove);
