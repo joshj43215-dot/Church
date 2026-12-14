@@ -29,7 +29,7 @@ export function EventsSection({
 <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+            <p className="eyebrow flex items-center gap-3 text-accent-dark backdrop-blur-md">
               <span className="h-px w-8 bg-accent" />
               <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
             </p>

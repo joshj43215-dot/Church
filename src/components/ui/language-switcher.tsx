@@ -50,7 +50,7 @@ export function LanguageSwitcher({
       ref={containerRef}
       role="group"
       aria-label="Language"
-      className={`relative inline-flex h-[44px] lg:h-[48px] xl:h-[52px] 2xl:h-[56px] shrink-0 touch-none select-none items-center rounded-full p-[3px] transition-all duration-300 ${
+      className={`relative inline-flex h-[44px] lg:h-[48px] xl:h-[52px] 2xl:h-[56px] shrink-0 touch-none select-none items-center rounded-full p-[3px] backdrop-blur-[20px] backdrop-saturate-[180%] transition-all duration-300 ${
         dark
           ? "border border-white/25 bg-white/10"
           : "border border-[#18202C]/20 bg-white/90 shadow-sm"
@@ -85,7 +85,7 @@ export function LanguageSwitcher({
     >
       <span
         aria-hidden
-        className={`pointer-events-none absolute top-[3px] bottom-[3px] z-20 overflow-hidden rounded-full ${drag ? "transition-none" : "transition-transform duration-[280ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"} ${
+        className={`pointer-events-none absolute top-[3px] bottom-[3px] z-20 overflow-hidden rounded-full backdrop-blur-[12px] backdrop-saturate-[200%] ${drag ? "transition-none" : "transition-transform duration-[280ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]"} ${
           dark
             ? "border border-white/30 bg-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_4px_10px_rgba(0,0,0,0.2)]"
             : "border border-line bg-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_10px_rgba(24,32,44,0.1)]"
