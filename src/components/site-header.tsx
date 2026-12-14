@@ -95,6 +95,7 @@ export function SiteHeader() {
       bodyLeft: body.style.left,
       bodyRight: body.style.right,
       bodyWidth: body.style.width,
+      htmlOverflow: html.style.overflow,
       htmlOverscroll: html.style.overscrollBehavior,
     };
 
@@ -104,6 +105,7 @@ export function SiteHeader() {
     body.style.left = "0";
     body.style.right = "0";
     body.style.width = "100%";
+    html.style.overflow = "hidden";
     html.style.overscrollBehavior = "none";
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -114,17 +116,7 @@ export function SiteHeader() {
     // allowing scroll inside the menu drawer.
     const onTouchMove = (event: TouchEvent) => {
       const target = event.target as HTMLElement | null;
-      const drawer = target?.closest?.("[data-mobile-drawer]");
-      if (drawer) {
-        const el = drawer as HTMLElement;
-        const canScroll = el.scrollHeight > el.clientHeight;
-        if (!canScroll) {
-          event.preventDefault();
-          return;
-        }
-        // Allow native scrolling inside drawer; overscroll containment handles edges.
-        return;
-      }
+      if (target?.closest?.("[data-mobile-drawer]")) return;
       event.preventDefault();
     };
 
@@ -138,6 +130,7 @@ export function SiteHeader() {
       body.style.left = prev.bodyLeft;
       body.style.right = prev.bodyRight;
       body.style.width = prev.bodyWidth;
+      html.style.overflow = prev.htmlOverflow;
       html.style.overscrollBehavior = prev.htmlOverscroll;
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("touchmove", onTouchMove);
