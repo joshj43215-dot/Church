@@ -226,7 +226,7 @@ export function SiteHeader() {
                   : "max-w-[11rem] px-4 py-2.5 text-[0.72rem] tracking-[0.06em] lg:py-3 lg:text-[0.7rem] xl:py-3.5 laptop:px-5 laptop:text-[0.78rem] 2xl:max-w-[14rem] 2xl:text-[0.84rem]"
               } ${
                 useLightHero
-                  ? "border border-[#9E7B3E]/40 bg-white/5 text-white backdrop-blur-[16px] backdrop-saturate-[180%] hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+                  ? "border border-[#9E7B3E]/40 bg-white/5 text-white hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
                   : "bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] text-[#F7F4EE] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_-8px_rgba(24,32,44,0.28)] hover:brightness-105"
               }`}
             >
@@ -267,29 +267,27 @@ export function SiteHeader() {
           aria-label="Close navigation menu"
           tabIndex={open ? 0 : -1}
           onClick={() => setOpen(false)}
-          className={`pointer-events-auto absolute inset-x-0 bottom-0 top-[4.4rem] h-auto w-full bg-forest/45 backdrop-blur-[16px] [-webkit-backdrop-filter:blur(16px)] transition-opacity sm:top-[5.2rem] lg:top-[6rem] ${open ? "" : "!pointer-events-none"} ${
+          className={`pointer-events-auto absolute inset-x-0 bottom-0 top-[4.4rem] h-auto w-full bg-[#18202C]/35 transition-opacity sm:top-[5.2rem] lg:top-[6rem] ${open ? "" : "!pointer-events-none"} ${
             open ? "opacity-100 duration-500 ease-out" : "opacity-0 duration-300 ease-in"
           }`}
         />
 
         {showDrawer ? (
           <aside
-            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain border border-[#9E7B3E]/25 bg-paper/95 shadow-[0_30px_70px_rgba(4, 10, 7, 0.55)] backdrop-none rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
+            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain border border-line bg-paper shadow-[0_20px_50px_rgba(24,32,44,0.18)] rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
               open
-                ? "pointer-events-auto translate-y-0 opacity-100 shadow-2xl duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                : "pointer-events-none -translate-y-[110%] opacity-0 shadow-none duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"
+                ? "pointer-events-auto translate-y-0 opacity-100 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                : "pointer-events-none -translate-y-[110%] opacity-0 duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"
             }`}
             style={{
-              // The drawer is a fixed dark-gold sheet: pin the theme variables
-              // locally so the sheet always stays gold-on-dark.
-              "--paper": "#033d22",
-              "--ink": "#F7F4EE",
-              "--muted": "#c3e3d4",
-              "--line": "#0f6d41",
-              "--accent": "#0a7d47",
+              "--paper": "#F7F4EE",
+              "--ink": "#18202C",
+              "--muted": "#4B525C",
+              "--line": "#D8D1C5",
+              "--accent": "#6E262C",
               "--accent-dark": "#6E262C",
               "--forest": "#18202C",
-              "--cream": "#18202C",
+              "--cream": "#EDE8DE",
             } as CSSProperties}
           >
           <nav className="mt-5 flex flex-col sm:mt-8" aria-label="Mobile navigation">

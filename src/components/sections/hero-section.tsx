@@ -324,7 +324,7 @@ export function HeroSection({
                 type="button"
                 path={`${sectionPath}.data.secondaryCta.label`}
                 href={data.secondaryCta.href}
-                className="site-button inline-flex w-full items-center justify-center gap-3 rounded-full border border-white/45 bg-white/5 px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-[16px] backdrop-saturate-[180%] transition-all duration-300 hover:border-white hover:bg-white/10 sm:w-auto"
+                className="site-button inline-flex w-full items-center justify-center gap-3 rounded-full border border-white/45 bg-black/20 px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:border-white hover:bg-white/10 sm:w-auto"
               >
                 {language === "en"
                   ? data.secondaryCta.label
@@ -346,7 +346,7 @@ export function HeroSection({
 
           <div className="hero-mobile-meta hero-rise hero-rise-7 mt-4 hidden gap-2.5 sm:grid sm:grid-cols-2 md:hidden">
             {data.meta.map((item, index) => (
-              <div key={item.label} className="flex items-center gap-3 rounded-2xl border border-white/12 bg-black/10 px-4 py-3 backdrop-blur-md">
+              <div key={item.label} className="flex items-center gap-3 rounded-2xl border border-white/12 bg-black/20 px-4 py-3 ">
                 {index === 0 ? (
                   <Clock3 className="h-4 w-4 shrink-0 text-gold" strokeWidth={1.6} />
                 ) : (
