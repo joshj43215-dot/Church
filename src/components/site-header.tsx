@@ -109,7 +109,27 @@ export function SiteHeader() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+
+    // Prevent background scroll on all devices (Android/iOS/desktop) while
+    // allowing scroll inside the menu drawer.
+    const onTouchMove = (event: TouchEvent) => {
+      const target = event.target as HTMLElement | null;
+      const drawer = target?.closest?.("[data-mobile-drawer]");
+      if (drawer) {
+        const el = drawer as HTMLElement;
+        const canScroll = el.scrollHeight > el.clientHeight;
+        if (!canScroll) {
+          event.preventDefault();
+          return;
+        }
+        // Allow native scrolling inside drawer; overscroll containment handles edges.
+        return;
+      }
+      event.preventDefault();
+    };
+
     window.addEventListener("keydown", onKeyDown);
+    document.addEventListener("touchmove", onTouchMove, { passive: false });
 
     return () => {
       body.style.overflow = prev.bodyOverflow;
@@ -120,6 +140,7 @@ export function SiteHeader() {
       body.style.width = prev.bodyWidth;
       html.style.overscrollBehavior = prev.htmlOverscroll;
       window.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("touchmove", onTouchMove);
       window.scrollTo(0, scrollY);
     };
   }, [open]);
@@ -299,6 +320,7 @@ export function SiteHeader() {
 
         {showDrawer ? (
           <aside
+            data-mobile-drawer
             className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain [overscroll-behavior:contain] [-webkit-overflow-scrolling:touch] touch-pan-y border border-line bg-paper shadow-[0_20px_50px_rgba(24,32,44,0.18)] rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
               open
                 ? "pointer-events-auto translate-y-0 opacity-100 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
