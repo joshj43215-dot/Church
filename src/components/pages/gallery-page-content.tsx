@@ -64,10 +64,10 @@ function fuzzyMatch(haystack: string, query: string) {
   const qTokens = q.split(" ").filter(Boolean);
   const hTokens = h.split(" ").filter(Boolean);
   return qTokens.every((qt) => {
-    if (qt.length < 2) return h.includes(qt);
-    if (hTokens.some((ht) => ht.includes(qt) || qt.includes(ht))) return true;
+    if (qt.length < 2) return hTokens.some((ht) => ht === qt);
+    if (hTokens.some((ht) => ht.includes(qt) || (qt.length >= 4 && ht.length >= 4 && qt.includes(ht)))) return true;
     const maxDist = qt.length >= 7 ? 2 : 1;
-    return hTokens.some((ht) => levenshtein(ht, qt) <= maxDist);
+    return hTokens.some((ht) => Math.abs(ht.length - qt.length) <= maxDist && levenshtein(ht, qt) <= maxDist);
   });
 }
 
