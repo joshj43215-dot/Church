@@ -12,6 +12,7 @@ export function SmoothScroll() {
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1,
+      anchors: true,
     });
 
     let raf = 0;
@@ -21,7 +22,24 @@ export function SmoothScroll() {
     };
     raf = requestAnimationFrame(loop);
 
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      const link = target?.closest?.('a[href^="#"], a[href*="#"]') as HTMLAnchorElement | null;
+      if (!link) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.pathname !== window.location.pathname) return;
+      if (!url.hash) return;
+      const el = document.querySelector(url.hash);
+      if (!el) return;
+      event.preventDefault();
+      lenis.scrollTo(el as HTMLElement, { offset: -96 });
+      history.pushState(null, "", url.hash);
+    };
+
+    document.addEventListener("click", onClick);
+
     return () => {
+      document.removeEventListener("click", onClick);
       cancelAnimationFrame(raf);
       lenis.destroy();
     };
