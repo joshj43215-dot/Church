@@ -335,7 +335,7 @@ export function HeroSection({
 
           <Link
             href="/#visit"
-            className="group hero-rise hero-rise-6 mt-4 inline-flex items-center gap-2 py-2.5 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-gold"
+            className="group hero-rise hero-rise-6 mt-3 inline-flex items-center gap-2 py-2 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-gold sm:mt-4 sm:py-2.5"
           >
             {t("hero.firstTime", "First time? Plan your visit")}
             <ArrowUpRight
@@ -344,7 +344,7 @@ export function HeroSection({
             />
           </Link>
 
-          <div className="hero-rise hero-rise-7 mt-5 grid gap-2.5 sm:grid-cols-2 md:hidden">
+          <div className="hero-mobile-meta hero-rise hero-rise-7 mt-4 hidden gap-2.5 sm:grid sm:grid-cols-2 md:hidden">
             {data.meta.map((item, index) => (
               <div key={item.label} className="flex items-center gap-3 rounded-2xl border border-white/12 bg-black/10 px-4 py-3 backdrop-blur-md">
                 {index === 0 ? (
@@ -366,7 +366,7 @@ export function HeroSection({
 
           <a
             href="#services"
-            className="hero-rise hero-rise-7 mt-4 inline-flex items-center gap-2 py-2.5 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white md:hidden"
+            className="hero-rise hero-rise-7 mt-2 hidden items-center gap-2 py-2 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white sm:inline-flex md:hidden"
           >
             {t("hero.scroll", "Scroll")}
             <ArrowDown className="h-4 w-4" strokeWidth={1.6} />

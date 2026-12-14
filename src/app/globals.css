@@ -1250,6 +1250,7 @@ blockquote, .hang-quote {
   #home .hero-rise-3,
   #home .hero-rise-4,
   #home .hero-rise-5 { margin-top: 0.75rem !important; }
+  #home .hero-mobile-meta { display: none !important; }
 }
 
 /* Readability fixes on dark surfaces */
