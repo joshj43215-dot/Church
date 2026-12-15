@@ -196,7 +196,7 @@ export function HeroSection({
               <>
                 {/* Poster as a real image underneath: fills the screen from the
                     first paint (some browsers paint video posters small). */}
-                <Image
+                <Image quality={100}
                   src={data.image.src}
                   alt=""
                   aria-hidden="true"
@@ -222,7 +222,7 @@ export function HeroSection({
                 </video>
               </>
             ) : (
-              <Image
+              <Image quality={100}
                 src={data.image.src}
                 alt={data.image.alt}
                 fill

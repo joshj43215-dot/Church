@@ -54,7 +54,7 @@ export function GalleryMarquee({ albums }: { albums: GalleryAlbum[] }) {
                 fill
                 unoptimized
                 sizes="(max-width: 768px) 72vw, 360px"
-                quality={65}
+                quality={100}
                 className="object-cover object-[center_30%]"
               />
               <span className="absolute inset-0 bg-black/25 transition-opacity duration-300 group-hover:bg-black/35" />

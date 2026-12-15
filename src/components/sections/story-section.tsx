@@ -127,7 +127,7 @@ export function StorySection({
                   type="image"
                   className="relative aspect-[4/4.5] w-full overflow-hidden rounded-[var(--radius-card)] bg-cream sm:aspect-[4/5] sm:w-32 sm:max-w-none md:w-40"
                 >
-                  <Image
+                  <Image quality={100}
                     src={leader.image.src}
                     alt={leader.image.alt}
                     fill

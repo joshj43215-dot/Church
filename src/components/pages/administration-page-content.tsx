@@ -25,7 +25,7 @@ export function AdministrationPageContent() {
           <Reveal>
             <article className="overflow-hidden liquid-glass-dark rounded-[var(--radius-card)] text-white">
               <div className="relative aspect-[4/5] w-full bg-cream">
-                <Image
+                <Image quality={100}
                   src={data.director.image.src}
                   alt={data.director.image.alt}
                   fill

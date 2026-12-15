@@ -136,7 +136,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
               {group.images.map((image, index) => (
                 <Reveal key={`${image.src}-${index}`} delay={index * 80}>
                   <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-cream">
-                    <Image
+                    <Image quality={100}
                       src={image.src}
                       alt={image.alt}
                       fill

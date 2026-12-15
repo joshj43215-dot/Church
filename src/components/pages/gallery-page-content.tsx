@@ -257,7 +257,7 @@ export function GalleryPageContent() {
                       fill
                       unoptimized
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      quality={70}
+                      quality={100}
                       className="object-cover transition-transform duration-700 group-hover:scale-105 group-focus-visible:scale-105"
                     />
                   </div>

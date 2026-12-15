@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     // through this Mac and the tunnel, which made photos trickle in slowly.
     unoptimized: true,
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90, 100],
     remotePatterns: [
       { protocol: "https", hostname: "impro.usercontent.one" },
     ],
