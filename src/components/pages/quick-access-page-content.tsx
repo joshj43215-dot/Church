@@ -93,13 +93,27 @@ export function QuickAccessPageContent() {
           </Reveal>
 
           <Reveal delay={80}>
-            <div className="liquid-glass-surface rounded-[var(--radius-card)] px-5 sm:px-7">
-              <Row title={t("quick.directions", "Directions")} body={t("quick.directionsBody", "141 Parkfield Road, Saltley, Birmingham B8 3BB.")} href={mapUrl} label={t("quick.openDirections", "Map")} external />
-              <Row title={t("quick.parkingMapTitle", "Parking map")} body={t("quick.parkingMapBody", "St Saviours Road, B8 1EP.")} href="https://www.google.com/maps/search/?api=1&query=St+Saviours+Road+B8+1EP+Birmingham" label={t("quick.parkingMap", "Map")} external />
-              <Row title={t("quick.call", "Call")} body={phone} href={`tel:${phone.replace(/\s+/g, "")}`} label={t("quick.callNow", "Call")} />
-              <Row title={t("quick.newsletter", "Newsletter")} body={t("quick.newsletterBody", "Read the latest weekly newsletter and parish updates.")} href="/newsletter" label={t("quick.openNewsletter", "Open")} />
-              <Row title={t("quick.events", "Events")} body={t("quick.eventsBody", "See upcoming parish events and the calendar.")} href="/events" label={t("quick.openEvents", "Open")} />
-              <Row title={t("quick.resources", "Resources & forms")} body={t("quick.resourcesBody", "Downloads, forms, and useful parish links.")} href="/resources" label={t("quick.openResources", "Open")} />
+            <div className="space-y-6">
+              <div className="liquid-glass-surface rounded-[var(--radius-card)] px-5 sm:px-7">
+                <Row title={t("quick.directions", "Directions")} body={t("quick.directionsBody", "141 Parkfield Road, Saltley, Birmingham B8 3BB.")} href={mapUrl} label={t("quick.openDirections", "Map")} external />
+                <Row title={t("quick.parkingMapTitle", "Parking map")} body={t("quick.parkingMapBody", "St Saviours Road, B8 1EP.")} href="https://www.google.com/maps/search/?api=1&query=St+Saviours+Road+B8+1EP+Birmingham" label={t("quick.parkingMap", "Map")} external />
+                <Row title={t("quick.call", "Call")} body={phone} href={`tel:${phone.replace(/\s+/g, "")}`} label={t("quick.callNow", "Call")} />
+                <Row title={t("quick.newsletter", "Newsletter")} body={t("quick.newsletterBody", "Read the latest weekly newsletter and parish updates.")} href="/newsletter" label={t("quick.openNewsletter", "Open")} />
+                <Row title={t("quick.events", "Events")} body={t("quick.eventsBody", "See upcoming parish events and the calendar.")} href="/events" label={t("quick.openEvents", "Open")} />
+                <Row title={t("quick.resources", "Resources & forms")} body={t("quick.resourcesBody", "Downloads, forms, and useful parish links.")} href="/resources" label={t("quick.openResources", "Open")} />
+              </div>
+
+              <div className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
+                <iframe
+                  title="Map: St. Benedict Mission and nearby car park"
+                  src="https://maps.google.com/maps?q=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203BB&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  className="block h-[320px] w-full border-0"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <p className="text-xs text-muted">{t("visit.mapHint", "Pinch or scroll to zoom · drag to move the map")}</p>
             </div>
           </Reveal>
         </div>

@@ -45,7 +45,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
       <div className="p-4 md:p-5" ref={mapAnchorRef}>
         {mapLoaded ? (
           <>
-            <div className="overflow-hidden rounded-[1rem] border border-line/60" style={{ touchAction: "pan-y" }}>
+            <div className="overflow-hidden rounded-[1rem] border border-line/60">
               <iframe
                 title="Map: St. Benedict Mission, 141 Parkfield Road, Birmingham B8 3BB, and additional car park, St Saviours Road, B8 1EP"
                 src={EMBED_URL}
