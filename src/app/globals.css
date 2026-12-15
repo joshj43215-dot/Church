@@ -1295,3 +1295,10 @@ footer .liquid-glass-dark a:hover { color: #E8C9A0; }
 @media (max-width: 390px) {
   .section-pad { padding-block: 2rem; }
 }
+
+/* All-pages polish */
+.liquid-glass-surface, .warm-card, .liquid-glass-dark { border-radius: var(--radius-card); }
+a { text-underline-offset: 3px; }
+@media (max-width: 767px) {
+  h1 { text-wrap: balance; }
+}
