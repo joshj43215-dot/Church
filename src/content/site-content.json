@@ -425,7 +425,7 @@
           "nameLabel": "Your name",
           "emailLabel": "Email address",
           "prayerLabel": "Your prayer request",
-          "privacyNote": "Your details are used only to respond to your request and are never shared outside the parish.",
+          "privacyNote": "",
           "submitLabel": "Send request",
           "messageLabel": "Anything we should know?",
           "serviceLabel": "Service",
@@ -762,7 +762,7 @@
         "submitLabel": "Send message",
         "successTitle": "Thank you — message received.",
         "successMessage": "Your message has been saved. A member of our parish team will be in touch soon.",
-        "privacyNote": "Your details are used only to respond to your message and are never shared outside the parish.",
+        "privacyNote": "",
         "sendAnotherLabel": "Send another",
         "serviceOptions": [
           "Sunday Qurbana, 11:00 am",

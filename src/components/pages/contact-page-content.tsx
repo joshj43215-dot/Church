@@ -408,13 +408,6 @@ export function ContactPageContent() {
                     </button>
 
                     {error ? <p className="text-sm text-red-600">{error}</p> : null}
-
-                    <EditableText
-                      as="p"
-                      path="pages.contact.form.privacyNote"
-                      value={data.form.privacyNote}
-                      className="text-xs leading-6 text-muted"
-                    />
                   </form>
                 )}
               </div>
