@@ -967,5 +967,9 @@
   "quick.resourcesBody": "ഡൗൺലോഡുകൾ, ഫോമുകൾ, ഉപയോഗപ്രദമായ ഇടവക ലിങ്കുകൾ.",
   "quick.openResources": "തുറക്കുക",
   "The key information, in one place.": "പ്രധാന വിവരങ്ങൾ ഒരിടത്ത്.",
-  "Mass times, directions, car park, contact details and the main parish links.": "കുർബാന സമയം, ദിശകൾ, കാർ പാർക്ക്, ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ, പ്രധാന ഇടവക ലിങ്കുകൾ."
+  "Mass times, directions, car park, contact details and the main parish links.": "കുർബാന സമയം, ദിശകൾ, കാർ പാർക്ക്, ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ, പ്രധാന ഇടവക ലിങ്കുകൾ.",
+  "quick.linksLabel": "ഉപയോഗപ്രദമായ ലിങ്കുകൾ",
+  "quick.contactPage": "കോൺടാക്ട് പേജ്",
+  "Useful links": "ഉപയോഗപ്രദമായ ലിങ്കുകൾ",
+  "Contact page": "കോൺടാക്ട് പേജ്"
 }
