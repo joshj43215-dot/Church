@@ -212,8 +212,8 @@ export function HeroSection({
                   loop
                   playsInline
                   preload="auto"
-                  onLoadedData={() => setVideoReady(true)}
-                  onCanPlay={() => setVideoReady(true)}
+                  onLoadedData={(e) => { setVideoReady(true); e.currentTarget.play().catch(() => {}); }}
+                  onCanPlay={(e) => { setVideoReady(true); e.currentTarget.play().catch(() => {}); }}
                   onPlaying={() => setVideoReady(true)}
                   className="hero-image absolute inset-0 h-full w-full object-cover object-center"
                   style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", opacity: videoReady ? 1 : 0, transition: "opacity 400ms ease" }}
