@@ -367,7 +367,7 @@ export function HeroSection({
           </div>
 
           <a
-            href="#services"
+            href="#visit"
             className="hero-rise hero-rise-7 mt-2 hidden items-center gap-2 py-2 text-[0.64rem] font-semibold uppercase tracking-[0.18em] text-white/75 transition-colors hover:text-white sm:inline-flex md:hidden"
           >
             {t("hero.scroll", "Scroll")}
@@ -417,7 +417,7 @@ export function HeroSection({
           </div>
 
           <a
-            href="#services"
+            href="#visit"
             className="group flex items-center gap-3 text-[0.74rem] uppercase tracking-[0.2em] text-white/80 transition-colors hover:text-white"
           >
             {t("hero.scroll", "Scroll")}
