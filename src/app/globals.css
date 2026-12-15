@@ -910,19 +910,20 @@ html.reduce-motion .marquee-track.reverse {
 
 /* Language switch transition */
 main, [data-lang-surface] {
-  transition: opacity 220ms ease, filter 220ms ease, transform 220ms ease;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 html.lang-switching main,
 html.lang-switching [data-lang-surface] {
-  opacity: 0.62;
-  filter: blur(1.5px);
-  transform: translateY(1px);
+  opacity: 0.55;
+  filter: blur(2px);
+  transform: translateY(2px);
 }
 @media (prefers-reduced-motion: reduce) {
   html.lang-switching main,
   html.lang-switching [data-lang-surface] {
     filter: none;
     transform: none;
+    transition: opacity 180ms ease;
   }
 }
 

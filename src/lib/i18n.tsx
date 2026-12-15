@@ -107,7 +107,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           langSwitchTimeout = window.setTimeout(() => {
             document.documentElement.classList.remove("lang-switching");
             langSwitchTimeout = undefined;
-          }, 220);
+          }, 260);
         }
       } catch {}
       return next;
