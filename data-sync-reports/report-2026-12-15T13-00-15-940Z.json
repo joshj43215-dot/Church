@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-15T13:00:15.940Z",
+  "downloadedPdfs": [],
+  "downloadedImages": [],
+  "changedPages": [],
+  "warnings": [
+    "newsletter addedThisRun is not defined"
+  ],
+  "notes": [
+    "no new newsletter/issues to import; text not rewritten"
+  ],
+  "newslettersFound": 102,
+  "addedIssues": 0,
+  "addedImages": 0,
+  "supabaseStatus": null,
+  "rebuilt": false,
+  "downloadedGalleryImages": 0
+}
