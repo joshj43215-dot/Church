@@ -7,7 +7,8 @@ import { useLanguage } from "@/lib/i18n";
 export function FirstLoadIntro() {
   const pathname = usePathname();
   const { t } = useLanguage();
-  const [show, setShow] = useState(true);
+  const isAdmin = pathname?.startsWith("/admin") || pathname?.startsWith("/emulator");
+  const [show, setShow] = useState(!isAdmin);
   const [leaving, setLeaving] = useState(false);
   const [runId, setRunId] = useState(0);
 
@@ -28,7 +29,7 @@ export function FirstLoadIntro() {
     return () => { window.clearTimeout(t1); window.clearTimeout(t2); };
   }, [show, runId]);
 
-  if (!show) return null;
+  if (isAdmin || !show) return null;
 
   return (
     <div
