@@ -18,8 +18,8 @@ export function QuickAccessPageContent() {
     <main id="main-content" className="flex-1">
       <PageHero
         eyebrow={t("quick.eyebrow", "Quick access")}
-        title={t("quick.title", "The key information, in one place.")}
-        description={t("quick.description", "Mass times, directions, car park, contact details and the main parish links.")}
+        title={t("quick.title", "Quick access")}
+        description={t("quick.description", "Mass times, directions, car park and contact details.")}
         eyebrowPath="pages.quickAccess.eyebrow"
         titlePath="pages.quickAccess.title"
         descriptionPath="pages.quickAccess.description"
