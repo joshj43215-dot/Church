@@ -31,6 +31,7 @@ let langSwitchTimeout: number | undefined;
 const navKeys: Record<string, string> = {
   "/": "nav.home",
   "/#home": "nav.home",
+  "/quick-access": "nav.quickAccess",
   "/#story": "nav.whoWeAre",
   "/history": "nav.history",
   "/#services": "nav.services",
