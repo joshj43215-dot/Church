@@ -1273,3 +1273,25 @@ blockquote, .hang-quote {
 .bg-forest .text-ink,
 .warm-card .text-ink { color: #F7F4EE !important; }
 footer .liquid-glass-dark a:hover { color: #E8C9A0; }
+
+/* Phone optimisation */
+@media (max-width: 767px) {
+  .section-pad { padding-block: clamp(2.25rem, 7vw, 3.5rem); }
+  .eyebrow { letter-spacing: 0.16em; line-height: 1.6; }
+  h1 { line-height: 1.02; }
+  h2 { line-height: 1.08; }
+  p, li { line-height: 1.75; }
+  .site-button-row { flex-direction: column; align-items: stretch; }
+  .site-button-row > * { width: 100%; justify-content: center; }
+  input, select, textarea, button { font-size: 16px; }
+  iframe { max-width: 100%; }
+}
+
+@media (pointer: coarse) {
+  button, [role="button"], input, select, textarea { min-height: 44px; }
+  .liquid-glass, .liquid-glass-surface, .liquid-glass-dark { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+
+@media (max-width: 390px) {
+  .section-pad { padding-block: 2rem; }
+}
