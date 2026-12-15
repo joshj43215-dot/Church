@@ -6,9 +6,11 @@ export function getSupabaseServerClient() {
 }
 
 export function getSupabaseAdminClient() {
-  const secret = process.env.ADMIN_SESSION_SECRET?.trim() || process.env.ADMIN_PASSWORD?.trim();
+  // Prefer a real Supabase service role key (bypasses RLS for server-side writes).
+  // Fallback keeps legacy behavior.
+  const hasServiceRole = Boolean(
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || process.env.SUPABASE_SECRET_KEY?.trim(),
+  );
 
-  if (!secret) return null;
-
-  return getSupabaseClient({ "x-admin-secret": secret });
+  return getSupabaseClient({}, { admin: hasServiceRole });
 }

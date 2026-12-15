@@ -33,7 +33,8 @@ export async function PUT(request: Request) {
       savedAt: new Date().toISOString(),
       content: syncedContent,
     });
-  } catch {
-    return NextResponse.json({ error: "Unable to save site content" }, { status: 400 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unable to save site content";
+    return NextResponse.json({ error: message || "Unable to save site content" }, { status: 400 });
   }
 }
