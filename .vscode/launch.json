@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run dev (Open in Integrated Browser)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "serverReadyAction": {
+        "action": "openIntegratedBrowser",
+        "pattern": "- Local:\\s*(https?://\\S+)"
+      }
+    }
+  ]
+}
