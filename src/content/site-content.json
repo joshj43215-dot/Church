@@ -384,6 +384,43 @@
         "backgroundImageSrc": ""
       },
       "enabled": true
+    },
+    {
+      "id": "services",
+      "type": "services",
+      "enabled": true,
+      "styles": {
+        "colorTheme": "paper",
+        "overlayOpacity": 0.45,
+        "backgroundImageSrc": ""
+      },
+      "data": {
+        "eyebrow": "Gather with us",
+        "title": "Services & times",
+        "description": "A simple rhythm for encountering God together.",
+        "services": [
+          {
+            "id": "service-sunday",
+            "day": "Sunday",
+            "time": "Sunday · 11:00 am",
+            "note": "Malayalam Holy Qurbana"
+          }
+        ],
+        "location": {
+          "name": "St. Benedict Mission",
+          "addressLines": [
+            "141 Parkfield Road, Saltley, Birmingham B8 3BB"
+          ],
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203BB",
+          "mapLabel": "Get directions",
+          "locationLabel": "Our location",
+          "accessibilityLabel": "Accessibility",
+          "accessibility": [
+            "Accessible parking",
+            "Welcome team available"
+          ]
+        }
+      }
     }
   ],
   "pages": {
@@ -2823,7 +2860,7 @@
     "Parish Newsletter": "ഇടവക വാർത്താക്കുറിപ്പ്",
     "mass-schedule.txt": "mass-schedule.txt",
     "Sunday Qurbana times, feast days and where to find the latest schedule.": "ഞായറാഴ്ച കുർബാന സമയങ്ങൾ, പെരുന്നാൾ ദിവസങ്ങൾ, ഏറ്റവും പുതിയ ഷെഡ്യൂൾ എവിടെ കണ്ടെത്താം.",
-    "Additional car parking is available at the mosque car park nearby. What3Words: 270 Bridge Road, Birmingham B8 1TB.": "സെൻ്റ് സേവിയേഴ്‌സ് റോഡിലെ B8 1EP-ൽ പ്രത്യേക പ്രവേശനവും പുറത്തുകടക്കലും ഉള്ള അധിക കാർ പാർക്കിംഗ്, പള്ളിയിൽ നിന്ന് രണ്ട് മിനിറ്റ് നടത്തം.",
+    "Additional car parking is available at the mosque car park nearby. What3Words: 270 Bridge Road, Birmingham B8 1TB.": "സെൻ്റ് സേവിയേഴ്‌സ് റോഡിലെ B8 1EP-ൽ, പള്ളിയിൽ നിന്ന് രണ്ട് മിനിറ്റ് നടക്കാൻ പ്രത്യേക പ്രവേശനവും എക്സിറ്റും സഹിതം അധിക കാർ പാർക്കിംഗ് ലഭ്യമാണ്.",
     "Weekly parish news, upcoming feasts, Mass times and ministry updates.": "പ്രതിവാര ഇടവക വാർത്തകൾ, വരാനിരിക്കുന്ന വിരുന്നുകൾ, കുർബാന സമയങ്ങൾ, ശുശ്രൂഷാ അപ്ഡേറ്റുകൾ.",
     "View or download the Mass Schedule, St. Benedict Voice newsletter, Catechism Calendar and parish forms. All resources are maintained here on our own website.": "മാസ് ഷെഡ്യൂൾ, സെൻ്റ് ബെനഡിക്റ്റ് വോയ്‌സ് വാർത്താക്കുറിപ്പ്, മതബോധന കലണ്ടർ, ഇടവക ഫോമുകൾ എന്നിവ കാണുക അല്ലെങ്കിൽ ഡൗൺലോഡ് ചെയ്യുക. എല്ലാ വിഭവങ്ങളും ഞങ്ങളുടെ സ്വന്തം വെബ്സൈറ്റിൽ ഇവിടെ പരിപാലിക്കപ്പെടുന്നു.",
     "Published every Sunday": "എല്ലാ ഞായറാഴ്ചയും പ്രസിദ്ധീകരിക്കുന്നു",
@@ -2960,7 +2997,6 @@
     "Privacy": "സ്വകാര്യത",
     "Thank you — message received.": "നന്ദി - സന്ദേശം ലഭിച്ചു.",
     "Your details are used only to respond to your message and are never shared outside the parish.": "നിങ്ങളുടെ സന്ദേശത്തോട് പ്രതികരിക്കാൻ മാത്രമാണ് നിങ്ങളുടെ വിശദാംശങ്ങൾ ഉപയോഗിക്കുന്നത്, ഇടവകയ്ക്ക് പുറത്ത് ഒരിക്കലും പങ്കിടില്ല.",
-    "Additional car parking is available at the mosque car park nearby. What3Words: 270 Bridge Road, Birmingham B8 1TB.": "പ്രത്യേക എൻട്രിയും എക്സിറ്റും ഉള്ള അധിക കാർ പാർക്കിംഗ് സൗകര്യങ്ങൾ B8 1EP, സെൻ്റ് സേവിയേഴ്സ് റോഡിൽ ലഭ്യമാണ്. പള്ളിയിലേക്ക് രണ്ട് മിനിറ്റ് നടക്കാനുള്ള ദൂരമുണ്ട്.",
     "Your message has been saved. A member of our parish team will be in touch soon.": "നിങ്ങളുടെ സന്ദേശം സംരക്ഷിച്ചു. ഞങ്ങളുടെ ഇടവക ടീമിലെ ഒരു അംഗം ഉടൻ ബന്ധപ്പെടും.",
     "Follow parish life on Instagram.": "Instagram-ൽ ഇടവക ജീവിതം പിന്തുടരുക.",
     "Your privacy is important to us. Personal information shared through this website is used only to respond to your enquiry, prayer request or visit request.": "നിങ്ങളുടെ സ്വകാര്യത ഞങ്ങൾക്ക് പ്രധാനമാണ്. ഈ വെബ്‌സൈറ്റിലൂടെ പങ്കിടുന്ന വ്യക്തിഗത വിവരങ്ങൾ നിങ്ങളുടെ അന്വേഷണത്തിനോ പ്രാർത്ഥനാ അഭ്യർത്ഥനകളോ സന്ദർശന അഭ്യർത്ഥനയോടോ പ്രതികരിക്കാൻ മാത്രമാണ് ഉപയോഗിക്കുന്നത്.",
@@ -3322,7 +3358,6 @@
     "Plan Your Visit": "നിങ്ങളുടെ സന്ദർശനം ആസൂത്രണം ചെയ്യുക",
     "Find our address and mission director's contact details, see the map, or send us a message using the form below. Everything is here on our own website.": "ഞങ്ങളുടെ വിലാസവും മിഷൻ ഡയറക്ടറുടെ കോൺടാക്റ്റ് വിശദാംശങ്ങളും കണ്ടെത്തുക, മാപ്പ് കാണുക അല്ലെങ്കിൽ ചുവടെയുള്ള ഫോം ഉപയോഗിച്ച് ഞങ്ങൾക്ക് ഒരു സന്ദേശം അയയ്ക്കുക. എല്ലാം ഇവിടെ ഞങ്ങളുടെ സ്വന്തം വെബ്സൈറ്റിൽ ഉണ്ട്.",
     "Birmingham, B8 3QU": "ബർമിംഗ്ഹാം, B8 3QU",
-    "Additional car parking is available at the mosque car park nearby. What3Words: 270 Bridge Road, Birmingham B8 1TB.": "സെൻ്റ് സേവിയേഴ്‌സ് റോഡിലെ B8 1EP-ൽ, പള്ളിയിൽ നിന്ന് രണ്ട് മിനിറ്റ് നടക്കാൻ പ്രത്യേക പ്രവേശനവും എക്സിറ്റും സഹിതം അധിക കാർ പാർക്കിംഗ് ലഭ്യമാണ്.",
     "Venue: Our Lady of the Rosary & St. Terese of Lisieux RC Church, 141 Parkfield Road, Saltley, Birmingham B8 3QU.": "സ്ഥലം: ഔർ ലേഡി ഓഫ് ദി റോസറി & സെൻ്റ് തെരേസ് ഓഫ് ലിസിയൂക്സ് ആർസി ചർച്ച്, 141 പാർക്ക്ഫീൽഡ് റോഡ്, സാൾട്ട്ലി, ബർമിംഗ്ഹാം B8 3QU.",
     "A safe, welcoming and respectful parish.": "സുരക്ഷിതവും സ്വാഗതാർഹവും ആദരവുമുള്ള ഇടവക.",
     "Independent, confidential support for adults who have experienced abuse by someone in the Church. Monday–Friday 9am–9pm, Saturday 9am–1pm, Sunday 1pm–5pm.": "സഭയിലെ ഒരാളുടെ ദുരുപയോഗം അനുഭവിച്ച മുതിർന്നവർക്ക് സ്വതന്ത്രവും രഹസ്യാത്മകവുമായ പിന്തുണ. തിങ്കൾ-വെള്ളി 9am-9pm, ശനിയാഴ്ച 9am-1pm, ഞായറാഴ്ച 1pm-5pm.",
