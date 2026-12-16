@@ -95,8 +95,10 @@ export function NextService({ className = "" }: { className?: string }) {
     const section = content.sections.find(
       (item) => item.type === "services" && item.enabled,
     );
-    if (!section || section.type !== "services") return [];
-    return section.data.services;
+    if (section && section.type === "services" && section.data.services?.length) {
+      return section.data.services;
+    }
+    return [{ day: "Sunday", time: "11:00 am", note: "Malayalam Holy Qurbana" }];
   }, [content.sections]);
 
   const [now, setNow] = useState<Date | null>(null);
