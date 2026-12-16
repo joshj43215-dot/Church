@@ -397,13 +397,31 @@
       "data": {
         "eyebrow": "Gather with us",
         "title": "Services & times",
-        "description": "A simple rhythm for encountering God together.",
+        "description": "Regular service times. Please check the newsletter for feast-day and schedule changes.",
         "services": [
           {
-            "id": "service-sunday",
+            "id": "service-sun-730",
             "day": "Sunday",
-            "time": "Sunday · 11:00 am",
+            "time": "7:30 am",
+            "note": "Holy Qurbana"
+          },
+          {
+            "id": "service-sun-1100",
+            "day": "Sunday",
+            "time": "11:00 am",
             "note": "Malayalam Holy Qurbana"
+          },
+          {
+            "id": "service-weekday-10",
+            "day": "Weekdays",
+            "time": "10:00 am",
+            "note": "Latin Mass / Adoration (see newsletter)"
+          },
+          {
+            "id": "service-weekday-7",
+            "day": "Weekdays",
+            "time": "7:00 pm",
+            "note": "Holy Qurbana (see newsletter)"
           }
         ],
         "location": {
