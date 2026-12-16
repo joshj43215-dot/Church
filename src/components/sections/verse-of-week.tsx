@@ -48,7 +48,11 @@ export function VerseOfWeek() {
     return collected;
   }, [content]);
 
-  const verse = useMemo(() => verseForWeek(verses, new Date()), [verses]);
+  const [verse, setVerse] = useState<Verse | null>(null);
+
+  useEffect(() => {
+    setVerse(verseForWeek(verses, new Date()));
+  }, [verses]);
 
   useEffect(() => {
     if (!copied) return;
