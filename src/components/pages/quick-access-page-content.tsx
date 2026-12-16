@@ -16,7 +16,7 @@ export function QuickAccessPageContent() {
   const mapUrl =
     location?.mapUrl ||
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-  const parkingMapUrl = "https://what3words.com/pasta.volume.month";
+  const parkingMapUrl = "https://www.google.com/maps/search/?api=1&query=270+Bridge+Road+Birmingham+B8+1TB";
 
   const cards = [
     {
@@ -37,7 +37,7 @@ export function QuickAccessPageContent() {
       icon: ParkingCircle,
       label: t("quick.carPark", "Car park"),
       title: "Mosque car park",
-      body: t("quick.carParkBody", "Use the mosque car park nearby. What3Words: ///pasta.volume.month"),
+      body: t("quick.carParkBody", "Use the mosque car park nearby: 270 Bridge Road, Birmingham B8 1TB."),
       link: { href: parkingMapUrl, label: t("quick.parkingMap", "Open parking map") },
     },
   ] as const;
@@ -115,8 +115,8 @@ export function QuickAccessPageContent() {
             <Reveal delay={160}>
               <div className="overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-sm">
                 <iframe
-                  title="Map: Mosque car park (What3Words: ///pasta.volume.month)"
-                  src="https://maps.google.com/maps?q=%2F%2F%2Fpasta.volume.month+(Mosque+car+park)&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                  title="Map: Mosque car park, 270 Bridge Road, Birmingham B8 1TB"
+                  src="https://maps.google.com/maps?q=270+Bridge+Road,+Birmingham+B8+1TB&t=&z=17&ie=UTF8&iwloc=&output=embed"
                   className="block h-[260px] w-full border-0 sm:h-[320px]"
                   loading="lazy"
                   allowFullScreen
