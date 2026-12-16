@@ -16,8 +16,7 @@ export function QuickAccessPageContent() {
   const mapUrl =
     location?.mapUrl ||
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-  const parkingMapUrl =
-    "https://www.google.com/maps/search/?api=1&query=St+Saviours+Road+B8+1EP+Birmingham";
+  const parkingMapUrl = "https://what3words.com/filed.exists.brings";
 
   const cards = [
     {
@@ -37,8 +36,8 @@ export function QuickAccessPageContent() {
     {
       icon: ParkingCircle,
       label: t("quick.carPark", "Car park"),
-      title: "St Saviours Road",
-      body: t("quick.carParkBody", "Additional car parking: St Saviours Road, B8 1EP (separate entry/exit, 2-minute walk)."),
+      title: "Mosque car park",
+      body: t("quick.carParkBody", "Use the mosque car park nearby. What3Words: ///filed.exists.brings"),
       link: { href: parkingMapUrl, label: t("quick.parkingMap", "Open parking map") },
     },
   ] as const;
