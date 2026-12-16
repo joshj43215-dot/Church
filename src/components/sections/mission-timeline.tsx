@@ -31,8 +31,8 @@ export function MissionTimeline() {
           <div className="absolute inset-x-0 top-6 hidden h-px bg-forest/15 md:block" />
           {history.map((item, index) => (
             <Reveal key={item.id} delay={index * 120}>
-              <div className="liquid-glass-surface glass-lift relative h-full rounded-[1.25rem] p-5 sm:rounded-[1.5rem] sm:p-6">
-                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-forest font-display text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold ring-4 ring-white/50">
+              <div className="liquid-glass-surface glass-lift relative h-full rounded-[1.25rem] p-5 sm:rounded-[6px] sm:p-6">
+                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-[4px] bg-forest font-display text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold ring-4 ring-white/50">
                   0{index + 1}
                 </span>
                 <p className="mt-6 font-display text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-accent-dark">

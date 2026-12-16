@@ -102,14 +102,14 @@ export function AccessibilityToolbar() {
   return (
     <div data-a11y-toolbar className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 print:hidden sm:bottom-5 sm:left-5">
       {open ? (
-        <div role="dialog" aria-modal="false" aria-labelledby="a11y-toolbar-title" className="mb-3 w-[min(84vw,19rem)] rounded-[1.5rem] border border-line bg-paper p-5 text-ink shadow-[0_24px_60px_rgba(2, 40, 22, 0.5)]">
+        <div role="dialog" aria-modal="false" aria-labelledby="a11y-toolbar-title" className="mb-3 w-[min(84vw,19rem)] rounded-[6px] border border-line bg-paper p-5 text-ink shadow-[0_24px_60px_rgba(2, 40, 22, 0.5)]">
           <div className="flex items-center justify-between">
             <p id="a11y-toolbar-title" className="eyebrow text-accent-dark">Accessibility</p>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close accessibility options"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink/85 transition-colors hover:bg-forest hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-[4px] border border-line text-ink/85 transition-colors hover:bg-forest hover:text-white"
             >
               <X className="h-4 w-4" strokeWidth={1.7} />
             </button>
@@ -125,7 +125,7 @@ export function AccessibilityToolbar() {
                   type="button"
                   onClick={() => step(-1)}
                   aria-label="Decrease text size"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-forest hover:text-white"
+                  className="grid h-10 w-10 place-items-center rounded-[4px] border border-line text-ink transition-colors hover:bg-forest hover:text-white"
                 >
                   <Minus className="h-4 w-4" strokeWidth={1.8} />
                 </button>
@@ -136,7 +136,7 @@ export function AccessibilityToolbar() {
                   type="button"
                   onClick={() => step(1)}
                   aria-label="Increase text size"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-forest hover:text-white"
+                  className="grid h-10 w-10 place-items-center rounded-[4px] border border-line text-ink transition-colors hover:bg-forest hover:text-white"
                 >
                   <Plus className="h-4 w-4" strokeWidth={1.8} />
                 </button>
@@ -150,7 +150,7 @@ export function AccessibilityToolbar() {
               <button
                 type="button"
                 onClick={() => setPrefs((current) => ({ ...current, theme: current.theme === "dark" ? "light" : "dark" }))}
-                className="mt-2 inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-forest hover:text-white"
+                className="mt-2 inline-flex h-10 items-center gap-2 rounded-[4px] border border-line px-4 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-forest hover:text-white"
               >
                 {prefs.theme === "dark" ? <Sun className="h-4 w-4" strokeWidth={1.8} /> : <Moon className="h-4 w-4" strokeWidth={1.8} />}
                 {prefs.theme === "dark" ? "Light" : "Dark"}
@@ -165,7 +165,7 @@ export function AccessibilityToolbar() {
             >
               <span>High contrast</span>
               <span
-                className={`rounded-full px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.16em] ${
+                className={`rounded-[4px] px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.16em] ${
                   prefs.contrast ? "bg-forest text-white" : "bg-cream text-muted"
                 }`}
               >
@@ -181,7 +181,7 @@ export function AccessibilityToolbar() {
             >
               <span>Reduce motion</span>
               <span
-                className={`rounded-full px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.16em] ${
+                className={`rounded-[4px] px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.16em] ${
                   prefs.motion ? "bg-forest text-white" : "bg-cream text-muted"
                 }`}
               >
@@ -207,7 +207,7 @@ export function AccessibilityToolbar() {
                 </span>
               </span>
               <span
-                className={`rounded-full px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.16em] ${
+                className={`rounded-[4px] px-2.5 py-1 text-[0.55rem] font-semibold uppercase tracking-[0.16em] ${
                   prefs.transparency ? "bg-forest text-white" : "bg-cream text-muted"
                 }`}
               >
@@ -232,7 +232,7 @@ export function AccessibilityToolbar() {
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
         aria-label="Accessibility options"
-        className="liquid-glass-dark flex h-11 w-11 items-center justify-center rounded-full text-gold opacity-85 shadow-[0_10px_24px_rgba(2, 40, 22, 0.45)] transition-all duration-300 hover:scale-105 hover:opacity-100 focus-visible:opacity-100 active:opacity-100 sm:h-12 sm:w-12 sm:shadow-[0_14px_34px_rgba(2, 40, 22, 0.5)]"
+        className="liquid-glass-dark flex h-11 w-11 items-center justify-center rounded-[4px] text-gold opacity-85 shadow-[0_10px_24px_rgba(2, 40, 22, 0.45)] transition-all duration-300 hover:scale-105 hover:opacity-100 focus-visible:opacity-100 active:opacity-100 sm:h-12 sm:w-12 sm:shadow-[0_14px_34px_rgba(2, 40, 22, 0.5)]"
       >
         {open ? (
           <X className="h-5 w-5" strokeWidth={1.8} />

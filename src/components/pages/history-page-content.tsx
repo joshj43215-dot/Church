@@ -65,7 +65,7 @@ export function HistoryPageContent() {
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               {data.syroSections.map((section, index) => (
                 <Reveal key={section.id} delay={index * 60}>
-                  <article className="h-full rounded-[1.5rem] border border-line bg-paper/70 p-6 sm:p-7">
+                  <article className="h-full rounded-[6px] border border-line bg-paper/70 p-6 sm:p-7">
                     <h3 className="font-serif text-[1.7rem] leading-tight text-ink">
                       {t(`history.syro.${section.id}.title`, section.title)}
                     </h3>

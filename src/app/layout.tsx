@@ -30,7 +30,7 @@ const siteDescription =
   "St. Benedict Mission is a Syro-Malabar Catholic mission in Saltley, Birmingham, with Malayalam Qurbana every Sunday at 11:00 am.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://stbenedictmission.org"),
+  metadataBase: new URL("https://st-benedict-mission.vercel.app"),
   title: siteTitle,
   description: siteDescription,
   applicationName: "St. Benedict Mission",
@@ -116,7 +116,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 "@type": "Church",
                 name: "St. Benedict Mission",
                 description: siteDescription,
-                url: "https://stbenedictmission.org/",
+                url: "https://st-benedict-mission.vercel.app/",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "141 Parkfield Road, Saltley",

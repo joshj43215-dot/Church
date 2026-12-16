@@ -81,8 +81,8 @@ export function VerseOfWeek() {
     >
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <Reveal className="mx-auto max-w-3xl">
-          <article className="liquid-glass-surface glass-lift rounded-[1.5rem] p-6 text-center sm:p-10">
-<span className="mx-auto mt-6 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-accent/20 via-gold/25 to-teal/20 text-accent-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+          <article className="liquid-glass-surface glass-lift rounded-[6px] p-6 text-center sm:p-10">
+<span className="mx-auto mt-6 grid h-12 w-12 place-items-center rounded-[4px] bg-gradient-to-br from-accent/20 via-gold/25 to-teal/20 text-accent-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
               <Quote className="h-5 w-5" strokeWidth={1.6} />
             </span>
 
@@ -100,7 +100,7 @@ export function VerseOfWeek() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="liquid-glass-surface glass-lift inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="liquid-glass-surface glass-lift inline-flex min-h-11 items-center gap-2 rounded-[4px] px-5 py-2.5 text-sm font-semibold text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 <MessageCircle className="h-4 w-4 text-accent-dark" strokeWidth={1.8} />
                 {t("verseWeek.shareWhatsApp", "Share on WhatsApp")}
@@ -109,7 +109,7 @@ export function VerseOfWeek() {
                 type="button"
                 onClick={handleCopy}
                 aria-live="polite"
-                className="liquid-glass-surface glass-lift inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="liquid-glass-surface glass-lift inline-flex min-h-11 items-center gap-2 rounded-[4px] px-5 py-2.5 text-sm font-semibold text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {copied ? (
                   <Check className="h-4 w-4 text-accent-dark" strokeWidth={1.8} />

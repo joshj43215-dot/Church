@@ -97,7 +97,7 @@ export function NextService({ className = "" }: { className?: string }) {
   const isNow = parts && parts.days === 0 && parts.hours === 0 && parts.minutes === 0 && parts.seconds === 0;
 
   return (
-    <div className={`w-full max-w-[760px] overflow-hidden rounded-full border border-white/25 bg-[#18202C]/55 text-white backdrop-blur-[2px] ${className}`}>
+    <div className={`w-full max-w-[760px] overflow-hidden rounded-[999px] border border-white/25 bg-[#18202C]/55 text-white backdrop-blur-[2px] ${className}`}>
       <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-white/15 px-6 py-3 sm:px-8">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/65">{t("next.label", "Next Qurbana")}</p>

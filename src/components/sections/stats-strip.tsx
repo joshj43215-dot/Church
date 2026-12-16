@@ -84,7 +84,7 @@ export function StatsStrip({ groupsCount }: { groupsCount: number }) {
       <div className="location-pattern absolute inset-0 opacity-25" />
 
 <div className="relative mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 md:px-10 md:py-16">
-        <div className="liquid-glass-dark rounded-[1.5rem] px-4 py-8 sm:rounded-[2rem] sm:px-6 sm:py-10 md:px-10">
+        <div className="liquid-glass-dark rounded-[6px] px-4 py-8 sm:rounded-[6px] sm:px-6 sm:py-10 md:px-10">
         <div
           ref={ref}
           className="grid grid-cols-2 gap-x-4 gap-y-9 lg:grid-cols-4 lg:gap-6"
@@ -99,7 +99,7 @@ export function StatsStrip({ groupsCount }: { groupsCount: number }) {
                 <span className="text-[0.45em] text-white/80">{stat.suffix}</span>
               </span>
               <span className="mt-3 flex items-center gap-2 font-display text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-gold/90 sm:mt-4 sm:text-[0.7rem] sm:tracking-[0.22em]">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-150" />
+                <span className="h-1.5 w-1.5 rounded-[4px] bg-accent transition-transform duration-300 group-hover:scale-150" />
                 {stat.label}
               </span>
               <p className="mt-2 text-[0.8rem] leading-5 text-white/75 sm:text-sm sm:leading-6">{stat.note}</p>
