@@ -44,11 +44,11 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
       <div className="p-4 md:p-5" ref={mapAnchorRef}>
         {mapLoaded ? (
           <>
-            <div className="overflow-hidden rounded-[1rem] border border-line/60">
+            <div className="overflow-hidden rounded-[1rem] border border-line/60 [overscroll-behavior:contain]" onTouchMove={(e) => e.stopPropagation()}>
               <iframe
                 title="Map: Mosque car park, 270 Bridge Road, Birmingham B8 1TB"
                 src={EMBED_URL}
-                className="block h-[320px] w-full"
+                className="block h-[320px] w-full touch-pan-x touch-pan-y"
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"

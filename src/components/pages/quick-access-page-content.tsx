@@ -113,11 +113,11 @@ export function QuickAccessPageContent() {
             </Reveal>
 
             <Reveal delay={160}>
-              <div className="overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-sm">
+              <div className="overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-sm [overscroll-behavior:contain]" onTouchMove={(e) => e.stopPropagation()}>
                 <iframe
                   title="Map: Mosque car park, 270 Bridge Road, Birmingham B8 1TB"
                   src="https://maps.google.com/maps?q=270+Bridge+Road,+Birmingham+B8+1TB&t=&z=17&ie=UTF8&iwloc=&output=embed"
-                  className="block h-[260px] w-full border-0 sm:h-[320px]"
+                  className="block h-[260px] w-full border-0 sm:h-[320px] touch-pan-x touch-pan-y"
                   loading="lazy"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
