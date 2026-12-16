@@ -13,12 +13,10 @@ export function SmoothScroll() {
     if (isPhone) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.2,
       smoothWheel: true,
-      syncTouch: true,
-      syncTouchLerp: 0.1,
-      touchMultiplier: 1,
-      wheelMultiplier: 1,
+      syncTouch: false,
+      wheelMultiplier: 0.95,
       anchors: true,
     });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
