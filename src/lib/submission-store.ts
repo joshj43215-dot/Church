@@ -3,7 +3,6 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { getSupabaseAdminClient, getSupabaseServerClient } from "@/lib/supabase-server";
 
 export type FormType = "visit" | "prayer";
 
@@ -16,7 +15,7 @@ export interface FormSubmissionRecord {
 }
 
 export interface FormSubmissionResult extends FormSubmissionRecord {
-  source: "supabase" | "local";
+  source: "local";
 }
 
 const dataDirectory = path.join(process.cwd(), "data");
@@ -61,43 +60,20 @@ export async function createFormSubmission(
     created_at: new Date().toISOString(),
   };
 
-  const supabase = getSupabaseServerClient();
-
-  if (supabase) {
-    const { error } = await supabase.from("form_submissions").insert(record);
-
-    if (!error) return { ...record, source: "supabase" };
+  try {
+    writeQueue = writeQueue.then(async () => {
+      const submissions = await readLocalSubmissions();
+      await writeLocalSubmissions([record, ...submissions].slice(0, 500));
+    });
+    await writeQueue;
+  } catch {
+    // Local file storage may be unavailable on serverless hosts.
   }
-
-  writeQueue = writeQueue.then(async () => {
-    const submissions = await readLocalSubmissions();
-    await writeLocalSubmissions([record, ...submissions].slice(0, 500));
-  });
-
-  await writeQueue;
 
   return { ...record, source: "local" };
 }
 
 export async function readFormSubmissions(): Promise<FormSubmissionResult[]> {
-  const supabase = getSupabaseAdminClient();
-
-  if (supabase) {
-    const { data, error } = await supabase
-      .from("form_submissions")
-      .select("id, form_type, payload, status, created_at")
-      .order("created_at", { ascending: false })
-      .limit(50);
-
-    if (!error) {
-      return (data ?? []).map((item) => ({
-        ...(item as FormSubmissionRecord),
-        source: "supabase" as const,
-      }));
-    }
-  }
-
   const local = await readLocalSubmissions();
-
   return local.slice(0, 50).map((item) => ({ ...item, source: "local" as const }));
 }

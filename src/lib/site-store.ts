@@ -5,10 +5,9 @@ import path from "node:path";
 import defaultContent from "@/content/site-content.json";
 import mlTranslations from "@/content/ml-translations.json";
 import type { SiteContent } from "@/content/types";
-import { getSupabaseAdminClient, getSupabaseServerClient } from "@/lib/supabase-server";
 
 const contentPath = path.join(process.cwd(), "src", "content", "site-content.json");
-let writeQueue: Promise<"supabase" | "local"> = Promise.resolve("local");
+let writeQueue: Promise<"local"> = Promise.resolve("local");
 
 function isSiteContent(value: unknown): value is SiteContent {
   if (!value || typeof value !== "object") return false;
@@ -121,53 +120,15 @@ function mergeTranslations(content: SiteContent): SiteContent {
 }
 
 export async function readSiteContent(): Promise<SiteContent> {
-  const supabase = getSupabaseServerClient();
-
-  if (supabase) {
-    const { data, error } = await supabase
-      .from("site_content")
-      .select("content")
-      .eq("id", "main")
-      .maybeSingle();
-
-    if (!error && isSiteContent(data?.content)) {
-      return mergeTranslations(
-        ensureCardRadius(
-          ensureNav(
-            mergeStoredContent<SiteContent>(defaultContent as SiteContent, data.content),
-          ),
-        ),
-      );
-    }
-  }
-
   return mergeTranslations(ensureCardRadius(ensureNav(await readLocalSiteContent())));
 }
 
-export function writeSiteContent(content: SiteContent): Promise<"supabase" | "local"> {
+export function writeSiteContent(content: SiteContent): Promise<"local"> {
   if (!content?.theme || !content?.site || !Array.isArray(content?.sections) || !content?.pages) {
     return Promise.reject(new Error("Invalid site content payload"));
   }
 
   writeQueue = writeQueue.then(async () => {
-    const supabase = getSupabaseAdminClient();
-
-    if (supabase) {
-      const { error } = await supabase.from("site_content").upsert(
-        {
-          id: "main",
-          content,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: "id" },
-      );
-
-      if (!error) {
-        await writeLocalSiteContent(content);
-        return "supabase" as const;
-      }
-    }
-
     await writeLocalSiteContent(content);
     return "local" as const;
   });
