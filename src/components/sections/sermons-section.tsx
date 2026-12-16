@@ -33,11 +33,7 @@ export function SermonsSection({
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
-            <p className="eyebrow flex items-center gap-3 text-white/82">
-              <span className="h-px w-8 bg-white/50" />
-              <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
-            </p>
-            <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-white">
+<h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-white">
               <EditableText path={`${sectionPath}.data.title`} value={data.title} />
             </h2>
             <EditableText

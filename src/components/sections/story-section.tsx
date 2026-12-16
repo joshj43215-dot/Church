@@ -8,7 +8,6 @@ import {
   sectionOverlayStyle,
   sectionSurfaceClass,
 } from "@/components/editor/section-styles";
-import { Icon } from "@/components/ui/icon";
 import { Reveal } from "@/components/ui/reveal";
 import { useLanguage } from "@/lib/i18n";
 import type { StorySection } from "@/content/types";
@@ -32,134 +31,138 @@ export function StorySection({
       <SectionBackdrop styles={section.styles} sectionPath={sectionPath} />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 py-[var(--section-y)] md:px-10">
-<div className="grid gap-10 sm:gap-14 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-20">
+        <div className="grid gap-10 border-b border-line pb-10 sm:gap-14 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-20">
           <Reveal>
-            <p className="eyebrow flex items-center gap-3 text-accent-dark">
-              <span className="h-px w-8 bg-accent" />
-              <EditableText path={`${sectionPath}.data.eyebrow`} value={t("story.eyebrow", data.eyebrow)} />
-            </p>
-            <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
+            <h2 className="font-sans text-[clamp(2rem,5.5vw,4.6rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-ink">
               <EditableText path={`${sectionPath}.data.title`} value={t("story.title", data.title)} />
             </h2>
           </Reveal>
 
           <Reveal delay={100}>
-            <blockquote className="border-l-2 border-accent pl-5 sm:pl-6 lg:mb-2">
-              <Quote className="h-6 w-6 text-accent-dark" strokeWidth={1.4} />
+            <blockquote className="border-l border-accent pl-5 sm:pl-6 lg:mb-2">
+              <Quote className="h-5 w-5 text-accent-dark" strokeWidth={1.4} />
               <EditableText
                 as="p"
                 path={`${sectionPath}.data.verse.text`}
                 value={t("story.verse.text", data.verse.text)}
-                className="mt-4 font-serif text-[1.25rem] leading-[1.35] text-ink sm:mt-5 sm:text-[1.5rem]"
+                className="mt-4 text-[1.1rem] leading-8 text-ink sm:text-[1.3rem]"
               />
               <EditableText
                 as="cite"
                 path={`${sectionPath}.data.verse.reference`}
                 value={t("story.verse.reference", data.verse.reference)}
-                className="mt-4 block text-[0.7rem] font-semibold uppercase not-italic tracking-[0.2em] text-muted"
+                className="mt-4 block text-sm not-italic text-muted"
               />
             </blockquote>
           </Reveal>
         </div>
 
         <div className="mt-10 sm:mt-14 lg:mt-16">
-          <div className="max-w-5xl lg:columns-2 lg:gap-14">
+          <div className="max-w-4xl">
             {data.body.map((paragraph, index) => (
-              <Reveal key={paragraph} delay={index * 60}>
+              <Reveal key={`${index}-${paragraph.slice(0, 20)}`} delay={index * 60}>
                 <EditableText
                   as="p"
                   path={`${sectionPath}.data.body.${index}`}
                   value={t(`story.body.${index}`, paragraph)}
-                  className={`mb-6 break-inside-avoid text-base leading-7 text-muted sm:mb-7 sm:text-[1.02rem] sm:leading-8 ${
-                    index === 0 ? "drop-cap" : ""
-                  }`}
+                  className="mb-5 text-lg leading-9 text-muted sm:text-[1.15rem]"
                 />
               </Reveal>
             ))}
+            <Reveal delay={180}>
+              <a href="/history" className="inline-flex items-center gap-2 border-b border-accent pb-1 text-base font-semibold text-accent-dark hover:text-accent">
+                Read our history
+                <span aria-hidden="true">→</span>
+              </a>
+            </Reveal>
           </div>
 
-          <div className="mt-10 grid gap-5 border-t border-line pt-8 sm:mt-14 sm:grid-cols-2 sm:gap-6 sm:pt-12 lg:grid-cols-3">
+          <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-3">
             {data.values.map((value, index) => (
               <Reveal key={value.id} delay={index * 90}>
-                <div className="liquid-glass-surface glass-lift h-full rounded-[1.5rem] p-6">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-paper text-[#6E262C]">
-                    <Icon name={value.icon} className="h-5 w-5" />
-                  </span>
-                  <EditableText
-                    as="h3"
-                    path={`${sectionPath}.data.values.${index}.title`}
-                    value={t(`story.values.${index}.title`, value.title)}
-                    className="mt-5 font-serif text-[1.55rem] leading-none text-ink"
-                  />
-                  <EditableText
-                    as="p"
-                    path={`${sectionPath}.data.values.${index}.description`}
-                    value={t(`story.values.${index}.description`, value.description)}
-                    className="mt-3 text-sm leading-7 text-muted"
-                  />
+                <div className="h-full bg-paper">
+                  <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-cream">
+                    <Image
+                      quality={100}
+                      src={(value as any).image?.src || "/images/gallery/2026-birmingham-1.jpg"}
+                      alt={(value as any).image?.alt || value.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-5 sm:p-6">
+                    <EditableText
+                      as="h3"
+                      path={`${sectionPath}.data.values.${index}.title`}
+                      value={t(`story.values.${index}.title`, value.title)}
+                      className="text-xl font-semibold tracking-[-0.02em] text-ink"
+                    />
+                    <EditableText
+                      as="p"
+                      path={`${sectionPath}.data.values.${index}.description`}
+                      value={t(`story.values.${index}.description`, value.description)}
+                      className="mt-2 text-base leading-7 text-muted"
+                    />
+                  </div>
                 </div>
               </Reveal>
             ))}
           </div>
         </div>
 
-        <div className="mt-14 border-t border-line pt-10 sm:mt-24 sm:pt-16">
+        <div className="mt-14 border-t border-line pt-10 sm:mt-20 sm:pt-14">
           <Reveal>
-            <EditableText
-              as="p"
-              path={`${sectionPath}.data.leadershipLabel`}
-              value={t("story.leadershipLabel", data.leadershipLabel)}
-              className="eyebrow text-accent-dark"
-            />
             <EditableText
               as="h3"
               path={`${sectionPath}.data.leadershipTitle`}
               value={t("story.leadershipTitle", data.leadershipTitle)}
-              className="mt-5 font-serif text-[clamp(1.85rem,5vw,3.8rem)] font-medium leading-none text-ink"
+              className="text-[clamp(1.8rem,4vw,3.2rem)] font-semibold leading-none tracking-[-0.03em] text-ink"
             />
           </Reveal>
 
-          <div className="mt-8 grid gap-8 sm:mt-12 sm:gap-10 md:grid-cols-2 md:gap-14">
+          <div className="mt-8 grid gap-8 border-t border-line pt-8 sm:mt-10 md:grid-cols-2 md:gap-10">
             {data.leaders.map((leader, index) => (
-              <Reveal key={leader.id} delay={index * 120} className="flex flex-col gap-4 sm:flex-row sm:gap-6 md:gap-8">
+              <Reveal key={leader.id} delay={index * 120} className="grid gap-5 sm:grid-cols-[160px_1fr] sm:gap-6">
                 <EditableZone
                   path={`${sectionPath}.data.leaders.${index}.image.src`}
                   type="image"
-                  className="relative aspect-[4/4.5] w-full overflow-hidden rounded-[var(--radius-card)] bg-cream sm:aspect-[4/5] sm:w-32 sm:max-w-none md:w-40"
+                  className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-cream"
                 >
-                  <Image quality={100}
+                  <Image
+                    quality={100}
                     src={leader.image.src}
                     alt={leader.image.alt}
                     fill
-                    sizes="(max-width: 640px) 92vw, (max-width: 768px) 128px, 160px"
-                    className="object-cover object-top grayscale-[35%] transition-all duration-700 hover:grayscale-0"
+                    sizes="(max-width: 640px) 92vw, 160px"
+                    className="object-cover object-top grayscale-[20%]"
                   />
                 </EditableZone>
-                <div className="pt-1 sm:pt-2">
+                <div className="pt-1">
                   <EditableText
                     as="p"
                     path={`${sectionPath}.data.leaders.${index}.role`}
                     value={t(`story.leaders.${index}.role`, leader.role)}
-                    className="eyebrow text-accent-dark"
+                    className="text-sm font-medium text-accent-dark"
                   />
                   <EditableText
                     as="h4"
                     path={`${sectionPath}.data.leaders.${index}.name`}
                     value={t(`story.leaders.${index}.name`, leader.name)}
-                    className="mt-3 font-serif text-[1.55rem] leading-tight text-ink sm:mt-4 sm:text-[2rem] sm:leading-none"
+                    className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink"
                   />
                   <EditableText
                     as="p"
                     path={`${sectionPath}.data.leaders.${index}.bio`}
                     value={t(`story.leaders.${index}.bio`, leader.bio)}
-                    className="mt-4 text-sm leading-7 text-muted"
+                    className="mt-4 text-base leading-8 text-muted"
                   />
                   {leader.message ? (
                     <EditableText
                       as="blockquote"
                       path={`${sectionPath}.data.leaders.${index}.message`}
                       value={t(`story.leaders.${index}.message`, leader.message)}
-                      className="hang-quote mt-4 border-l-2 border-line pl-4 text-sm italic leading-7 text-muted"
+                      className="mt-4 border-l border-line pl-4 text-base italic leading-8 text-muted"
                     />
                   ) : null}
                 </div>

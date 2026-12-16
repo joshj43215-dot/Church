@@ -80,10 +80,7 @@ export function ContactPageContent() {
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <Reveal className="space-y-8">
               <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white md:p-10">
-                <p className="eyebrow text-accent-dark">
-                  <EditableText path="pages.contact.addressTitle" value={data.addressTitle} />
-                </p>
-                <div className="mt-6 space-y-1 text-white/80">
+<div className="mt-6 space-y-1 text-white/80">
                   {data.addressLines.map((line, index) => (
                     <EditableText
                       key={index}
@@ -136,10 +133,7 @@ export function ContactPageContent() {
               </div>
 
               <article className="liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-8 md:p-10">
-                <p className="eyebrow text-accent-dark">
-                  <EditableText path="pages.contact.directorTitle" value={data.directorTitle} />
-                </p>
-                <EditableText
+<EditableText
                   as="h2"
                   path="pages.contact.director.name"
                   value={data.director.name}
@@ -419,8 +413,7 @@ export function ContactPageContent() {
       <section className="section-pad relative overflow-hidden bg-cream">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
-            <p className="eyebrow text-accent-dark">{data.privacyTitle}</p>
-            <div className="mt-6 max-w-3xl space-y-4">
+<div className="mt-6 max-w-3xl space-y-4">
               {data.privacy.map((paragraph, index) => (
                 <p key={index} className="text-sm leading-7 text-muted">
                   {paragraph}

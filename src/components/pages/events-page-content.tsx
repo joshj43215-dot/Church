@@ -28,8 +28,7 @@ export function EventsPageContent() {
           <Reveal>
             <div className="mb-8 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
               <article className="warm-card flex flex-col rounded-[1.75rem] p-8 md:p-10">
-                <p className="eyebrow text-accent-dark">{t("eventsPage.everySunday", "Every Sunday")}</p>
-                <h2 className="font-editorial mt-4 text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-none text-ink">
+<h2 className="font-editorial mt-4 text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-none text-ink">
                   {t("eventsPage.qurbana", "Malayalam Qurbana")}
                 </h2>
                 <p className="mt-4 max-w-lg text-sm leading-7 text-muted">
@@ -74,8 +73,7 @@ export function EventsPageContent() {
               <article className="liquid-glass-dark relative overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10">
                 <div className="location-pattern absolute inset-0 opacity-30" />
                 <div className="relative flex h-full flex-col">
-                  <p className="eyebrow text-gold/80">{t("eventsPage.stayInTouch", "Stay in touch")}</p>
-                  <h3 className="font-editorial mt-4 text-[clamp(1.9rem,3vw,2.5rem)] font-medium leading-none">
+<h3 className="font-editorial mt-4 text-[clamp(1.9rem,3vw,2.5rem)] font-medium leading-none">
                     {t("eventsPage.neverMiss", "Feast days and notices")}
                   </h3>
                   <p className="mt-4 max-w-xs text-sm leading-7 text-white/80">
@@ -100,8 +98,7 @@ export function EventsPageContent() {
             <article className="liquid-glass-surface glass-lift overflow-hidden rounded-[1.75rem]">
               <div className="flex flex-col gap-4 border-b border-line/60 px-4 sm:px-6 py-6 md:flex-row md:items-end md:justify-between md:px-8">
                 <div>
-                  <p className="eyebrow text-accent-dark">{t("eventsPage.calendarEyebrow", "Parish calendar")}</p>
-                  <h2 className="font-editorial mt-3 text-[clamp(2rem,3.5vw,3rem)] font-medium leading-none text-ink">
+<h2 className="font-editorial mt-3 text-[clamp(2rem,3.5vw,3rem)] font-medium leading-none text-ink">
                     {t("eventsPage.calendarTitle", "Parish calendar")}
                   </h2>
                   <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">

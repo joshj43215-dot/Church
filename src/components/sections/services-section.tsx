@@ -29,11 +29,7 @@ export function ServicesSection({
         <div className="grid items-start gap-10 sm:gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <Reveal>
-              <p className="eyebrow flex items-center gap-3 text-accent-dark">
-                <span className="h-px w-8 bg-accent" />
-                <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
-              </p>
-              <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
+<h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
                 <EditableText path={`${sectionPath}.data.title`} value={data.title} />
               </h2>
               <EditableText

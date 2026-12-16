@@ -138,8 +138,7 @@ export function ResourcesPageContent() {
 
                     {isOpen ? (
                       <div className="mt-8 border-t border-line pt-7">
-                        <p className="eyebrow text-muted">Contents</p>
-                        <div className="mt-5 space-y-4">
+<div className="mt-5 space-y-4">
                           {item.body.map((line, lineIndex) => {
                             const urlMatch = line.match(/https?:\/\/[^\s]+/);
                             const href = urlMatch?.[0] || (lineIndex === 0 ? item.href : undefined);

@@ -32,8 +32,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
     <div className={`parking-card liquid-glass-surface glass-lift overflow-hidden rounded-[1.5rem] ${className}`}>
       <div className="flex items-center justify-between gap-4 border-b border-line/60 px-5 py-4">
         <div>
-          <p className="eyebrow text-accent-dark">{t("visit.parkingVisual", "Parking guide")}</p>
-          <p className="mt-2 font-serif text-[1.35rem] leading-tight text-ink sm:text-[1.7rem] sm:leading-none">
+<p className="mt-2 font-serif text-[1.35rem] leading-tight text-ink sm:text-[1.7rem] sm:leading-none">
             {t("visit.parkingTitle", "Easy parking, short walk")}
           </p>
         </div>

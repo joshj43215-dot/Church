@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Clock3 } from "lucide-react";
 import { useSiteContent } from "@/content";
 import { useLanguage, type Language } from "@/lib/i18n";
 import { romanizeMalayalam } from "@/lib/localize-content";
@@ -11,7 +10,7 @@ const DAY_INDEX: Record<string, number> = {
   monday: 1, mon: 1, "തിങ്കൾ": 1, "തിങ്കള്‍": 1,
   tuesday: 2, tue: 2, "ചൊവ്വ": 2,
   wednesday: 3, wed: 3, "ബുധൻ": 3, "ബുധന്‍": 3,
-  thursday: 4, thu: 4, "വ്യാഴം": 4, "വ്യാഴazzo": 4,
+  thursday: 4, thu: 4, "വ്യാഴം": 4,
   friday: 5, fri: 5, "വെള്ളി": 5,
   saturday: 6, sat: 6, "ശനി": 6,
 };
@@ -57,34 +56,14 @@ function pickNextService(services: ServiceLike[], now: Date) {
   return best;
 }
 
-function formatCountdown(target: Date, language: Language) {
-  const diff = target.getTime() - Date.now();
-
-  if (diff <= 0) {
-    if (language === "en") return "starting now";
-    const text = "ഇപ്പോൾ ആരംഭിക്കുന്നു";
-    return language === "ml" ? text : romanizeMalayalam(text);
-  }
-
-  const days = Math.floor(diff / 86_400_000);
-  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
-  const minutes = Math.floor((diff % 3_600_000) / 60_000);
-  const seconds = Math.floor((diff % 60_000) / 1_000);
-
-  if (language === "en") {
-    if (days > 0) return `in ${days}d ${hours}h ${minutes}m ${seconds}s`;
-    if (hours > 0) return `in ${hours}h ${minutes}m ${seconds}s`;
-    return `in ${minutes}m ${seconds}s`;
-  }
-
-  const duration =
-    days > 0
-      ? `${days} ദിവസം ${hours} മണിക്കൂർ ${minutes} മിനിറ്റ് ${seconds} സെക്കൻഡ്`
-      : hours > 0
-        ? `${hours} മണിക്കൂർ ${minutes} മിനിറ്റ് ${seconds} സെക്കൻഡ്`
-        : `${minutes} മിനിറ്റ് ${seconds} സെക്കൻഡ്`;
-  const text = `${duration} കഴിഞ്ഞ്`;
-  return language === "ml" ? text : romanizeMalayalam(text);
+function countdownParts(target: Date) {
+  const diff = Math.max(0, target.getTime() - Date.now());
+  return {
+    days: Math.floor(diff / 86_400_000),
+    hours: Math.floor((diff % 86_400_000) / 3_600_000),
+    minutes: Math.floor((diff % 3_600_000) / 60_000),
+    seconds: Math.floor((diff % 60_000) / 1_000),
+  };
 }
 
 export function NextService({ className = "" }: { className?: string }) {
@@ -102,7 +81,6 @@ export function NextService({ className = "" }: { className?: string }) {
   }, [content.sections]);
 
   const [now, setNow] = useState<Date | null>(null);
-
   useEffect(() => {
     const tick = () => setNow(new Date());
     tick();
@@ -111,36 +89,40 @@ export function NextService({ className = "" }: { className?: string }) {
   }, []);
 
   const next = useMemo(() => (now ? pickNextService(services, now) : null), [services, now]);
-
   const fallback = services.find((s) => parseDayIndex(s.day) === 0) ?? services[0];
   const labelDay = next?.service.day ?? fallback?.day ?? t("next.sunday", "Sunday");
   const labelTime = next?.service.time ?? fallback?.time ?? "11:00 am";
-  const countdown = next ? formatCountdown(next.target, language) : "";
+  const parts = next ? countdownParts(next.target) : null;
+  const startingText = language === "ml" ? "ഇപ്പോൾ ആരംഭിക്കുന്നു" : "starting now";
+  const isNow = parts && parts.days === 0 && parts.hours === 0 && parts.minutes === 0 && parts.seconds === 0;
 
   return (
-    <div
-      className={`liquid-glass-dark inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1.5 rounded-2xl px-4 py-2.5 text-white sm:rounded-full ${className}`}
-    >
-      <span className="inline-flex items-center gap-2">
-        <Clock3 className="h-4 w-4 text-gold" strokeWidth={1.6} />
-        <span className="font-display text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white/75">
-          {t("next.label", "Next Qurbana")}
-        </span>
-      </span>
-      <span className="hidden h-3 w-px bg-white/20 sm:block" />
-      <span className="text-sm font-medium text-white/90">{labelDay} · {labelTime}</span>
-      {countdown ? (
-        <>
-          <span className="hidden h-3 w-px bg-white/20 sm:block" />
-          <span className="inline-flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-accent" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
-            </span>
-            <span className="text-sm font-medium tabular-nums text-gold">{countdown}</span>
-          </span>
-        </>
-      ) : null}
+    <div className={`w-full max-w-[760px] border border-white/25 bg-[#18202C]/55 text-white backdrop-blur-[2px] ${className}`}>
+      <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-white/15 px-4 py-3 sm:px-5">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/65">{t("next.label", "Next Qurbana")}</p>
+          <p className="mt-2 text-lg font-semibold tracking-[-0.01em] text-white sm:text-xl">{labelDay} · {labelTime}</p>
+        </div>
+        <div className="flex items-center gap-2 text-sm text-[#D7C28A]">
+          <span className="inline-block h-2 w-2 rounded-[2px] bg-[#D7C28A]" />
+          <span>{isNow ? startingText : "Live"}</span>
+        </div>
+      </div>
+      <div className="grid grid-cols-4 divide-x divide-white/15">
+        {[
+          { label: "Days", value: parts?.days ?? 0 },
+          { label: "Hours", value: parts?.hours ?? 0 },
+          { label: "Min", value: parts?.minutes ?? 0 },
+          { label: "Sec", value: parts?.seconds ?? 0 },
+        ].map((item) => (
+          <div key={item.label} className="px-3 py-4 text-center sm:px-4 sm:py-5">
+            <div className="font-mono text-[clamp(1.6rem,5vw,3rem)] font-medium leading-none tabular-nums text-white">
+              {String(item.value).padStart(2, "0")}
+            </div>
+            <div className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60 sm:text-[11px]">{item.label}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

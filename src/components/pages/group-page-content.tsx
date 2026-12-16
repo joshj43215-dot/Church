@@ -91,8 +91,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
               {group.coordinator ? (
                 <Reveal>
                   <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white">
-                    <p className="eyebrow text-accent-dark">{group.coordinatorLabel}</p>
-                    <h2 className="mt-4 font-serif text-[2rem] leading-none">
+<h2 className="mt-4 font-serif text-[2rem] leading-none">
                       {group.coordinator}
                     </h2>
                   </article>
@@ -102,8 +101,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
               {group.roles.length > 0 ? (
                 <Reveal>
                   <article className="liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-8">
-                    <p className="eyebrow text-accent-dark">Office bearers</p>
-                    <ul className="mt-5 space-y-3">
+<ul className="mt-5 space-y-3">
                       {group.roles.map((role) => (
                         <li
                           key={role.id}
@@ -123,8 +121,7 @@ export function GroupPageContent({ slug }: { slug: string }) {
               {group.history ? (
                 <Reveal>
                   <article className="liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-8">
-                    <p className="eyebrow text-accent-dark">Previous office bearers</p>
-                    <p className="mt-4 text-sm leading-7 text-muted">{group.history}</p>
+<p className="mt-4 text-sm leading-7 text-muted">{group.history}</p>
                   </article>
                 </Reveal>
               ) : null}

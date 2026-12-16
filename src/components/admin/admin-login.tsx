@@ -53,8 +53,7 @@ export function AdminLogin() {
           <p className="font-serif text-3xl tracking-tight">St. Benedict Mission</p>
 
           <div className="max-w-xl">
-            <p className="eyebrow text-accent">Site editor</p>
-            <h1 className="mt-6 font-serif text-[clamp(3rem,5vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em]">
+<h1 className="mt-6 font-serif text-[clamp(3rem,5vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em]">
               Shape every detail.
             </h1>
             <p className="mt-7 max-w-md text-base leading-8 text-white/65">

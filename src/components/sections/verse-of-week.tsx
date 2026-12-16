@@ -82,13 +82,7 @@ export function VerseOfWeek() {
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <Reveal className="mx-auto max-w-3xl">
           <article className="liquid-glass-surface glass-lift rounded-[1.5rem] p-6 text-center sm:p-10">
-            <p className="eyebrow flex items-center justify-center gap-3 text-accent-dark">
-              <span className="h-px w-8 bg-accent" />
-              {t("verseWeek.eyebrow", "Verse of the week")}
-              <span className="h-px w-8 bg-accent" />
-            </p>
-
-            <span className="mx-auto mt-6 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-accent/20 via-gold/25 to-teal/20 text-accent-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+<span className="mx-auto mt-6 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-accent/20 via-gold/25 to-teal/20 text-accent-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
               <Quote className="h-5 w-5" strokeWidth={1.6} />
             </span>
 

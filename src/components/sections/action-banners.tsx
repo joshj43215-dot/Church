@@ -26,8 +26,7 @@ export function ActionBanners() {
             <div className="location-pattern absolute inset-0 opacity-40" />
             <div className="relative flex h-full flex-col">
               <FileText className="h-7 w-7 text-gold" strokeWidth={1.5} />
-              <p className="eyebrow mt-7 text-gold/80">{t("action.week", "This week")}</p>
-              <h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none">
+<h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none">
                 {t("action.newsletterTitle", "St. Benedict Voice")}
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-7 text-white/82">
@@ -47,8 +46,7 @@ export function ActionBanners() {
         <Reveal delay={120}>
           <div className="liquid-glass warm-card flex h-full flex-col rounded-[1.75rem] p-8 md:p-10">
             <HeartHandshake className="h-7 w-7 text-accent-dark" strokeWidth={1.5} />
-            <p className="eyebrow mt-7 text-accent-dark">{t("action.support", "Support the mission")}</p>
-            <h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none text-ink">
+<h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none text-ink">
               {t("action.supportTitle", "Gift Aid & standing orders")}
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-7 text-muted">

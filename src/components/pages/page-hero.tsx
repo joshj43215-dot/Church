@@ -36,15 +36,7 @@ export function PageHero({
         <Breadcrumbs />
         <Reveal className="max-w-5xl">
           <div className="liquid-glass-dark rounded-[1.5rem] p-5 sm:rounded-[2.25rem] sm:p-7 md:p-10">
-          <p className="eyebrow flex items-center gap-3 text-gold">
-            <span className="h-px w-6 shrink-0 bg-gold sm:w-8" />
-            {language === "en" ? (
-              <EditableText path={eyebrowPath} value={eyebrow} />
-            ) : (
-              localizedEyebrow
-            )}
-          </p>
-          <h1 className="font-editorial mt-6 text-[clamp(2.1rem,9vw,6rem)] font-medium leading-[1.02] tracking-[-0.02em] sm:mt-8 sm:leading-[0.95]">
+<h1 className="font-editorial mt-6 text-[clamp(2.1rem,9vw,6rem)] font-medium leading-[1.02] tracking-[-0.02em] sm:mt-8 sm:leading-[0.95]">
             {language === "en" ? (
               <EditableText path={titlePath} value={title} />
             ) : (

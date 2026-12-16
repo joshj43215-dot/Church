@@ -44,11 +44,7 @@ export function MinistryTiles() {
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <Reveal>
-            <p className="eyebrow flex items-center gap-3 text-accent-dark">
-              <span className="h-px w-8 bg-accent" />
-              {t("ministries.eyebrow", "Church groups")}
-            </p>
-            <h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
+<h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
               {t("ministries.title", "Groups at St. Benedict")}
             </h2>
           </Reveal>

@@ -65,8 +65,7 @@ export function QuickAccessPageContent() {
                       <span className="grid h-10 w-10 place-items-center rounded-full bg-accent/10 text-accent-dark">
                         <Icon className="h-5 w-5" strokeWidth={1.7} />
                       </span>
-                      <p className="eyebrow text-accent-dark">{card.label}</p>
-                    </div>
+</div>
                     <p className="mt-4 font-serif text-[1.6rem] leading-tight text-ink">{card.title}</p>
                     <p className="mt-2 text-sm leading-7 text-muted sm:text-[15px]">{card.body}</p>
                     {"link" in card && card.link ? (
@@ -88,8 +87,7 @@ export function QuickAccessPageContent() {
           <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
             <Reveal delay={120}>
               <div className="h-full rounded-[1.25rem] border border-line bg-white/70 p-5 shadow-sm backdrop-blur-sm">
-                <p className="eyebrow text-accent-dark">{t("quick.contactLabel", "Contact")}</p>
-                <div className="mt-4 space-y-3">
+<div className="mt-4 space-y-3">
                   <a href={`tel:${phone.replace(/\s+/g, "")}`} className="flex items-center gap-3 text-[15px] text-ink hover:text-accent-dark">
                     <Phone className="h-4 w-4 text-accent-dark" />
                     <span>{phone}</span>
@@ -101,8 +99,7 @@ export function QuickAccessPageContent() {
                 </div>
 
                 <div className="mt-6 border-t border-line pt-5">
-                  <p className="eyebrow text-accent-dark">{t("quick.linksLabel", "Useful links")}</p>
-                  <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:text-[15px]">
+<div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:text-[15px]">
                     <a href="/newsletter" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.newsletter", "Newsletter")}</a>
                     <a href="/events" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.events", "Events")}</a>
                     <a href="/resources" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.resources", "Resources & forms")}</a>

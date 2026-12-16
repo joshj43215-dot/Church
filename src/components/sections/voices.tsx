@@ -33,11 +33,7 @@ export function Voices() {
 
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <Reveal>
-          <p className="eyebrow flex items-center gap-3 text-accent-dark">
-            <span className="h-px w-8 bg-accent" />
-            {t("voices.eyebrow", "Words we carry")}
-          </p>
-          <h2 className="font-editorial mt-5 max-w-2xl text-[clamp(2rem,6vw,4.2rem)] font-medium leading-[0.98] tracking-[-0.02em]">
+<h2 className="font-editorial mt-5 max-w-2xl text-[clamp(2rem,6vw,4.2rem)] font-medium leading-[0.98] tracking-[-0.02em]">
             {t("voices.title", "Voices that shape us.")}
           </h2>
         </Reveal>

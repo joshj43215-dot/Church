@@ -50,17 +50,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            {language === "en" ? (
-              <EditableText
-                as="p"
-                path="site.exploreLabel"
-                value={content.site.exploreLabel}
-                className="eyebrow text-white/70"
-              />
-            ) : (
-              <p className="eyebrow text-white/70">{t("footer.explore", "Explore")}</p>
-            )}
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-2 space-y-3">
               {content.site.navigation.map((item, index) => (
                 <li key={item.href}>
                   <a
@@ -79,17 +69,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            {language === "en" ? (
-              <EditableText
-                as="p"
-                path="site.connectLabel"
-                value={content.site.connectLabel}
-                className="eyebrow text-white/70"
-              />
-            ) : (
-              <p className="eyebrow text-white/70">{t("footer.connect", "Connect")}</p>
-            )}
-            <div className="mt-6 space-y-4 text-sm text-white/70">
+            <div className="mt-2 space-y-4 text-sm text-white/70">
               <p className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.6} />
                 <EditableText path="site.location" value={content.site.location} />
