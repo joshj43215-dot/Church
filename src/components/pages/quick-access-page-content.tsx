@@ -115,8 +115,8 @@ export function QuickAccessPageContent() {
             <Reveal delay={160}>
               <div className="overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-sm">
                 <iframe
-                  title="Map: St. Benedict Mission and nearby car park"
-                  src="https://maps.google.com/maps?q=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203BB&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  title="Map: Mosque car park (What3Words: ///filed.exists.brings)"
+                  src="https://maps.google.com/maps?q=%2F%2F%2Ffiled.exists.brings+(Mosque+car+park)&t=&z=17&ie=UTF8&iwloc=&output=embed"
                   className="block h-[260px] w-full border-0 sm:h-[320px]"
                   loading="lazy"
                   allowFullScreen

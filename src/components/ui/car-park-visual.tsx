@@ -46,7 +46,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
           <>
             <div className="overflow-hidden rounded-[1rem] border border-line/60">
               <iframe
-                title="Map: St. Benedict Mission, 141 Parkfield Road, Birmingham B8 3BB"
+                title="Map: Mosque car park (What3Words: ///filed.exists.brings)"
                 src={EMBED_URL}
                 className="block h-[320px] w-full"
                 loading="lazy"
