@@ -232,7 +232,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
     ) : null;
 
   return (
-    <main className="fixed inset-0 z-[1000] flex flex-col bg-[#eef0ec] text-ink">
+    <main className="fixed inset-0 z-[1000] flex flex-col bg-[#F3F1EC] text-ink">
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-line bg-white px-4">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
@@ -240,8 +240,8 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
               <Layers3 className="h-4 w-4" strokeWidth={1.7} />
             </span>
             <div>
-              <p className="text-sm font-semibold leading-none">Site editor</p>
-              <p className="mt-1 text-[0.72rem] uppercase tracking-[0.16em] text-muted">Fluid mode</p>
+              <p className="text-sm font-semibold leading-none">St. Benedict Mission</p>
+              <p className="mt-1 text-[0.72rem] text-muted">Website editor</p>
             </div>
           </div>
 
@@ -381,7 +381,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
             />
           </div>
 
-          <div className="mt-auto rounded-xl bg-cream p-3">
+          <div className="mt-auto border border-line bg-cream p-3">
             <p className="text-[0.74rem] leading-5 text-muted">
               Click any text, image, or button on the canvas to edit it.
             </p>
@@ -398,8 +398,8 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
               <div
                 className={
                   device === "mobile"
-                    ? "mx-auto w-[390px] overflow-hidden rounded-[2.5rem] border-[10px] border-[#1c2721] bg-paper shadow-[0_30px_90px_rgba(18,36,27,0.35)]"
-                    : "mx-auto w-full max-w-[1440px] overflow-hidden bg-paper shadow-[0_20px_70px_rgba(18,36,27,0.18)]"
+                    ? "mx-auto w-[390px] overflow-hidden rounded-[28px] border-[10px] border-[#18202C] bg-paper shadow-[0_30px_90px_rgba(24,32,44,0.25)]"
+                    : "mx-auto w-full max-w-[1440px] overflow-hidden border border-line bg-paper shadow-[0_20px_70px_rgba(24,32,44,0.12)]"
                 }
               >
                 <SiteHeader />
