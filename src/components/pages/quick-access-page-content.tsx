@@ -25,6 +25,7 @@ export function QuickAccessPageContent() {
       label: t("quick.massTimes", "Mass times"),
       title: t("quick.massTimesTitle", "Sunday Mass"),
       body: t("quick.massTimesBody", "Sunday 11:00 AM — Malayalam Holy Qurbana. Please check the newsletter for feast-day changes."),
+      link: { href: "/newsletter", label: t("quick.newsletter", "Newsletter") },
     },
     {
       icon: MapPin,
