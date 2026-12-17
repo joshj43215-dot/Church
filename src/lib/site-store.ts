@@ -168,7 +168,11 @@ export function writeSiteContent(content: SiteContent): Promise<"supabase" | "lo
       }
     }
 
-    await writeLocalSiteContent(content);
+    try {
+      await writeLocalSiteContent(content);
+    } catch {
+      // Read-only environments (e.g. Vercel) cannot persist local file writes.
+    }
     return "local" as const;
   });
 

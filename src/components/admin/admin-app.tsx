@@ -96,9 +96,33 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
     }));
   }, []);
 
+  const saveBackup = useCallback((nextContent: SiteContent) => {
+    try {
+      const key = "sbm_content_backups";
+      const raw = window.localStorage.getItem(key);
+      const list = raw ? (JSON.parse(raw) as Array<{ ts: string; content: SiteContent }>) : [];
+      list.unshift({ ts: new Date().toISOString(), content: nextContent });
+      window.localStorage.setItem(key, JSON.stringify(list.slice(0, 10)));
+    } catch {
+      // ignore backup errors
+    }
+  }, []);
+
+  const downloadBackup = useCallback((nextContent: SiteContent = content) => {
+    saveBackup(nextContent);
+    const blob = new Blob([JSON.stringify(nextContent, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `site-content-backup-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [content, saveBackup]);
+
   const saveContent = useCallback(
     async (nextContent: SiteContent = content) => {
       setSaveState("saving");
+      saveBackup(nextContent);
 
       try {
         const apiKey = window.sessionStorage.getItem("gemini_api_key") ?? undefined;
@@ -115,13 +139,14 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
 
         setContent(syncedContent);
         setSavedContent(syncedContent);
+        saveBackup(syncedContent);
         setSaveState("saved");
         window.setTimeout(() => setSaveState("idle"), 2400);
       } catch {
         setSaveState("error");
       }
     },
-    [content],
+    [content, saveBackup],
   );
 
   const applyOperationsToContent = useCallback((operations: ContentOperation[]) => {
@@ -269,6 +294,16 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
           >
             <Pencil className="h-3.5 w-3.5" />
             {mode === "edit" ? "Editing" : "Edit"}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => downloadBackup()}
+            className="hidden items-center gap-2 rounded-lg border border-line px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-ink/30 hover:text-ink md:inline-flex"
+            title="Download a backup JSON copy"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Backup
           </button>
 
           <button

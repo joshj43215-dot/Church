@@ -1302,3 +1302,12 @@ a { text-underline-offset: 3px; }
 @media (max-width: 767px) {
   h1 { text-wrap: balance; }
 }
+
+/* Dark mode readability fixes */
+html.dark .bg-white { background-color: #1f2937 !important; }
+html.dark .bg-paper { background-color: #18202C !important; }
+html.dark .bg-cream { background-color: #1a2432 !important; }
+html.dark .text-ink { color: #f5f1e8 !important; }
+html.dark .text-muted { color: #d6d0c6 !important; }
+html.dark .border-line { border-color: rgba(255,255,255,0.14) !important; }
+html.dark .warm-card, html.dark .liquid-glass-surface { color: #f5f1e8; }
