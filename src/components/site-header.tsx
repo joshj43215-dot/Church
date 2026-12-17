@@ -137,12 +137,12 @@ export function SiteHeader() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-[70] px-2.5 py-2.5 transition-transform duration-300 ease-out will-change-transform sm:px-3 sm:py-3 md:px-6 lg:py-4 xl:py-5 ${
+        className={`fixed inset-x-0 top-0 z-[70] px-2.5 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] transition-transform duration-300 ease-out will-change-transform sm:px-3 sm:pb-3 sm:pt-[max(0.75rem,env(safe-area-inset-top))] md:px-6 lg:pb-4 lg:pt-[max(1rem,env(safe-area-inset-top))] xl:pb-5 ${
           barHidden ? "-translate-y-[110%]" : "translate-y-0"
         }`}
       >
         <div
-          className={`mx-auto max-w-[1440px] rounded-[6px] transition-all duration-500 lg:max-w-[1600px] lg:rounded-[2.75rem] 2xl:max-w-[1760px] 2xl:rounded-[3rem] ${
+          className={`mx-auto max-w-[1440px] rounded-[6px] transition-all duration-500 lg:max-w-[1600px] lg:rounded-[6px] 2xl:max-w-[1760px] 2xl:rounded-[6px] ${
             scrolled
               ? "liquid-glass shadow-[0_16px_44px_rgba(2, 40, 22, 0.45)]"
               : onHome
@@ -150,10 +150,10 @@ export function SiteHeader() {
                 : "liquid-glass shadow-[0_8px_24px_rgba(24,32,44,0.08)]"
           }`}
         >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-1.5 sm:px-5 sm:py-2 md:px-8 lg:max-w-[1600px] lg:py-3 xl:px-6 xl:py-4 laptop:gap-4 2xl:max-w-[1760px] 2xl:py-5">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-3 py-2 sm:px-5 sm:py-2 md:px-8 lg:max-w-[1600px] lg:py-3 xl:px-6 xl:py-4 laptop:gap-4 2xl:max-w-[1760px] 2xl:py-5">
           <Link
             href="/"
-            className={`group -my-2 flex shrink-0 items-baseline gap-[0.22em] px-1 py-2 transition-colors duration-300 ${
+            className={`group -my-2 flex min-w-0 shrink items-baseline gap-[0.22em] px-1 py-2 transition-colors duration-300 ${
               useLightHero ? "text-white" : "text-ink"
             }`}
           >
@@ -161,13 +161,13 @@ export function SiteHeader() {
               as="span"
               path="site.shortName"
               value={content.site.shortName}
-              className={`font-serif leading-tight tracking-[-0.01em] ${language === "ml" ? "text-[0.8rem]" : "text-[1.02rem]"} min-[480px]:text-[1.3rem] sm:text-[clamp(1.7rem,2vw,2.1rem)]`}
+              className={`truncate font-serif leading-tight tracking-[-0.01em] ${language === "ml" ? "text-[0.8rem]" : "text-[0.98rem]"} min-[480px]:text-[1.25rem] sm:text-[clamp(1.6rem,2vw,2.1rem)]`}
             />
             <EditableText
               as="span"
               path="site.brandSuffix"
               value={content.site.brandSuffix}
-              className={`font-serif leading-tight tracking-[-0.01em] ${language === "ml" ? "text-[0.8rem]" : "text-[1.02rem]"} min-[480px]:text-[1.3rem] sm:text-[clamp(1.7rem,2vw,2.1rem)]`}
+              className={`truncate font-serif leading-tight tracking-[-0.01em] ${language === "ml" ? "text-[0.8rem]" : "text-[0.98rem]"} min-[480px]:text-[1.25rem] sm:text-[clamp(1.6rem,2vw,2.1rem)]`}
             />
           </Link>
 
