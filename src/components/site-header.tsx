@@ -307,16 +307,7 @@ export function SiteHeader() {
                 ? "pointer-events-auto translate-y-0 opacity-100 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 : "pointer-events-none -translate-y-[110%] opacity-0 duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"
             }`}
-            style={{
-              "--paper": "#F7F4EE",
-              "--ink": "#18202C",
-              "--muted": "#4B525C",
-              "--line": "#D8D1C5",
-              "--accent": "#6E262C",
-              "--accent-dark": "#6E262C",
-              "--forest": "#18202C",
-              "--cream": "#EDE8DE",
-            } as CSSProperties}
+            style={{} as CSSProperties}
           >
           <nav className="mt-5 flex flex-col sm:mt-8" aria-label="Mobile navigation">
             {content.site.navigation.map((item, index) => (

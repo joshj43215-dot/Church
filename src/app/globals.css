@@ -297,7 +297,7 @@ html[lang="ml"] .uppercase {
 .liquid-glass-surface {
   position: relative;
   overflow: hidden;
-  background: #EDE8DE !important;
+  background: var(--cream) !important;
   border: 1px solid var(--line);
   box-shadow: var(--glass-shadow);
   color: var(--ink);
