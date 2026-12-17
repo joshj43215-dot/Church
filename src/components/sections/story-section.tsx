@@ -93,7 +93,7 @@ export function StorySection({
                   <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-cream">
                     <Image
                       quality={100}
-                      src={(value as any).image?.src || "/images/gallery/2026-birmingham-1.jpg"}
+                      src={(value as any).image?.src || "/images/synced/20260628_124212.jpg"}
                       alt={(value as any).image?.alt || value.title}
                       fill
                       sizes="(max-width: 640px) 100vw, 33vw"

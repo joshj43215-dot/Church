@@ -40,7 +40,7 @@ export function AdminLogin() {
     <main className="grid min-h-screen bg-cream lg:grid-cols-[1.05fr_0.95fr]">
       <section className="relative hidden overflow-hidden bg-forest lg:block">
         <Image quality={100}
-          src="/images/hero-church.jpg"
+          src="/images/synced/20260628_123824.jpg"
           alt="Church building"
           fill
           priority

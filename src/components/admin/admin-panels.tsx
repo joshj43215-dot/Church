@@ -321,7 +321,7 @@ export function SectionPanel({
           <FieldLabel>Background image</FieldLabel>
           <TextInput
             value={section.styles.backgroundImageSrc}
-            placeholder="/images/hero-church.jpg"
+            placeholder="/images/synced/20260628_123824.jpg"
             onChange={(value) => onUpdatePath(`${base}.styles.backgroundImageSrc`, value)}
           />
           <p className="mt-2 text-xs leading-5 text-muted">
