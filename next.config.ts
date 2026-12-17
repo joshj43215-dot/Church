@@ -4,9 +4,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   images: {
-    // Serve originals directly: the on-server optimizer queues every image
-    // through this Mac and the tunnel, which made photos trickle in slowly.
-    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     qualities: [75, 90, 100],
     remotePatterns: [

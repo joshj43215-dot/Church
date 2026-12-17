@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin", "/api/", "/emulator"],
     },
-    sitemap: "https://stbenedictmission.org/sitemap.xml",
+    sitemap: "https://st-benedict-mission.vercel.app/sitemap.xml",
   };
 }
