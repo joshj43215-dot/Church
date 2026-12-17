@@ -57,8 +57,17 @@ export function StorySection({
           </Reveal>
         </div>
 
-        <div className="mt-10 sm:mt-14 lg:mt-16">
-          <div className="max-w-4xl">
+        <div className="relative mt-10 sm:mt-14 lg:mt-16">
+          <div className="pointer-events-none absolute inset-x-0 top-0 -z-0 hidden overflow-hidden md:block" aria-hidden="true">
+            <svg viewBox="0 0 1200 260" className="h-[220px] w-full max-w-5xl opacity-[0.18]" preserveAspectRatio="none">
+              <path d="M40 210 C 180 80, 260 250, 420 150 S 700 40, 860 130 S 1040 220, 1160 70" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="40" cy="210" r="5" fill="var(--accent)" />
+              <circle cx="1160" cy="70" r="5" fill="var(--accent)" />
+              <text x="52" y="236" fontSize="18" fill="var(--muted)" fontFamily="var(--font-manrope), sans-serif">Kerala</text>
+              <text x="1115" y="54" fontSize="18" fill="var(--muted)" fontFamily="var(--font-manrope), sans-serif">UK</text>
+            </svg>
+          </div>
+          <div className="relative z-10 max-w-4xl">
             {data.body.map((paragraph, index) => (
               <Reveal key={`${index}-${paragraph.slice(0, 20)}`} delay={index * 60}>
                 <EditableText
