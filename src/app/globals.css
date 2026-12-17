@@ -171,8 +171,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 html.dark body {
-  background: #F7F4EE;
-  color: #dfece6;
+  background: #18202C;
+  color: #F7F4EE;
 }
 
 
@@ -1303,3 +1303,28 @@ a { text-underline-offset: 3px; }
 @media (max-width: 767px) {
   h1 { text-wrap: balance; }
 }
+
+/* Dark mode readability fixes */
+html.dark .bg-white { background-color: #1E2732 !important; }
+html.dark .bg-paper { background-color: #18202C !important; }
+html.dark .bg-cream { background-color: #1E2732 !important; }
+html.dark .text-ink { color: #F7F4EE !important; }
+html.dark .text-muted { color: #C9C4BA !important; }
+html.dark .border-line { border-color: #3A4350 !important; }
+html.dark .bg-line { background-color: #3A4350 !important; }
+html.dark .shadow-\[0_20px_70px_rgba\(18\,36\,27\,0\.18\)\] { box-shadow: 0 20px 70px rgba(0,0,0,0.35) !important; }
+html.dark .mobile-drawer-glass { background: rgba(24,32,44,0.96) !important; color: #F7F4EE; }
+html.dark .glass-input { background: #232D39; color: #F7F4EE; border-color: #3A4350; }
+html.dark .site-footer, html.dark footer { color: #F7F4EE; }
+html.dark .nav-link { color: inherit; }
+html.dark .hero-overlay { background: linear-gradient(180deg, rgba(10,14,18,0.35) 0%, rgba(10,14,18,0.55) 45%, rgba(10,14,18,0.78) 100%); }
+html.dark .page-hero-overlay { background: linear-gradient(180deg, rgba(10,14,18,0.35) 0%, rgba(10,14,18,0.7) 100%); }
+
+html.dark [class*="bg-[#F7F4EE]"] { background-color: #18202C !important; }
+html.dark [class*="bg-[#EDE8DE]"] { background-color: #1E2732 !important; }
+html.dark [class*="text-[#18202C]"] { color: #F7F4EE !important; }
+html.dark [class*="border-[#D8D1C5]"] { border-color: #3A4350 !important; }
+html.dark .glass-card, html.dark .liquid-glass, html.dark .liquid-glass-surface { background: #1E2732 !important; color: #F7F4EE; border-color: #3A4350 !important; }
+html.dark .site-button { border-color: currentColor; }
+html.dark input, html.dark textarea, html.dark select { background-color: #232D39; color: #F7F4EE; border-color: #3A4350; }
+html.dark input::placeholder, html.dark textarea::placeholder { color: #AEB7C2; }
