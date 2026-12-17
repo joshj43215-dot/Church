@@ -43,7 +43,7 @@ export function SiteHeader() {
   };
 
   const onHome = pathname === "/";
-  const useLightHero = onHome && !scrolled;
+  const useLightHero = false;
 
   useEffect(() => {
     const onScroll = () => {
@@ -185,11 +185,7 @@ export function SiteHeader() {
                   } ${
                     active ? "is-active" : ""
                   } ${
-                    useLightHero
-                      ? active
-                        ? "text-gold"
-                        : "text-white/92 hover:text-white"
-                      : active
+                    active
                         ? "text-accent"
                         : "text-ink/80 hover:text-ink"
                   }`}
@@ -279,11 +275,7 @@ export function SiteHeader() {
               aria-controls="mobile-navigation"
               aria-expanded={open}
               onClick={() => { setBarHidden(false); setOpen((v) => !v); }}
-              className={`relative z-10 grid h-11 w-11 touch-manipulation place-items-center rounded-full border transition-colors duration-300 lg:h-12 lg:w-12 xl:hidden ${
-                useLightHero
-                  ? "border-[#9E7B3E]/50 text-white hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
-                  : "border-line text-ink hover:bg-forest hover:text-white"
-              }`}
+              className="relative z-10 grid h-11 w-11 touch-manipulation place-items-center rounded-full border border-line bg-white/80 text-ink transition-colors duration-300 hover:bg-forest hover:text-white lg:h-12 lg:w-12 xl:hidden"
             >
               {open ? <X className="h-5 w-5" strokeWidth={1.7} /> : <Menu className="h-5 w-5" strokeWidth={1.7} />}
             </button>
