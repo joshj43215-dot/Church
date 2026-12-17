@@ -117,7 +117,7 @@ export function BlockToolbar() {
 
   return (
     <div
-      className="editor-toolbar fixed z-[1400] flex items-center gap-1 rounded-xl border border-white/10 bg-[#14231b] p-1.5 text-white"
+      className="editor-toolbar fixed z-[1400] flex items-center gap-1 rounded-[6px] border border-white/10 bg-[#18202C] p-1.5 text-white"
       style={{ top: position.top, left: position.left }}
       onMouseDown={(event) => event.preventDefault()}
     >
