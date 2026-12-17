@@ -27,7 +27,7 @@ export function EventsPageContent() {
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
             <div className="mb-8 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-              <article className="warm-card flex flex-col rounded-2xl p-8 md:p-10">
+              <article className="warm-card flex flex-col rounded-[6px] p-8 md:p-10">
 <h2 className="font-editorial mt-4 text-[clamp(2.2rem,3.6vw,3rem)] font-medium leading-none text-ink">
                   {t("eventsPage.qurbana", "Malayalam Qurbana")}
                 </h2>
@@ -42,7 +42,7 @@ export function EventsPageContent() {
                   ].map(({ icon: ChipIcon, label }) => (
                     <span
                       key={label}
-                      className="inline-flex items-center gap-2 glass-chip rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
+                      className="inline-flex items-center gap-2 glass-chip rounded-[4px] px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
                     >
                       <ChipIcon className="h-3.5 w-3.5 text-accent-dark" strokeWidth={1.7} />
                       {label}
@@ -53,7 +53,7 @@ export function EventsPageContent() {
                   <a
                     href="/st-benedict-qurbana.ics"
                     download
-                    className="group inline-flex items-center gap-2 rounded-full bg-forest px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+                    className="group inline-flex items-center gap-2 rounded-[4px] bg-forest px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
                   >
                     {t("eventsPage.addCalendar", "Add to calendar")}
                     <ArrowUpRight
@@ -63,14 +63,14 @@ export function EventsPageContent() {
                   </a>
                   <Link
                     href="/#visit"
-                    className="inline-flex items-center gap-2 rounded-full border border-line px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
+                    className="inline-flex items-center gap-2 rounded-[4px] border border-line px-4 sm:px-6 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
                   >
                     {t("eventsPage.planVisit", "Plan your visit")}
                   </Link>
                 </div>
               </article>
 
-              <article className="liquid-glass-dark relative overflow-hidden rounded-2xl p-8 text-white md:p-10">
+              <article className="liquid-glass-dark relative overflow-hidden rounded-[6px] p-8 text-white md:p-10">
                 <div className="location-pattern absolute inset-0 opacity-30" />
                 <div className="relative flex h-full flex-col">
 <h3 className="font-editorial mt-4 text-[clamp(1.9rem,3vw,2.5rem)] font-medium leading-none">
@@ -95,7 +95,7 @@ export function EventsPageContent() {
           </Reveal>
 
           <Reveal delay={80}>
-            <article className="liquid-glass-surface glass-lift overflow-hidden rounded-2xl">
+            <article className="liquid-glass-surface glass-lift overflow-hidden rounded-[6px]">
               <div className="flex flex-col gap-4 border-b border-line/60 px-4 sm:px-6 py-6 md:flex-row md:items-end md:justify-between md:px-8">
                 <div>
 <h2 className="font-editorial mt-3 text-[clamp(2rem,3.5vw,3rem)] font-medium leading-none text-ink">
@@ -109,7 +109,7 @@ export function EventsPageContent() {
                   href={data.calendarHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-line px-5 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
+                  className="group inline-flex shrink-0 items-center gap-2 rounded-[4px] border border-line px-5 py-3 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
                 >
                   {t("eventsPage.openCalendar", data.calendarLabel)}
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.7} />
@@ -119,7 +119,7 @@ export function EventsPageContent() {
                 <iframe
                   title="St. Benedict Mission parish calendar"
                   src="https://calendar.google.com/calendar/embed?src=josh.j43215%40gmail.com&ctz=Europe%2FLondon&showTitle=0&showPrint=0&showTabs=1&showCalendars=0"
-                  className="h-[560px] w-full rounded-full border-0 md:h-[720px]"
+                  className="h-[560px] w-full rounded-[4px] border-0 md:h-[720px]"
                   style={{ border: 0 }}
                   loading="lazy"
                   scrolling="no"

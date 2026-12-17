@@ -35,7 +35,7 @@ export function PageHero({
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <Breadcrumbs />
         <Reveal className="max-w-5xl">
-          <div className="liquid-glass-dark rounded-2xl p-5 sm:rounded-[2.25rem] sm:p-7 md:p-10">
+          <div className="liquid-glass-dark rounded-[6px] p-5 sm:rounded-[2.25rem] sm:p-7 md:p-10">
 <h1 className="font-editorial mt-6 text-[clamp(2.1rem,9vw,6rem)] font-medium leading-[1.02] tracking-[-0.02em] sm:mt-8 sm:leading-[0.95]">
             {language === "en" ? (
               <EditableText path={titlePath} value={title} />

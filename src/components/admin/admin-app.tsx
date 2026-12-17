@@ -184,7 +184,7 @@ export function AdminApp({ initialContent }: { initialContent: SiteContent }) {
       time: "10:00 AM",
       description: "Add a short description for this event.",
       learnMoreLabel: "Learn more",
-      image: { src: "/images/synced/555221a6-ad30-461f-9513-96ab08f2935a.JPG", alt: "Community event" },
+      image: { src: "/images/community.jpg", alt: "Community event" },
     };
 
     setContent((current) => {

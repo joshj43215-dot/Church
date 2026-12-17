@@ -97,14 +97,14 @@ export function NextService({ className = "" }: { className?: string }) {
   const isNow = parts && parts.days === 0 && parts.hours === 0 && parts.minutes === 0 && parts.seconds === 0;
 
   return (
-    <div className={`w-full max-w-[760px] overflow-hidden rounded-[28px] border border-white/25 bg-[#18202C]/55 text-white backdrop-blur-[2px] sm:rounded-[999px] ${className}`}>
-      <div className="grid grid-cols-1 items-start gap-2 border-b border-white/15 px-5 py-3 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-4 sm:px-8">
-        <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65 sm:text-[11px] sm:tracking-[0.22em]">{t("next.label", "Next Qurbana")}</p>
-          <p className="mt-1.5 text-base font-semibold leading-snug tracking-[-0.01em] text-white sm:mt-2 sm:text-xl">{labelDay} · {labelTime}</p>
+    <div className={`w-full max-w-[760px] overflow-hidden rounded-[999px] border border-white/25 bg-[#18202C]/55 text-white backdrop-blur-[2px] ${className}`}>
+      <div className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-white/15 px-6 py-3 sm:px-8">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/65">{t("next.label", "Next Qurbana")}</p>
+          <p className="mt-2 text-lg font-semibold tracking-[-0.01em] text-white sm:text-xl">{labelDay} · {labelTime}</p>
         </div>
-        <div className="flex items-center gap-2 text-xs text-[#D7C28A] sm:text-sm">
-          <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#D7C28A]" />
+        <div className="flex items-center gap-2 text-sm text-[#D7C28A]">
+          <span className="inline-block h-2 w-2 rounded-[2px] bg-[#D7C28A]" />
           <span>{isNow ? startingText : "Live"}</span>
         </div>
       </div>
@@ -115,11 +115,11 @@ export function NextService({ className = "" }: { className?: string }) {
           { label: "Min", value: parts?.minutes ?? 0 },
           { label: "Sec", value: parts?.seconds ?? 0 },
         ].map((item) => (
-          <div key={item.label} className="min-w-0 px-2 py-3 text-center sm:px-5 sm:py-5">
-            <div className="font-mono text-[clamp(1.35rem,6vw,3rem)] font-medium leading-none tabular-nums text-white">
+          <div key={item.label} className="px-3 py-4 text-center sm:px-5 sm:py-5">
+            <div className="font-mono text-[clamp(1.6rem,5vw,3rem)] font-medium leading-none tabular-nums text-white">
               {String(item.value).padStart(2, "0")}
             </div>
-            <div className="mt-2 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/60 sm:text-[11px] sm:tracking-[0.18em]">{item.label}</div>
+            <div className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60 sm:text-[11px]">{item.label}</div>
           </div>
         ))}
       </div>

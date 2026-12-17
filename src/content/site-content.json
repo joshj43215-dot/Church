@@ -112,8 +112,8 @@
           }
         ],
         "image": {
-          "src": "/images/synced/20260628_124212.jpg",
-          "alt": "St. Benedict Mission church community"
+          "alt": "Warm light filling the sanctuary before Sunday worship",
+          "src": "/images/lahari-poster.jpg"
         },
         "eyebrow": "",
         "videoSrc": "/videos/lahari-loop.mp4",
@@ -129,10 +129,6 @@
         "secondaryCta": {
           "href": "/resources",
           "label": "Latest newsletter"
-        },
-        "posterImage": {
-          "src": "/images/synced/20260628_124212.jpg",
-          "alt": "St. Benedict Mission church community"
         }
       },
       "type": "hero",
@@ -153,7 +149,7 @@
         ],
         "image": {
           "alt": "Congregation gathered in worship",
-          "src": "/images/synced/IMG_6666.jpg"
+          "src": "/images/worship-crowd.jpg"
         },
         "title": "From Kerala to Saltley",
         "verse": {
@@ -167,8 +163,8 @@
             "title": "Syro-Malabar worship",
             "description": "A welcoming parish family in Saltley.",
             "image": {
-              "src": "/images/synced/20260628_123824.jpg",
-              "alt": "Syro-Malabar worship at St. Benedict Mission"
+              "src": "/images/church-interior.jpg",
+              "alt": "Syro-Malabar worship"
             }
           },
           {
@@ -177,8 +173,8 @@
             "title": "Community & fellowship",
             "description": "Malayalam Holy Qurbana and prayer together.",
             "image": {
-              "src": "/images/synced/IMG_6666.jpg",
-              "alt": "Parish community and fellowship"
+              "src": "/images/community.jpg",
+              "alt": "Community & fellowship"
             }
           },
           {
@@ -187,8 +183,8 @@
             "title": "Ministry & service",
             "description": "A place to belong and grow in faith.",
             "image": {
-              "src": "/images/synced/555221a6-ad30-461f-9513-96ab08f2935a.JPG",
-              "alt": "Ministry and service at St. Benedict Mission"
+              "src": "/images/synced/PHOTO-2026-05-18-13-38-51.jpg",
+              "alt": "Ministry & service"
             }
           }
         ],
@@ -200,8 +196,8 @@
             "name": "Rev Fr Fanzwa Pathil",
             "role": "Mission Director",
             "image": {
-              "src": "/images/synced/IMG_1876.jpg",
-              "alt": "Rev Fr Fanzwa Pathil"
+              "alt": "Rev Fr Fanzwa Pathil, Mission Director of St. Benedict Mission",
+              "src": "/images/fr-fanzwa-pathil.jpg"
             },
             "message": "You are very welcome here. Come pray with us and feel at home at St. Benedict Mission."
           }
@@ -229,7 +225,7 @@
             "date": "ONGOING",
             "time": "Catechism: Jini Baiju · CML: Celine Johnson",
             "image": {
-              "alt": "Catechism, CML & Savio Friends",
+              "alt": "Ezhuthiniruth 2026 at St. Benedict Mission",
               "src": "/images/synced/57b57afd-b44c-4c39-aac5-79175d59c6e1-hq.JPG"
             },
             "title": "Catechism, CML & Savio Friends",
@@ -242,8 +238,8 @@
             "date": "ONGOING",
             "time": "Altar: Rejo Antony · Choir: Sony Johny",
             "image": {
-              "alt": "Altar, Choir & Prayer Groups",
-              "src": "/images/synced/PHOTO-2026-05-18-13-38-51.jpg"
+              "alt": "Marian Procession 2026 at St. Benedict Mission",
+              "src": "/images/synced/IMG_1876-hq.jpg"
             },
             "title": "Altar, Choir & Prayer Groups",
             "category": "Prayer & worship",
@@ -255,8 +251,8 @@
             "date": "ONGOING",
             "time": "Men's Forum: Abhilash B Jose · Women's Forum: Shiji Biju",
             "image": {
-              "alt": "Forums, SMYM & Living Stone",
-              "src": "/images/synced/IMG_6666.jpg"
+              "alt": "Men's Forum Annual Picnic 2026 at St. Benedict Mission",
+              "src": "/images/synced/PHOTO-2026-05-30-20-31-27-hq.jpg"
             },
             "title": "Forums, SMYM & Living Stone",
             "category": "Fellowship & outreach",
@@ -368,7 +364,7 @@
         },
         "image": {
           "alt": "Quiet interior of a church with warm light",
-          "src": "/images/synced/20260628_124212.jpg"
+          "src": "/images/church-interior.jpg"
         },
         "title": "Sunday Qurbana at 7:30 am and 11:00 am",
         "contact": {
@@ -791,7 +787,7 @@
         "name": "Rev Fr Fanzwa Pathil",
         "role": "Mission Director",
         "image": {
-          "src": "/images/synced/IMG_1876.jpg",
+          "src": "/images/fr-fanzwa-pathil.jpg",
           "alt": "Rev Fr Fanzwa Pathil, Mission Director of St. Benedict Mission"
         }
       },

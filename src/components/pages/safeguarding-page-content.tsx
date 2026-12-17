@@ -84,7 +84,7 @@ export function SafeguardingPageContent() {
               {data.supportPoints.map((point, index) => (
                 <Reveal key={index} delay={index * 60}>
                   <li className="flex gap-4 text-[1rem] leading-8 text-muted">
-                    <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-[4px] bg-accent" />
                     <span>{point}</span>
                   </li>
                 </Reveal>
@@ -160,7 +160,7 @@ export function SafeguardingPageContent() {
                     <ul className="mt-5 space-y-2">
                       {block.bullets.map((bullet, bIndex) => (
                         <li key={bIndex} className="flex gap-3 text-sm leading-7 text-muted">
-                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[4px] bg-accent" />
                           <span>{bullet}</span>
                         </li>
                       ))}

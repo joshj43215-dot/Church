@@ -44,8 +44,8 @@ export function NewsletterPageContent() {
       <section className="section-pad relative overflow-hidden bg-paper">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
-            <div className="liquid-glass mb-12 flex flex-col gap-4 rounded-2xl p-4 md:flex-row md:items-center md:justify-between">
-              <label className="glass-input flex items-center gap-3 rounded-full px-4 py-3 md:w-80">
+            <div className="liquid-glass mb-12 flex flex-col gap-4 rounded-[6px] p-4 md:flex-row md:items-center md:justify-between">
+              <label className="glass-input flex items-center gap-3 rounded-[4px] px-4 py-3 md:w-80">
                 <Search className="h-4 w-4 shrink-0 text-accent-dark" strokeWidth={1.7} />
                 <input
                   type="search"
@@ -62,7 +62,7 @@ export function NewsletterPageContent() {
                 <button
                   type="button"
                   onClick={() => setActiveYear("all")}
-                  className={`rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                  className={`rounded-[4px] px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
                     activeYear === "all"
                       ? "bg-forest text-white"
                       : "border border-line text-muted hover:text-ink"
@@ -75,7 +75,7 @@ export function NewsletterPageContent() {
                     key={year.id}
                     type="button"
                     onClick={() => setActiveYear(year.year)}
-                    className={`rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
+                    className={`rounded-[4px] px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.16em] transition-colors ${
                       activeYear === year.year
                         ? "bg-forest text-white"
                         : "border border-line text-muted hover:text-ink"
@@ -92,7 +92,7 @@ export function NewsletterPageContent() {
           </Reveal>
 
           {filteredYears.length === 0 ? (
-            <p className="liquid-glass-surface rounded-2xl border-dashed px-4 sm:px-6 py-12 text-center text-sm text-muted">
+            <p className="liquid-glass-surface rounded-[6px] border-dashed px-4 sm:px-6 py-12 text-center text-sm text-muted">
               {t("No newsletters match your search. Try a different date or year.", "No newsletters match your search. Try a different date or year.")}
             </p>
           ) : null}

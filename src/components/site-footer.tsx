@@ -14,7 +14,7 @@ export function SiteFooter() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
 
 <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-16 md:px-10 md:py-20">
-        <div className="liquid-glass-dark rounded-2xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:rounded-2xl sm:p-6 md:p-10">
+        <div className="liquid-glass-dark rounded-[6px] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:rounded-[6px] sm:p-6 md:p-10">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_0.8fr_0.9fr]">
           <div className="site-button-row">
             <EditableText

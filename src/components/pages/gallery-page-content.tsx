@@ -187,7 +187,7 @@ export function GalleryPageContent() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("gallery.searchPlaceholder", "Search by name (typos ok)…")}
-                className="w-full rounded-full border border-line bg-white/80 py-3 pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent"
+                className="w-full rounded-[4px] border border-line bg-white/80 py-3 pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent"
               />
             </div>
             <p className="mt-3 text-sm text-muted">
@@ -206,7 +206,7 @@ export function GalleryPageContent() {
               type="button"
               aria-pressed={selectedYear === "all"}
               onClick={() => setSelectedYear("all")}
-              className={`min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`min-h-11 rounded-[4px] px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 selectedYear === "all"
                   ? "text-[#e9fbf3] bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(0, 70, 37, 0.5)]"
                   : "liquid-glass-surface glass-lift text-ink"
@@ -223,7 +223,7 @@ export function GalleryPageContent() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setSelectedYear(year)}
-                  className={`min-h-11 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`min-h-11 rounded-[4px] px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isActive
                       ? "text-[#e9fbf3] bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_-10px_rgba(0, 70, 37, 0.5)]"
                       : "liquid-glass-surface glass-lift text-ink"
@@ -237,7 +237,7 @@ export function GalleryPageContent() {
           </div>
 
           {filteredAlbums.length === 0 ? (
-            <p className="rounded-full border border-line bg-cream/60 px-5 py-6 text-sm text-muted">
+            <p className="rounded-[4px] border border-line bg-cream/60 px-5 py-6 text-sm text-muted">
               {t("gallery.noResults", "No photos found. Try a different search.")}
             </p>
           ) : null}
@@ -248,7 +248,7 @@ export function GalleryPageContent() {
                   href={album.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="personality-card gallery-photo-card group block overflow-hidden liquid-glass-surface glass-lift rounded-2xl p-3"
+                  className="personality-card gallery-photo-card group block overflow-hidden liquid-glass-surface glass-lift rounded-[6px] p-3"
                 >
                   <div className="gallery-photo-bg relative aspect-[4/3] overflow-hidden rounded-[1.55rem]">
                     <Image
