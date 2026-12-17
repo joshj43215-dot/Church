@@ -41,7 +41,7 @@ export function Voices() {
         <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-3">
           {voices.map((voice, index) => (
             <Reveal key={voice.id} delay={index * 100}>
-              <figure className="liquid-glass-surface glass-lift flex h-full flex-col rounded-[1.25rem] p-5 sm:rounded-[6px] sm:p-7">
+              <figure className="liquid-glass-surface glass-lift flex h-full flex-col rounded-[1.25rem] p-5 sm:rounded-2xl sm:p-7">
                 <Quote className="h-7 w-7 text-accent-dark" strokeWidth={1.3} />
                 <blockquote className="font-editorial mt-5 text-[1.25rem] leading-snug text-ink/85 sm:mt-6 sm:text-[1.45rem]">
                   “{voice.text}”

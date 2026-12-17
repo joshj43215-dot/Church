@@ -62,7 +62,7 @@ export function QuickAccessPageContent() {
                 <Reveal key={card.label} delay={index * 40}>
                   <div className="h-full rounded-[1.25rem] border border-line bg-white/70 p-5 shadow-sm backdrop-blur-sm">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 place-items-center rounded-[4px] bg-accent/10 text-accent-dark">
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-accent/10 text-accent-dark">
                         <Icon className="h-5 w-5" strokeWidth={1.7} />
                       </span>
 </div>

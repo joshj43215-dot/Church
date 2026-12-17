@@ -75,7 +75,7 @@ export function AdminLogin() {
             Back to site
           </Link>
 
-          <div className="mt-14 grid h-14 w-14 place-items-center rounded-[4px] bg-forest text-white">
+          <div className="mt-14 grid h-14 w-14 place-items-center rounded-full bg-forest text-white">
             <LockKeyhole className="h-5 w-5" strokeWidth={1.7} />
           </div>
 
@@ -121,7 +121,7 @@ export function AdminLogin() {
             <button
               type="submit"
               disabled={busy}
-              className="site-button w-full rounded-[4px] bg-forest px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+              className="site-button w-full rounded-full bg-forest px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? "Signing in…" : "Open editor"}
             </button>

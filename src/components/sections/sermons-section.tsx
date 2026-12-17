@@ -45,7 +45,7 @@ export function SermonsSection({
           </Reveal>
 
           <Reveal delay={120}>
-            <span className="inline-flex items-center gap-3 rounded-[4px] border border-white/20 px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.16em] text-white/70">
+            <span className="inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-2.5 text-[0.74rem] font-medium uppercase tracking-[0.16em] text-white/70">
               <Radio className="h-4 w-4 text-accent-dark" strokeWidth={1.5} />
               <EditableText path={`${sectionPath}.data.liveNote`} value={data.liveNote} />
             </span>
@@ -110,7 +110,7 @@ export function SermonsSection({
               <button
                 type="button"
                 onClick={() => setNotesOpen((current) => !current)}
-                className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 px-4 sm:px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 sm:px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white/10"
                 aria-expanded={notesOpen}
               >
                 <FileText className="h-4 w-4" strokeWidth={1.6} />
@@ -134,7 +134,7 @@ export function SermonsSection({
                 target="_blank"
                 rel="noopener noreferrer"
                 path={`${sectionPath}.data.watchLabel`}
-                className="site-button inline-flex items-center gap-2 rounded-[4px] bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] px-4 sm:px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#e9fbf3] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-all hover:brightness-105"
+                className="site-button inline-flex items-center gap-2 rounded-full bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] px-4 sm:px-6 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#e9fbf3] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-all hover:brightness-105"
               >
                 <Play className="h-4 w-4" strokeWidth={1.8} />
                 {data.watchLabel}

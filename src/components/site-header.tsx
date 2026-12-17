@@ -142,7 +142,7 @@ export function SiteHeader() {
         }`}
       >
         <div
-          className={`mx-auto max-w-[1440px] rounded-[6px] transition-all duration-500 lg:max-w-[1600px] lg:rounded-[6px] 2xl:max-w-[1760px] 2xl:rounded-[6px] ${
+          className={`mx-auto max-w-[1440px] rounded-2xl transition-all duration-500 lg:max-w-[1600px] lg:rounded-2xl 2xl:max-w-[1760px] 2xl:rounded-2xl ${
             scrolled
               ? "liquid-glass shadow-[0_16px_44px_rgba(2, 40, 22, 0.45)]"
               : onHome
@@ -214,7 +214,7 @@ export function SiteHeader() {
                 <div key={item.href} className="group relative">
                   {link}
                   <div className="pointer-events-none absolute left-1/2 top-full z-50 w-[32rem] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    <div className="liquid-glass rounded-[6px] p-4 shadow-[0_24px_60px_rgba(2, 40, 22, 0.45)]">
+                    <div className="liquid-glass rounded-2xl p-4 shadow-[0_24px_60px_rgba(2, 40, 22, 0.45)]">
                       <div className="grid grid-cols-2 gap-1">
                         {content.pages.groups.groups.map((group) => (
                           <Link
@@ -255,7 +255,7 @@ export function SiteHeader() {
               type="button"
               href="https://www.google.com/maps/dir/?api=1&destination=St%20Benedict%20Mission%2C%20141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203BB" target="_blank" rel="noopener noreferrer"
               path="site.visitCtaLabel"
-              className={`site-button hidden min-w-0 shrink items-center gap-2 whitespace-nowrap rounded-[4px] font-semibold uppercase transition-all duration-300 sm:inline-flex ${
+              className={`site-button hidden min-w-0 shrink items-center gap-2 whitespace-nowrap rounded-full font-semibold uppercase transition-all duration-300 sm:inline-flex ${
                 language === "en"
                   ? "max-w-[15rem] px-5 py-3 text-[0.72rem] tracking-[0.14em] lg:py-3.5 xl:py-4 xl:tracking-[0.1em] laptop:px-6 laptop:text-[0.85rem] 2xl:max-w-[18rem] 2xl:text-[0.9rem]"
                   : "max-w-[11rem] px-4 py-2.5 text-[0.72rem] tracking-[0.06em] lg:py-3 lg:text-[0.7rem] xl:py-3.5 laptop:px-5 laptop:text-[0.78rem] 2xl:max-w-[14rem] 2xl:text-[0.84rem]"
@@ -279,7 +279,7 @@ export function SiteHeader() {
               aria-controls="mobile-navigation"
               aria-expanded={open}
               onClick={() => { setBarHidden(false); setOpen((v) => !v); }}
-              className={`relative z-10 grid h-11 w-11 touch-manipulation place-items-center rounded-[4px] border transition-colors duration-300 lg:h-12 lg:w-12 xl:hidden ${
+              className={`relative z-10 grid h-11 w-11 touch-manipulation place-items-center rounded-full border transition-colors duration-300 lg:h-12 lg:w-12 xl:hidden ${
                 useLightHero
                   ? "border-[#9E7B3E]/50 text-white hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
                   : "border-line text-ink hover:bg-forest hover:text-white"
@@ -310,7 +310,7 @@ export function SiteHeader() {
         {showDrawer ? (
           <aside
             data-mobile-drawer
-            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain [overscroll-behavior:contain] [-webkit-overflow-scrolling:touch] touch-pan-y border border-line bg-paper shadow-[0_20px_50px_rgba(24,32,44,0.18)] rounded-[6px] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
+            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain [overscroll-behavior:contain] [-webkit-overflow-scrolling:touch] touch-pan-y border border-line bg-paper shadow-[0_20px_50px_rgba(24,32,44,0.18)] rounded-2xl px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
               open
                 ? "pointer-events-auto translate-y-0 opacity-100 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 : "pointer-events-none -translate-y-[110%] opacity-0 duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"
@@ -388,7 +388,7 @@ export function SiteHeader() {
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
               path="site.visitCtaLabel"
-              className="site-button flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-[4px] bg-forest px-4 sm:px-6 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+              className="site-button flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 sm:px-6 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
             >
               {language === "en"
                 ? content.site.visitCtaLabel

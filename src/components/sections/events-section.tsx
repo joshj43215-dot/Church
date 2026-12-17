@@ -65,7 +65,7 @@ export function EventsSection({
                 type="button"
                 href="/church-groups"
                 path={`${sectionPath}.data.events.${index}.learnMoreLabel`}
-                className="liquid-glass glass-lift personality-card group block h-full rounded-[6px] p-3 pb-9"
+                className="liquid-glass glass-lift personality-card group block h-full rounded-2xl p-3 pb-9"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-paper">
                   <EditableZone
@@ -89,7 +89,7 @@ export function EventsSection({
                     as="span"
                     path={`${sectionPath}.data.events.${index}.date`}
                     value={event.date}
-                    className="absolute left-4 top-4 rounded-[4px] border border-line bg-paper/95 px-3 py-2 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-accent"
+                    className="absolute left-4 top-4 rounded-full border border-line bg-paper/95 px-3 py-2 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-accent"
                   />
                 </div>
 
