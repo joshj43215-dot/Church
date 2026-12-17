@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import defaultContent from "@/content/site-content.json";
 
-const base = "https://st-benedict-mission.vercel.app";
+const base = "https://stbenedictmission.org";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

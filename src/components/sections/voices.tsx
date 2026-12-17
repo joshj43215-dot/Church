@@ -33,7 +33,11 @@ export function Voices() {
 
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <Reveal>
-<h2 className="font-editorial mt-5 max-w-2xl text-[clamp(2rem,6vw,4.2rem)] font-medium leading-[0.98] tracking-[-0.02em]">
+          <p className="eyebrow flex items-center gap-3 text-accent-dark">
+            <span className="h-px w-8 bg-accent" />
+            {t("voices.eyebrow", "Words we carry")}
+          </p>
+          <h2 className="font-editorial mt-5 max-w-2xl text-[clamp(2rem,6vw,4.2rem)] font-medium leading-[0.98] tracking-[-0.02em]">
             {t("voices.title", "Voices that shape us.")}
           </h2>
         </Reveal>
@@ -41,7 +45,7 @@ export function Voices() {
         <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-3">
           {voices.map((voice, index) => (
             <Reveal key={voice.id} delay={index * 100}>
-              <figure className="liquid-glass-surface glass-lift flex h-full flex-col rounded-[1.25rem] p-5 sm:rounded-[6px] sm:p-7">
+              <figure className="liquid-glass-surface glass-lift flex h-full flex-col rounded-[1.25rem] p-5 sm:rounded-[1.5rem] sm:p-7">
                 <Quote className="h-7 w-7 text-accent-dark" strokeWidth={1.3} />
                 <blockquote className="font-editorial mt-5 text-[1.25rem] leading-snug text-ink/85 sm:mt-6 sm:text-[1.45rem]">
                   “{voice.text}”

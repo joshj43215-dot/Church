@@ -3,7 +3,6 @@
 import { Fragment } from "react";
 import { useSiteContent } from "@/content";
 import { SectionRenderer } from "@/components/section-renderer";
-import { KeralaSaltleyLine } from "@/components/ui/kerala-saltley-line";
 
 export function PageContent() {
   const { content } = useSiteContent();
@@ -19,7 +18,6 @@ export function PageContent() {
               section={section}
               sectionPath={`sections.${index}`}
             />
-            {section.type === "hero" ? <KeralaSaltleyLine /> : null}
           </Fragment>
         ))}
     </main>

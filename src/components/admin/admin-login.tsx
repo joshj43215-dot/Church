@@ -50,18 +50,22 @@ export function AdminLogin() {
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(12,28,20,0.88)_0%,rgba(12,28,20,0.45)_100%)]" />
 
         <div className="relative flex h-full flex-col justify-between p-14 text-white">
-          <p className="text-2xl font-semibold tracking-tight">St. Benedict Mission</p>
+          <p className="font-serif text-3xl tracking-tight">St. Benedict Mission</p>
 
           <div className="max-w-xl">
-<h1 className="mt-6 text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1] tracking-[-0.03em]">
-              Edit the website.
+            <p className="eyebrow text-accent">Site editor</p>
+            <h1 className="mt-6 font-serif text-[clamp(3rem,5vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em]">
+              Shape every detail.
             </h1>
-            <p className="mt-7 max-w-md text-base leading-8 text-white/72">
-              Update text, photos, sections, and page details in one place.
+            <p className="mt-7 max-w-md text-base leading-8 text-white/65">
+              Edit copy, images, sections, colors, mobile spacing, and seasonal themes without
+              touching code.
             </p>
           </div>
 
-          <p className="text-xs uppercase tracking-[0.18em] text-white/45">Admin</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+            Fluid content studio
+          </p>
         </div>
       </section>
 
@@ -75,13 +79,13 @@ export function AdminLogin() {
             Back to site
           </Link>
 
-          <div className="mt-14 grid h-14 w-14 place-items-center rounded-[4px] bg-forest text-white">
+          <div className="mt-14 grid h-14 w-14 place-items-center rounded-full bg-forest text-white">
             <LockKeyhole className="h-5 w-5" strokeWidth={1.7} />
           </div>
 
-          <h2 className="mt-8 text-4xl font-semibold leading-none tracking-[-0.02em] text-ink sm:text-5xl">Admin login</h2>
+          <h2 className="mt-8 font-serif text-5xl font-medium leading-none text-ink">Admin login</h2>
           <p className="mt-4 text-sm leading-7 text-muted">
-            Enter the admin password to open the editor.
+            Enter the site editor password stored in your environment settings.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-10 space-y-5">
@@ -121,7 +125,7 @@ export function AdminLogin() {
             <button
               type="submit"
               disabled={busy}
-              className="site-button w-full rounded-[4px] bg-forest px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+              className="site-button w-full rounded-full bg-forest px-8 py-4 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? "Signing in…" : "Open editor"}
             </button>

@@ -25,7 +25,11 @@ export function HistoryPageContent() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <div className="mx-auto max-w-4xl">
             <Reveal>
-<h2 className="mt-6 font-serif text-[clamp(2rem,5vw,3.8rem)] font-medium leading-[1] tracking-[-0.02em] text-ink">
+              <p className="eyebrow flex items-center gap-3 text-accent-dark">
+                <span className="h-px w-8 bg-accent" />
+                {t("history.localEyebrow", data.localEyebrow)}
+              </p>
+              <h2 className="mt-6 font-serif text-[clamp(2rem,5vw,3.8rem)] font-medium leading-[1] tracking-[-0.02em] text-ink">
                 {t("history.localTitle", data.localTitle)}
               </h2>
             </Reveal>
@@ -47,7 +51,11 @@ export function HistoryPageContent() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <div className="mx-auto max-w-5xl">
             <Reveal>
-<h2 className="mt-6 font-serif text-[clamp(2rem,5vw,3.8rem)] font-medium leading-[1] tracking-[-0.02em] text-ink">
+              <p className="eyebrow flex items-center gap-3 text-accent-dark">
+                <span className="h-px w-8 bg-accent" />
+                {t("history.syroEyebrow", data.syroEyebrow)}
+              </p>
+              <h2 className="mt-6 font-serif text-[clamp(2rem,5vw,3.8rem)] font-medium leading-[1] tracking-[-0.02em] text-ink">
                 {t("history.syroTitle", data.syroTitle)}
               </h2>
             </Reveal>
@@ -65,7 +73,7 @@ export function HistoryPageContent() {
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               {data.syroSections.map((section, index) => (
                 <Reveal key={section.id} delay={index * 60}>
-                  <article className="h-full rounded-[6px] border border-line bg-paper/70 p-6 sm:p-7">
+                  <article className="h-full rounded-[1.5rem] border border-line bg-paper/70 p-6 sm:p-7">
                     <h3 className="font-serif text-[1.7rem] leading-tight text-ink">
                       {t(`history.syro.${section.id}.title`, section.title)}
                     </h3>

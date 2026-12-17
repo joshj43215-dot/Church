@@ -21,12 +21,13 @@ export function ActionBanners() {
             href={latestIssue?.href ?? "/newsletter"}
             target={latestIssue ? "_blank" : undefined}
             rel={latestIssue ? "noopener noreferrer" : undefined}
-            className="liquid-glass-dark group relative flex h-full flex-col overflow-hidden rounded-[6px] p-8 text-white md:p-10"
+            className="liquid-glass-dark group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10"
           >
             <div className="location-pattern absolute inset-0 opacity-40" />
             <div className="relative flex h-full flex-col">
               <FileText className="h-7 w-7 text-gold" strokeWidth={1.5} />
-<h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none">
+              <p className="eyebrow mt-7 text-gold/80">{t("action.week", "This week")}</p>
+              <h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none">
                 {t("action.newsletterTitle", "St. Benedict Voice")}
               </h2>
               <p className="mt-4 max-w-sm text-sm leading-7 text-white/82">
@@ -44,9 +45,10 @@ export function ActionBanners() {
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="liquid-glass warm-card flex h-full flex-col rounded-[6px] p-8 md:p-10">
+          <div className="liquid-glass warm-card flex h-full flex-col rounded-[1.75rem] p-8 md:p-10">
             <HeartHandshake className="h-7 w-7 text-accent-dark" strokeWidth={1.5} />
-<h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none text-ink">
+            <p className="eyebrow mt-7 text-accent-dark">{t("action.support", "Support the mission")}</p>
+            <h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none text-ink">
               {t("action.supportTitle", "Gift Aid & standing orders")}
             </h2>
             <p className="mt-4 max-w-sm text-sm leading-7 text-muted">
@@ -58,7 +60,7 @@ export function ActionBanners() {
                   href={giftAid.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-forest px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+                  className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
                 >
                   {t("action.giftAidForm", "Gift Aid form")}
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -69,7 +71,7 @@ export function ActionBanners() {
                   href={standingOrder.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[4px] border border-ink/20 px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
                 >
                   {t("action.standingOrder", "Standing order")}
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />

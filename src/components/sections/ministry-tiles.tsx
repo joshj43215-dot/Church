@@ -44,7 +44,11 @@ export function MinistryTiles() {
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <Reveal>
-<h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
+            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+              <span className="h-px w-8 bg-accent" />
+              {t("ministries.eyebrow", "Church groups")}
+            </p>
+            <h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
               {t("ministries.title", "Groups at St. Benedict")}
             </h2>
           </Reveal>
@@ -72,7 +76,7 @@ export function MinistryTiles() {
                   href={`/church-groups/${group.slug}`}
                   className="liquid-glass-surface glass-lift group flex h-full flex-col rounded-[1.25rem] p-5"
                 >
-                  <span className="grid h-11 w-11 place-items-center rounded-[4px] bg-gradient-to-br from-accent/20 via-gold/25 to-teal/20 text-accent-dark">
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-accent/20 via-gold/25 to-teal/20 text-accent-dark">
                     <GroupIcon className="h-5 w-5" strokeWidth={1.6} />
                   </span>
                   <span className="font-editorial mt-5 text-[1.35rem] leading-tight text-ink">

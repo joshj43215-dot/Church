@@ -166,7 +166,7 @@ export function PanelShell({
             type="button"
             onClick={onClose}
             aria-label="Close panel"
-            className="grid h-8 w-8 place-items-center rounded-[4px] text-muted transition-colors hover:bg-paper hover:text-ink"
+            className="grid h-8 w-8 place-items-center rounded-full text-muted transition-colors hover:bg-paper hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -438,7 +438,7 @@ export function StylesPanel({
                     {["accent", "forest", "cream"].map((key) => (
                       <span
                         key={key}
-                        className="h-5 w-5 rounded-[4px] border border-black/5"
+                        className="h-5 w-5 rounded-full border border-black/5"
                         style={{
                           background: preset.colors[key as keyof ThemeConfig["colors"]],
                         }}
@@ -1067,10 +1067,10 @@ function ToggleRow({
     >
       {label}
       <span
-        className={`relative h-5 w-9 rounded-[4px] transition-colors ${checked ? "bg-forest" : "bg-line"}`}
+        className={`relative h-5 w-9 rounded-full transition-colors ${checked ? "bg-forest" : "bg-line"}`}
       >
         <span
-          className={`absolute top-0.5 h-4 w-4 rounded-[4px] bg-white transition-all ${checked ? "left-[1.15rem]" : "left-0.5"}`}
+          className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all ${checked ? "left-[1.15rem]" : "left-0.5"}`}
         />
       </span>
     </button>

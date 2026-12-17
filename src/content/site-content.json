@@ -104,7 +104,7 @@
         "meta": [
           {
             "label": "Sunday Qurbana",
-            "value": "Every Sunday at 7:30 am and 11:00 am"
+            "value": "Every Sunday at 11:00 am"
           },
           {
             "label": "Find us",
@@ -125,7 +125,7 @@
           "Malayalam Holy Qurbana",
           "Saltley, Birmingham"
         ],
-        "description": "Syro-Malabar Catholic mission in the Eparchy of Great Britain. Sunday Holy Qurbana at 7:30 am and 11:00 am. Everyone is welcome.",
+        "description": "Syro-Malabar Catholic mission in the Eparchy of Great Britain. Sunday Holy Qurbana at 11:00 am. Everyone is welcome.",
         "secondaryCta": {
           "href": "/resources",
           "label": "Latest newsletter"
@@ -143,9 +143,15 @@
       "id": "story",
       "data": {
         "body": [
-          "St. Benedict Mission is a Syro-Malabar Catholic community in Saltley, Birmingham.",
-          "We gather for Malayalam Holy Qurbana, prayer, and life together as a parish family.",
-          "Read more about our story on the History page."
+          "We are part of the Syro-Malabar Catholic Eparchy of Great Britain, the third Syro-Malabar eparchy established outside India, and gather at Our Lady of the Rosary & St. Terese of Lisieux RC Church in Saltley.",
+          "The Syro-Malabar Church traces its origins to St. Thomas the Apostle, who brought the Gospel to Kerala in AD 52. We thankfully remember the local ordinaries and mission priests who welcomed Syro-Malabar families and provided pastoral care.",
+          "Our church is an interwar basilican design by George Drysdale, externally unremarkable but with an extraordinarily rich interior of marble and mosaic. The driving force was the aptly named parish priest, Mgr John Power. The baldacchino at the east end is based on that in Sant’Ambrogio, Milan. Much of the mosaic decoration post-dates the substantial rebuilding carried out quickly after wartime bombing. The tower over the crossing has a carillon of twenty-three bells, one of only twelve in the United Kingdom.",
+          "Mass was said for Belgian refugees in Saltley from 1914 in a room over a bank, and later a priest came from Sparkhill to say Mass in Highfield Road School. It was only after the appointment of the indefatigable Mgr John Power in 1930 that the development of the parish gathered pace. A presbytery was built in 1931–2, and on 4 April 1932 Archbishop Williams of Birmingham blessed the foundation stone for the church, acquired from the Church of the Annunciation in Nazareth. The design, Lombard Romanesque in character, was by the London architect George Drysdale, of Leonard Stokes & Drysdale.",
+          "In April 1932 all the internal marble work for the church — columns, pulpit, altar rails and more — was ordered from Pietrasanta, Carrara, Italy. When the chief sculptor went bankrupt and subcontractors refused to release the work, Mgr Power travelled to Rome and, through the British Embassy, obtained an interview with Benito Mussolini, who intervened. The marble was shipped from Livorno in February 1933 and arrived at Saltley a month later.",
+          "The crossing tower, bearing a carillon of twenty-three bells by Gillett & Johnston of Croydon and given by members of the Power family, was completed by the end of 1932. The bells were consecrated by the Archbishop on 2 January 1933. The completed church was consecrated by Archbishop Williams on 8 June 1934. The total cost of the church, fully fitted out with its four altars, was around £43,000, all raised in a short time in a poor parish — a tribute to Fr Power’s energies, with many donations coming from Ireland. A school opened in 1935.",
+          "The church was badly damaged by wartime bombing, notably in December 1940 when the south transept and west front were damaged, and by a landmine in 1941 that ruined the north transept. Despite wartime privations the parish rebuilt: marble was salvaged and repaired or replaced, mosaic work restored, and rebuilding was completed by May 1943. The bells, stored for safekeeping at Mount St Bernard Abbey, were reinstated in August 1944. War repairs were completed by Easter 1947, when a new organ was played for the first time.",
+          "Enrichment of the interior continued in the early 1950s with mosaic decoration on the Sacred Heart and Lady altars and in the transepts. In 1954 mosaics of St Pius V and St Pius X were set on the sanctuary columns. In 2016 the church was listed Grade II for its artistic and historic interest, including its rich marble and mosaic scheme, stained glass by Hardman & Co., and mosaic roundels by Elphege Pippet.",
+          "Benny Kuriakose serves as secretary. The trustees are Devis George, Dileep Mullakudiyil, Jobin George, Joy John, Manu Varghese and Sebastian Kailamangalath."
         ],
         "image": {
           "alt": "Congregation gathered in worship",
@@ -161,31 +167,19 @@
             "id": "worship",
             "icon": "book",
             "title": "Syro-Malabar worship",
-            "description": "A welcoming parish family in Saltley.",
-            "image": {
-              "src": "/images/church-interior.jpg",
-              "alt": "Syro-Malabar worship"
-            }
+            "description": "Malayalam Qurbana every Sunday in the Rite that traces its origins to St. Thomas the Apostle."
           },
           {
             "id": "community",
             "icon": "users",
             "title": "Community & fellowship",
-            "description": "Malayalam Holy Qurbana and prayer together.",
-            "image": {
-              "src": "/images/community.jpg",
-              "alt": "Community & fellowship"
-            }
+            "description": "Families, young people and international students in Saltley and Birmingham."
           },
           {
             "id": "service",
             "icon": "heart",
             "title": "Ministry & service",
-            "description": "A place to belong and grow in faith.",
-            "image": {
-              "src": "/images/synced/PHOTO-2026-05-18-13-38-51.jpg",
-              "alt": "Ministry & service"
-            }
+            "description": "Altar servers, choir, catechism, prayer groups and fellowships run by parish members."
           }
         ],
         "eyebrow": "Our story",
@@ -356,7 +350,7 @@
           "serviceLabel": "Service",
           "successTitle": "Message received.",
           "serviceOptions": [
-            "Sunday Qurbana, 7:30 am and 11:00 am",
+            "Sunday Qurbana, 11:00 am",
             "Not sure yet"
           ],
           "successMessage": "Thank you. We received your request and someone from our team will be in touch soon.",
@@ -366,7 +360,7 @@
           "alt": "Quiet interior of a church with warm light",
           "src": "/images/church-interior.jpg"
         },
-        "title": "Sunday Qurbana at 7:30 am and 11:00 am",
+        "title": "Sunday Qurbana at 11:00 am",
         "contact": {
           "email": "fanzwap@csmegb.net",
           "phone": "0121 327 0585 (mobile 07470 017 082)",
@@ -376,12 +370,12 @@
             "141 Parkfield Road, Saltley",
             "Birmingham B8 3BB, UK"
           ],
-          "serviceTimes": "Sunday Qurbana at 7:30 am and 11:00 am"
+          "serviceTimes": "Sunday Qurbana at 11:00 am"
         },
         "eyebrow": "New here?",
         "visitLabel": "Visit us",
         "visitTitle": "Our Lady of the Rosary Church, Saltley",
-        "description": "Coming for the first time, or asking for prayers for someone? Send us a message on the Contact page — we read every message."
+        "description": "Coming for the first time, or asking for prayers for someone? Use the form below — we read every message."
       },
       "type": "visit",
       "styles": {
@@ -390,61 +384,6 @@
         "backgroundImageSrc": ""
       },
       "enabled": true
-    },
-    {
-      "id": "services",
-      "type": "services",
-      "enabled": true,
-      "styles": {
-        "colorTheme": "paper",
-        "overlayOpacity": 0.45,
-        "backgroundImageSrc": ""
-      },
-      "data": {
-        "eyebrow": "Gather with us",
-        "title": "Services & times",
-        "description": "Regular service times. Please check the newsletter for feast-day and schedule changes.",
-        "services": [
-          {
-            "id": "service-sun-730",
-            "day": "Sunday",
-            "time": "7:30 am",
-            "note": "Holy Qurbana"
-          },
-          {
-            "id": "service-sun-1100",
-            "day": "Sunday",
-            "time": "11:00 am",
-            "note": "Malayalam Holy Qurbana"
-          },
-          {
-            "id": "service-weekday-10",
-            "day": "Weekdays",
-            "time": "10:00 am",
-            "note": "Latin Mass / Adoration (see newsletter)"
-          },
-          {
-            "id": "service-weekday-7",
-            "day": "Weekdays",
-            "time": "7:00 pm",
-            "note": "Holy Qurbana (see newsletter)"
-          }
-        ],
-        "location": {
-          "name": "St. Benedict Mission",
-          "addressLines": [
-            "141 Parkfield Road, Saltley, Birmingham B8 3BB"
-          ],
-          "mapUrl": "https://www.google.com/maps/search/?api=1&query=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203BB",
-          "mapLabel": "Get directions",
-          "locationLabel": "Our location",
-          "accessibilityLabel": "Accessibility",
-          "accessibility": [
-            "Accessible parking",
-            "Welcome team available"
-          ]
-        }
-      }
     }
   ],
   "pages": {
@@ -457,9 +396,9 @@
           "id": "mass-schedule",
           "body": [
             "St. Benedict Mission — Mass Schedule",
-            "Sunday: Malayalam Holy Qurbana at 7:30 am and 11:00 am, Syro-Malabar Rite. Weekdays: see newsletter for times.",
+            "Sunday: Malayalam Qurbana at 11:00 am, Syro-Malabar Rite.",
             "Venue: Our Lady of the Rosary & St. Terese of Lisieux RC Church, 141 Parkfield Road, Saltley, Birmingham B8 3BB.",
-            "Additional car parking is available at the mosque car park nearby. What3Words: 270 Bridge Road, Birmingham B8 1TB.",
+            "Additional car parking with separate entry and exit at St Saviours Road, B8 1EP, a two-minute walk from the church.",
             "Feast-day and additional Mass times are published in the weekly St. Benedict Voice newsletter on this website."
           ],
           "title": "Mass Schedule",
@@ -714,7 +653,7 @@
         "mobile": "07470 017 082",
         "fax": "0121 328 8148"
       },
-      "practicalInfo": "Additional car parking is available at the mosque car park nearby. What3Words: 270 Bridge Road, Birmingham B8 1TB.",
+      "practicalInfo": "Additional car parking is available with separate entry and exit at St Saviours Road, B8 1EP, a two-minute walk from the church.",
       "formTitle": "Send us a message",
       "form": {
         "tabs": [
@@ -745,7 +684,7 @@
         "privacyNote": "",
         "sendAnotherLabel": "Send another",
         "serviceOptions": [
-          "Sunday Qurbana, 7:30 am and 11:00 am",
+          "Sunday Qurbana, 11:00 am",
           "Not sure yet"
         ]
       },
@@ -1499,7 +1438,7 @@
           "href": "https://photos.app.goo.gl/YRWTQsHWvUncaYvm7",
           "image": {
             "alt": "Parish Feast 2026",
-            "src": "/images/synced/IMG_9183.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_9183.JPG?etag=W%2F%2240f3b-19f3c550668%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Parish Feast 2026"
         },
@@ -1508,7 +1447,7 @@
           "href": "https://photos.app.goo.gl/fx9gRNELnbv21o8z8",
           "image": {
             "alt": "Grandparents' Meet 2026",
-            "src": "/images/synced/20260628_124212.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/20260628_124212.jpg?etag=W%2F%2212998c-19f3c516c88%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Grandparents' Meet 2026"
         },
@@ -1517,7 +1456,7 @@
           "href": "https://photos.app.goo.gl/HLZU4P6zTSCgB9277",
           "image": {
             "alt": "Prize Distribution - Sports Day 2026",
-            "src": "/images/synced/20260628_123824.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/20260628_123824.jpg?etag=W%2F%221fbdc8-19f3c4fbaf0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Prize Distribution - Sports Day 2026"
         },
@@ -1526,7 +1465,7 @@
           "href": "https://photos.app.goo.gl/MQv275x3DP95yytHA",
           "image": {
             "alt": "Sports Day 2026",
-            "src": "/images/synced/IMG_BAFDCA0B9F78-1.jpeg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_BAFDCA0B9F78-1.jpeg?etag=W%2F%221cc4f-19f3c4ca5e0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Sports Day 2026"
         },
@@ -1535,7 +1474,7 @@
           "href": "https://photos.app.goo.gl/bw8WDxT6wfcBZdks7",
           "image": {
             "alt": "Father's Day 2026",
-            "src": "/images/synced/PHOTO-2026-06-21-14-27-18.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2026-06-21-14-27-18.jpg?etag=W%2F%225bb0c-19f3c498900%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Father's Day 2026"
         },
@@ -1544,7 +1483,7 @@
           "href": "https://photos.app.goo.gl/uWoNkxXas5RaXjZ96",
           "image": {
             "alt": "Kudumba Koottayma Annual Gathering 2026",
-            "src": "/images/synced/5fd16033-3c84-4e42-a18d-8902c7ae352a.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/5fd16033-3c84-4e42-a18d-8902c7ae352a.JPG?etag=W%2F%22313d8-19f3c47d768%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Kudumba Koottayma Annual Gathering 2026"
         },
@@ -1553,7 +1492,7 @@
           "href": "https://photos.app.goo.gl/o6Jd3iMwHPXRi6US9",
           "image": {
             "alt": "Prayerful Congratulations to Rev Sr Christy Maria SH",
-            "src": "/images/synced/IMG_2270.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_2270.jpg?etag=W%2F%221129d7-19eef59a490%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Prayerful Congratulations to Rev Sr Christy Maria SH"
         },
@@ -1562,7 +1501,7 @@
           "href": "https://photos.app.goo.gl/NsuXZtebfizE937eA",
           "image": {
             "alt": "Zauruta 2026",
-            "src": "/images/synced/7b64889a-daff-4e47-a71e-30453e6531f91.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/7b64889a-daff-4e47-a71e-30453e6531f91.JPG?etag=W%2F%2264878-19eef575aa0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Zauruta 2026"
         },
@@ -1571,7 +1510,7 @@
           "href": "https://photos.app.goo.gl/zDH35b8BsLwVDcCD9",
           "image": {
             "alt": "Men's Forum Annual Picnic 2026",
-            "src": "/images/synced/PHOTO-2026-05-30-20-31-27.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2026-05-30-20-31-27.jpg?etag=W%2F%2228071-19eef54e5b8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Men's Forum Annual Picnic 2026"
         },
@@ -1580,7 +1519,7 @@
           "href": "https://photos.app.goo.gl/wnCEazA426FwPPV9A",
           "image": {
             "alt": "Marian Procession 2026",
-            "src": "/images/synced/IMG_1876.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_1876.jpg?etag=W%2F%221a4832-19eef532480%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Marian Procession 2026"
         },
@@ -1589,7 +1528,7 @@
           "href": "https://photos.app.goo.gl/eGibqVBbLn5kUdJF9",
           "image": {
             "alt": "Aylesford Pilgrimage 2026",
-            "src": "/images/synced/75904212-1bee-4804-a00c-5f92ebfc8bdc.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/75904212-1bee-4804-a00c-5f92ebfc8bdc.JPG?etag=W%2F%22a07e3-19eef4fd0f0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Aylesford Pilgrimage 2026"
         },
@@ -1598,7 +1537,7 @@
           "href": "https://photos.app.goo.gl/V8PcfEdRmukWTq3u9",
           "image": {
             "alt": "Ezhuthiniruth 2026",
-            "src": "/images/synced/57b57afd-b44c-4c39-aac5-79175d59c6e1.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/57b57afd-b44c-4c39-aac5-79175d59c6e1.JPG?etag=W%2F%2216479f-19eef4df848%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Ezhuthiniruth 2026"
         },
@@ -1607,7 +1546,7 @@
           "href": "https://photos.app.goo.gl/7bsqkiQtCFcTyien9",
           "image": {
             "alt": "First Holy Communion -16th May 2026",
-            "src": "/images/synced/PHOTO-2026-05-18-13-38-51.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2026-05-18-13-38-51.jpg?etag=W%2F%2228b33-19eef4a4ae0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "First Holy Communion -16th May 2026"
         },
@@ -1616,7 +1555,7 @@
           "href": "https://photos.app.goo.gl/mn5cWQsGbCnN2bvw9",
           "image": {
             "alt": "Catechism CLT Certificate Distribution & Accreditation",
-            "src": "/images/synced/fe2754ff-54b9-4220-a69d-35184142d2f8.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/fe2754ff-54b9-4220-a69d-35184142d2f8.JPG?etag=W%2F%2249882-19eef48bc70%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Catechism CLT Certificate Distribution & Accreditation"
         },
@@ -1625,7 +1564,7 @@
           "href": "https://photos.app.goo.gl/hsfqGhuXMwUVcGL39",
           "image": {
             "alt": "Eparchial Handwritten Magazine Competition 2026",
-            "src": "/images/synced/f83b1197-1c4a-4a5e-b785-ac30e2aee4d2.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/f83b1197-1c4a-4a5e-b785-ac30e2aee4d2.JPG?etag=W%2F%22437b9-19eef472630%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Eparchial Handwritten Magazine Competition 2026"
         },
@@ -1634,7 +1573,7 @@
           "href": "https://photos.app.goo.gl/D6nxhrW1nuZs28y4A",
           "image": {
             "alt": "Ordination to the Qašīšusā of Mšamšana Michael Kocherry",
-            "src": "/images/synced/ffec9674-8070-4691-8485-2ba6f595edb1.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/ffec9674-8070-4691-8485-2ba6f595edb1.JPG?etag=W%2F%2249433-19eef410f98%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Ordination to the Qašīšusā of Mšamšana Michael Kocherry"
         },
@@ -1643,7 +1582,7 @@
           "href": "https://photos.app.goo.gl/iitH6gn1z2tSF5jh7",
           "image": {
             "alt": "CML Gathering and Penny Collection 2026",
-            "src": "/images/synced/bb514042-f7b2-4f3a-930a-f44b10aa8ec9.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/bb514042-f7b2-4f3a-930a-f44b10aa8ec9.JPG?etag=W%2F%223aa59-19eef3f8ce0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "CML Gathering and Penny Collection 2026"
         },
@@ -1652,7 +1591,7 @@
           "href": "https://photos.app.goo.gl/dWGzqkZDaexFeGvq9",
           "image": {
             "alt": "Birmingham Region Bible Convention 2026",
-            "src": "/images/synced/8ab8ea46-6da5-4eec-9855-e800f57f2281.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/8ab8ea46-6da5-4eec-9855-e800f57f2281.JPG?etag=W%2F%222cb9e-19eef3ddb48%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Birmingham Region Bible Convention 2026"
         },
@@ -1661,7 +1600,7 @@
           "href": "https://photos.app.goo.gl/W4hWJKDKMW217odEA",
           "image": {
             "alt": "Women's Forum Annual Gathering 2026",
-            "src": "/images/synced/88f5ca41-3ae7-4321-92f3-a056b69bf101.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/88f5ca41-3ae7-4321-92f3-a056b69bf101.JPG?etag=W%2F%223c16d-19eef3ba8c8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Women's Forum Annual Gathering 2026"
         },
@@ -1670,7 +1609,7 @@
           "href": "https://photos.app.goo.gl/CML3j8M1JWngNEpz6",
           "image": {
             "alt": "Happy Easter 2026",
-            "src": "/images/synced/IMG_0327.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_0327.jpg?etag=W%2F%22bc3cd-19d86533bd8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Happy Easter 2026"
         },
@@ -1679,7 +1618,7 @@
           "href": "https://photos.app.goo.gl/RnVsvxgbxgoE3RzU6",
           "image": {
             "alt": "Holy Saturday 2026",
-            "src": "/images/synced/4dbdb971-bd0e-4f7b-9767-f01b7355f364.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/4dbdb971-bd0e-4f7b-9767-f01b7355f364.JPG?etag=W%2F%22375aa-19d672c9420%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Holy Saturday 2026"
         },
@@ -1688,7 +1627,7 @@
           "href": "https://photos.app.goo.gl/hVPLAeS6q3sJdAUNA",
           "image": {
             "alt": "Good Friday 2026",
-            "src": "/images/synced/0c32e465-b1ba-4112-9e1f-d7e1eaf38fff.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/0c32e465-b1ba-4112-9e1f-d7e1eaf38fff.JPG?etag=W%2F%223bb6e-19d672ae670%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Good Friday 2026"
         },
@@ -1697,7 +1636,7 @@
           "href": "https://photos.app.goo.gl/ESq78pZ4V3omcTRu9",
           "image": {
             "alt": "Maundy Thursday 2026",
-            "src": "/images/synced/aebebd27-482e-4916-a0b1-cc3ec4f71e85.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/aebebd27-482e-4916-a0b1-cc3ec4f71e85.JPG?etag=W%2F%22140e05-19d67292d08%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Maundy Thursday 2026"
         },
@@ -1706,7 +1645,7 @@
           "href": "https://photos.app.goo.gl/S3CqAeAmbdfXdCxX7",
           "image": {
             "alt": "Palm Sunday 2026",
-            "src": "/images/synced/dcac1f5c-8caa-4b02-8f4d-5206e2b285f5.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/dcac1f5c-8caa-4b02-8f4d-5206e2b285f5.JPG?etag=W%2F%2230278-19d434c7b38%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Palm Sunday 2026"
         },
@@ -1715,7 +1654,7 @@
           "href": "https://photos.app.goo.gl/Unfruicj1R6EaUjp7",
           "image": {
             "alt": "CML Procession 2026",
-            "src": "/images/synced/45dac916-eac6-4185-b063-ccbd544cca91.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/45dac916-eac6-4185-b063-ccbd544cca91.JPG?etag=W%2F%224e4bf-19d434b8520%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "CML Procession 2026"
         },
@@ -1724,7 +1663,7 @@
           "href": "https://photos.app.goo.gl/q9ZQbCLwovAEi1vV8",
           "image": {
             "alt": "Mother's Day 2026",
-            "src": "/images/synced/IMG_8973.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_8973.jpg?etag=W%2F%22125e49-19d4349e710%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Mother's Day 2026"
         },
@@ -1733,7 +1672,7 @@
           "href": "https://photos.app.goo.gl/sEYNxQSCZ4PRLwZr8",
           "image": {
             "alt": "Three Days Annual Retreat 2026",
-            "src": "/images/synced/8c8539ac-990c-4e7c-a5d2-d2b41a89db4a.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/8c8539ac-990c-4e7c-a5d2-d2b41a89db4a.JPG?etag=W%2F%22d0aef-19cadb73900%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Three Days Annual Retreat 2026"
         },
@@ -1742,7 +1681,7 @@
           "href": "https://photos.app.goo.gl/YFx93ncdtKiJz4V19",
           "image": {
             "alt": "100% Attendance on Christmas Mass",
-            "src": "/images/synced/1868084b-21a3-4c59-bbc7-8771821820e7.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/1868084b-21a3-4c59-bbc7-8771821820e7.JPG?etag=W%2F%22539ec-19c41a9e820%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "100% Attendance on Christmas Mass"
         },
@@ -1751,7 +1690,7 @@
           "href": "https://photos.app.goo.gl/t9DUSbrKBKaEGTXK9",
           "image": {
             "alt": "St Sebastian's Feast 2026",
-            "src": "/images/synced/PHOTO-2026-01-25-16-40-09.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2026-01-25-16-40-09.jpg?etag=W%2F%225a56b-19c41a8a3e8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "St Sebastian's Feast 2026"
         },
@@ -1760,7 +1699,7 @@
           "href": "https://photos.app.goo.gl/NEXJg4u54369942g8",
           "image": {
             "alt": "Punchiri Competition 2025",
-            "src": "/images/synced/555221a6-ad30-461f-9513-96ab08f2935a.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/555221a6-ad30-461f-9513-96ab08f2935a.JPG?etag=W%2F%225207f-19b8d6a61f0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Punchiri Competition 2025"
         },
@@ -1769,7 +1708,7 @@
           "href": "https://photos.app.goo.gl/UaiVyfhRxhirQYi89",
           "image": {
             "alt": "Christmas 2025",
-            "src": "/images/synced/IMG_6666.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_6666.jpg?etag=W%2F%22ea4ac-19b8d694c98%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Christmas 2025"
         },
@@ -1778,7 +1717,7 @@
           "href": "https://photos.app.goo.gl/w9aoAMNxcGTq1fo67",
           "image": {
             "alt": "Carol Singing Competition 2025",
-            "src": "/images/synced/20260628_124212.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_6436%20(1).jpg?etag=W%2F%2222bed5-19b464241d0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Carol Singing Competition 2025"
         },
@@ -1787,7 +1726,7 @@
           "href": "https://photos.app.goo.gl/HVLBmGEcAX4CWsYV9",
           "image": {
             "alt": "Thaiboosa 2025",
-            "src": "/images/synced/20260628_123824.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/283f9c03-2182-40e8-9e11-317b9d8f5dc8%202.JPG?etag=W%2F%2239934-19b4640f1e0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Thaiboosa 2025"
         },
@@ -1796,7 +1735,7 @@
           "href": "https://photos.app.goo.gl/y94m3djDzGMdpQbr9",
           "image": {
             "alt": "URHA Finalists 2025",
-            "src": "/images/synced/6f7e8c2a-ecbe-43ab-97e9-cfe9faf3a483.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/6f7e8c2a-ecbe-43ab-97e9-cfe9faf3a483.JPG?etag=W%2F%224cec9-19ae9877cd0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "URHA Finalists 2025"
         },
@@ -1805,7 +1744,7 @@
           "href": "https://photos.app.goo.gl/DCvsuZtPmpFUeYno8",
           "image": {
             "alt": "Holyween 2025",
-            "src": "/images/synced/f70a4810-8875-4545-8d44-e9d934b352a3.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/f70a4810-8875-4545-8d44-e9d934b352a3.JPG?etag=W%2F%22147e61-19a49b107d0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Holyween 2025"
         },
@@ -1814,7 +1753,7 @@
           "href": "https://photos.app.goo.gl/JRmZXrQYk3tBdnrr7",
           "image": {
             "alt": "October Rosary Last Day 2025",
-            "src": "/images/synced/IMG_6666.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_5559%202.jpg?etag=W%2F%22c8ab6-19a49918950%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "October Rosary Last Day 2025"
         },
@@ -1823,7 +1762,7 @@
           "href": "https://photos.app.goo.gl/XS6oRoFL4bfUaT4f6",
           "image": {
             "alt": "Regional Bible Kalolsavam Winners 2025",
-            "src": "/images/synced/PHOTO-2025-10-19-19-12-55.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2025-10-19-19-12-55.jpg?etag=W%2F%224a51f-19a05ed1d68%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Regional Bible Kalolsavam Winners 2025"
         },
@@ -1832,7 +1771,7 @@
           "href": "https://photos.app.goo.gl/UUpARw8VciZPy71fA",
           "image": {
             "alt": "Eparchial Day 2025",
-            "src": "/images/synced/53206ab8-99f1-4394-960f-b322ce9d8e70.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/53206ab8-99f1-4394-960f-b322ce9d8e70.JPG?etag=W%2F%223f8a3-199ce028258%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Eparchial Day 2025"
         },
@@ -1841,7 +1780,7 @@
           "href": "https://photos.app.goo.gl/YN9fNMxfcwHG6Uee6",
           "image": {
             "alt": "Parish Day 2025",
-            "src": "/images/synced/20250927_114756.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/20250927_114756.jpg?etag=W%2F%22ba883-199a0aa37b0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Parish Day 2025"
         },
@@ -1850,7 +1789,7 @@
           "href": "https://photos.app.goo.gl/ZQ7rsizWs134SwBJ6",
           "image": {
             "alt": "Catechism Scholarship Merit Exam 2025",
-            "src": "/images/synced/2029d2b3-eb76-4fe1-8629-f606b4f59222.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/2029d2b3-eb76-4fe1-8629-f606b4f59222.jpg?etag=W%2F%2242255-19971472118%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Catechism Scholarship Merit Exam 2025"
         },
@@ -1859,7 +1798,7 @@
           "href": "https://photos.app.goo.gl/PqKRgLd44C7VD8tC6",
           "image": {
             "alt": "Birmingham Bible Convention 2025",
-            "src": "/images/synced/08b3ee64-1603-4eed-b728-c2da1cf90783.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/08b3ee64-1603-4eed-b728-c2da1cf90783.JPG?etag=W%2F%2231f3b-19971455428%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Birmingham Bible Convention 2025"
         },
@@ -1868,7 +1807,7 @@
           "href": "https://photos.app.goo.gl/z2qwGBEVwyXr6Lcy8",
           "image": {
             "alt": "International Students Onam 2025",
-            "src": "/images/synced/PHOTO-2026-05-18-13-38-51.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2025-09-14-14-54-25%205.jpg?etag=W%2F%22d0fd-1994d444d90%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "International Students Onam 2025"
         },
@@ -1877,7 +1816,7 @@
           "href": "https://photos.app.goo.gl/hPZKvt1jhfUngbiE8",
           "image": {
             "alt": "Catechism Inauguration 2025",
-            "src": "/images/synced/b191cd09-fdeb-4de1-93d7-901eb7a4b914.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/b191cd09-fdeb-4de1-93d7-901eb7a4b914.JPG?etag=W%2F%22543f6-199296574f8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Catechism Inauguration 2025"
         },
@@ -1886,7 +1825,7 @@
           "href": "https://photos.app.goo.gl/vbKEUtyRCC5ZQ4DP9",
           "image": {
             "alt": "9th Priestly Ordination Anniversary 2025",
-            "src": "/images/synced/163dd6b5-bf5a-4dba-a150-ee740b92c508.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/163dd6b5-bf5a-4dba-a150-ee740b92c508.jpg?etag=W%2F%22463f6-1992963d6e8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "9th Priestly Ordination Anniversary 2025"
         },
@@ -1895,7 +1834,7 @@
           "href": "https://photos.app.goo.gl/W17CEminbNG9bCUg8",
           "image": {
             "alt": "Parents and Elders Gathering 2025",
-            "src": "/images/synced/40c3dc8f-9aa3-493d-ad51-78b2fde53f75___serialized1.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/40c3dc8f-9aa3-493d-ad51-78b2fde53f75___serialized1.jpg?etag=W%2F%22cb25a-1990475c0d0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Parents and Elders Gathering 2025"
         },
@@ -1904,7 +1843,7 @@
           "href": "https://photos.app.goo.gl/2EYUyVJuX4QU7isg7",
           "image": {
             "alt": "Men's Forum Summer BBQ 2025",
-            "src": "/images/synced/441292d9-f7bd-42df-aaab-db56fbd9c5d4___serialized1.jpeg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/441292d9-f7bd-42df-aaab-db56fbd9c5d4___serialized1.jpeg?etag=W%2F%22241819-198c696bbc0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Men's Forum Summer BBQ 2025"
         },
@@ -1913,7 +1852,7 @@
           "href": "https://photos.app.goo.gl/BPLxcEfvBnYSBYHb8",
           "image": {
             "alt": "Walsingham Pilgrimage 2025",
-            "src": "/images/synced/a61851ef-9e88-4f62-a42f-2a797a48c511.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/a61851ef-9e88-4f62-a42f-2a797a48c511.JPG?etag=W%2F%22681c7-1982de1f9a8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Walsingham Pilgrimage 2025"
         },
@@ -1922,7 +1861,7 @@
           "href": "https://photos.app.goo.gl/9JoUGUbQR4GgtvcD9",
           "image": {
             "alt": "Thirunal 2025",
-            "src": "/images/synced/IMG_1988.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_1988.jpg?etag=W%2F%222027d7-197e4915050%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Thirunal 2025"
         },
@@ -1931,7 +1870,7 @@
           "href": "https://photos.app.goo.gl/Z6Thq6AcKrZLrdm6A",
           "image": {
             "alt": "Word of God Challenge 2025",
-            "src": "/images/synced/PHOTO-2026-04-26-17-44-15-1.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/word%20of%20god%20challenge.JPG?etag=W%2F%2272fa1-197c014d058%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Word of God Challenge 2025"
         },
@@ -1940,7 +1879,7 @@
           "href": "https://photos.app.goo.gl/3Vq4MK53Bf1ivtyo9",
           "image": {
             "alt": "Sports Day 2025",
-            "src": "/images/synced/PHOTO-2025-09-14-14-54-25-5.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/sp%20day.jpg?etag=W%2F%2241d9e0-1979c5de280%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Sports Day 2025"
         },
@@ -1949,7 +1888,7 @@
           "href": "https://photos.app.goo.gl/A2J86R9eLBDAE6vB8",
           "image": {
             "alt": "Kudumba Koottayma Annual Gathering CSMEGB 2025",
-            "src": "/images/synced/0e92dca0-40d9-4d2d-9c03-2e7d8f91fd8f.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/0e92dca0-40d9-4d2d-9c03-2e7d8f91fd8f.JPG?etag=W%2F%223890d-1979d388ef8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Kudumba Koottayma Annual Gathering CSMEGB 2025"
         },
@@ -1958,7 +1897,7 @@
           "href": "https://photos.app.goo.gl/yK9FkgPjybeMtSQP8",
           "image": {
             "alt": "Mariyan Procession 2025",
-            "src": "/images/synced/9e5de405-f7d4-4a62-a77f-caceb14902b9.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/9e5de405-f7d4-4a62-a77f-caceb14902b9.JPG?etag=W%2F%2265641-1977b0b4e60%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Mariyan Procession 2025"
         },
@@ -1967,7 +1906,7 @@
           "href": "https://photos.app.goo.gl/T35gsMAL38ti3h4Q9",
           "image": {
             "alt": "Aylesford Pilgrimage 2025",
-            "src": "/images/synced/IMG_2285-2.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Screenshot%202025-06-17%20at%2000.09.23.png?etag=W%2F%2249a463-1977b016f08%22&sourceContentType=image%2Fpng&resize=1200,1200"
           },
           "title": "Aylesford Pilgrimage 2025"
         },
@@ -1976,7 +1915,7 @@
           "href": "https://photos.app.goo.gl/xYMjywpexxDekUjc6",
           "image": {
             "alt": "Zauruta 2025",
-            "src": "/images/synced/0ba0bfab-7bbc-4318-9ad4-840743eec1c8.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/0ba0bfab-7bbc-4318-9ad4-840743eec1c8.JPG?etag=W%2F%22718c3-1977aee40e0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Zauruta 2025"
         },
@@ -1985,7 +1924,7 @@
           "href": "https://photos.app.goo.gl/SPpDtfvkd7vYTnT6A",
           "image": {
             "alt": "Ezhuthiniruthu 2025",
-            "src": "/images/synced/a24da3a7-4cb6-4197-b86b-a75960b99997-2.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/a24da3a7-4cb6-4197-b86b-a75960b99997-2.JPG?etag=W%2F%2227eb0-19775dc2478%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Ezhuthiniruthu 2025"
         },
@@ -1994,7 +1933,7 @@
           "href": "https://photos.app.goo.gl/2HdcrQ2PhnFTZVc48",
           "image": {
             "alt": "Easter 2025",
-            "src": "/images/synced/8e52d1f5-2514-499a-a9d0-697236aa3820-2.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/8e52d1f5-2514-499a-a9d0-697236aa3820-2.JPG?etag=W%2F%2253133-197852891f0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Easter 2025"
         },
@@ -2003,7 +1942,7 @@
           "href": "https://photos.app.goo.gl/mdNUdqizJcapSGj99",
           "image": {
             "alt": "Good Friday 2025",
-            "src": "/images/synced/IMG_2132.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/02e77f62-29fe-4d67-867e-42d36aac5b7c%202-2.JPG?etag=W%2F%223c233-1978a439f68%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Good Friday 2025"
         },
@@ -2012,7 +1951,7 @@
           "href": "https://photos.app.goo.gl/H39ykWtQwezqk1op8",
           "image": {
             "alt": "Maundy Thursday 2025",
-            "src": "/images/synced/4d635d0a-a609-4ad0-bd67-42d0fb991e66-2.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/4d635d0a-a609-4ad0-bd67-42d0fb991e66-2.JPG?etag=W%2F%2224a74-1978a6690b8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Maundy Thursday 2025"
         },
@@ -2021,7 +1960,7 @@
           "href": "https://photos.app.goo.gl/KwMrRAC7wJ4PedjA6",
           "image": {
             "alt": "Palm Sunday 2025",
-            "src": "/images/synced/IMG_9954.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_9954.jpg?etag=W%2F%2214a10b-1978a7492a8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Palm Sunday 2025"
         },
@@ -2030,7 +1969,7 @@
           "href": "https://photos.app.goo.gl/na86L5g1LHyJ4Xtt7",
           "image": {
             "alt": "Easter 2024",
-            "src": "/images/synced/555221a6-ad30-461f-9513-96ab08f2935a.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/WhatsApp%20Image%202024-03-31%20at%208.43.31%E2%80%AFam%20(1).jpeg?etag=W%2F%221f240-19775c6b048%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Easter 2024"
         },
@@ -2039,7 +1978,7 @@
           "href": "https://photos.app.goo.gl/HxoJpsfUTbVTqaS28",
           "image": {
             "alt": "Good Friday 2024",
-            "src": "/images/synced/08b3ee64-1603-4eed-b728-c2da1cf90783.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/WhatsApp%20Image%202024-03-29%20at%203.57.10%E2%80%AFpm%20(1).jpeg?etag=W%2F%2226d90-19775bf9bc8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Good Friday 2024"
         },
@@ -2048,7 +1987,7 @@
           "href": "https://photos.app.goo.gl/myompC6iR86fGvRR9",
           "image": {
             "alt": "Maundy Thursday 2024",
-            "src": "/images/synced/7b64889a-daff-4e47-a71e-30453e6531f91.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/WhatsApp%20Image%202024-03-29%20at%2012.42.43%E2%80%AFam%20(1).jpeg?etag=W%2F%223c38c-19775cc51b0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Maundy Thursday 2024"
         },
@@ -2057,7 +1996,7 @@
           "href": "https://photos.app.goo.gl/wrHi4yVhNRZwfPj76",
           "image": {
             "alt": "Palm Sunday 2024",
-            "src": "/images/synced/cf7f6842-65e4-43f5-8ff1-6c649e9a10f2.JPG"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/WhatsApp%20Image%202024-03-25%20at%206.19.56%E2%80%AFam%20(2).jpeg?etag=W%2F%2239cc5-19775ca84c0%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Palm Sunday 2024"
         },
@@ -2066,7 +2005,7 @@
           "href": "https://photos.app.goo.gl/jhMN9fu752SfdpuB6",
           "image": {
             "alt": "Pastoral Visit Sept 2024",
-            "src": "/images/synced/20260628_124212.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/WhatsApp%20Image%202024-09-16%20at%2011.22.53%E2%80%AFpm%20(1).jpeg?etag=W%2F%2226d5c-19775c8c770%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Pastoral Visit Sept 2024"
         },
@@ -2075,7 +2014,7 @@
           "href": "https://photos.app.goo.gl/JBciiQ8PAyzu9PDV7",
           "image": {
             "alt": "Catechism Annual Day 2024",
-            "src": "/images/synced/Ad47.jpeg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Ad47.jpeg?etag=W%2F%2237e6b-19775ce12e8%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Catechism Annual Day 2024"
         },
@@ -2084,7 +2023,7 @@
           "href": "https://photos.app.goo.gl/YybfQbLn7LGDSLXi7",
           "image": {
             "alt": "Parish Feast 2019",
-            "src": "/images/synced/20260628_123824.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/St%20B%20M%20%20Saltley%20Thirunal%202019%2000083.jpg?etag=W%2F%226eb4f5-197abb24708%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Parish Feast 2019"
         },
@@ -2093,7 +2032,7 @@
           "href": "https://photos.app.goo.gl/fe7fdVhvJf8tMh8i6",
           "image": {
             "alt": "Parish & Catechism Day 2019",
-            "src": "/images/synced/IMG_6666.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/WhatsApp%20Image%202019-09-22%20at%2011.22.12.jpeg?etag=W%2F%2228d04-1977830a780%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Parish & Catechism Day 2019"
         },
@@ -2102,7 +2041,7 @@
           "href": "https://photos.app.goo.gl/FGsSMjgaCwtbWkT9A",
           "image": {
             "alt": "Parish Feast 2018",
-            "src": "/images/synced/PHOTO-2018-10-07-16-40-38.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2018-10-07-16-40-38.jpg?etag=W%2F%2232838-197abaf7848%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "Parish Feast 2018"
         },
@@ -2111,7 +2050,7 @@
           "href": "https://photos.app.goo.gl/tZrBVZGZoe9dgRE76",
           "image": {
             "alt": "St Benedict Mission Declaration 30 Nov 2018",
-            "src": "/images/synced/3.jpg"
+            "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/3.jpg?etag=W%2F%221d3ae-19778d76700%22&sourceContentType=image%2Fjpeg&resize=1200,1200"
           },
           "title": "St Benedict Mission Declaration 30 Nov 2018"
         },
@@ -2252,11 +2191,11 @@
           "images": [
             {
               "alt": "Altar Servers logo",
-              "src": "/images/synced/PHOTO-2026-05-18-13-38-51.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Altar%20Servers%20logo%20in%20transparent.png?etag=W%2F%221b105d-685bd24c%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=212%2B212"
             },
             {
               "alt": "Altar servers of St. Benedict Mission",
-              "src": "/images/synced/PHOTO-2026-04-26-17-44-15-1.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Copilot_20250625_095015.png?etag=%2228c0bf-685bb85b%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=360%2B240"
             }
           ],
           "quotes": [
@@ -2292,15 +2231,15 @@
           "images": [
             {
               "alt": "Catechism",
-              "src": "/images/synced/PHOTO-2025-09-14-14-54-25-5.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/catechism.png?etag=W%2F%221ecc5-19782e53d58%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=218%2B218&extract=0%2B67%2B218%2B73"
             },
             {
               "alt": "Jesus teaching",
-              "src": "/images/synced/IMG_2285-2.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Jesus%20teaching%20picture.png?etag=W%2F%2226f71b-19782dd2ed8%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=364%2B364"
             },
             {
               "alt": "Catechism Calendar 2026-27",
-              "src": "/images/synced/IMG_2132.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Catechism%20Calendar%202026%20-27.png?etag=W%2F%22b0752-1a0d876c710%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=922%2B1304"
             }
           ],
           "quotes": [
@@ -2342,11 +2281,11 @@
           "images": [
             {
               "alt": "Angel singing",
-              "src": "/images/synced/555221a6-ad30-461f-9513-96ab08f2935a.JPG"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Angel%20singing%20picture.png?etag=W%2F%2235ae5b-6852acf1%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=183%2B275"
             },
             {
               "alt": "St. Benedict Mission choir",
-              "src": "/images/synced/08b3ee64-1603-4eed-b728-c2da1cf90783.JPG"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/choir%20photo.jpg?etag=%224020a-685013f2%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=465%2B349"
             }
           ],
           "quotes": [
@@ -2378,15 +2317,15 @@
           "images": [
             {
               "alt": "CML logo",
-              "src": "/images/synced/7b64889a-daff-4e47-a71e-30453e6531f91.JPG"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/CML%20logo.png?etag=%2220970e-684f59b9%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=147%2B145"
             },
             {
               "alt": "CML members",
-              "src": "/images/synced/cf7f6842-65e4-43f5-8ff1-6c649e9a10f2.JPG"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2025-06-02-17-13-41.jpg?etag=W%2F%22559d6-68509bf2%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=638%2B479"
             },
             {
               "alt": "CML 2025",
-              "src": "/images/synced/20260628_124212.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/cml%202025.jpg?etag=%2226054-685012c4%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=950%2B268"
             }
           ],
           "quotes": [],
@@ -2408,7 +2347,7 @@
           "images": [
             {
               "alt": "Living Stone Ministry",
-              "src": "/images/synced/20260628_123824.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/PHOTO-2025-09-14-14-54-25%206.jpg?etag=W%2F%22e83a-68da53fc%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=570%2B426"
             }
           ],
           "quotes": [],
@@ -2456,19 +2395,19 @@
           "images": [
             {
               "alt": "Men's Forum logo",
-              "src": "/images/synced/IMG_6666.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/IMG_1225-removebg-preview.png?etag=%2256fcc-684f5c51%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=152%2B152"
             },
             {
               "alt": "Men's Forum",
-              "src": "/images/synced/PHOTO-2026-05-18-13-38-51.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Copilot_20250620_092024.png?etag=W%2F%2225e45f-685519d6%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=174%2B174"
             },
             {
               "alt": "Men's Forum gathering",
-              "src": "/images/synced/PHOTO-2026-04-26-17-44-15-1.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/mens.jpg?etag=%224012d-68501318%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=445%2B334"
             },
             {
               "alt": "Father's Day 2025",
-              "src": "/images/synced/PHOTO-2025-09-14-14-54-25-5.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Fathers%20day%202025.jpg?etag=%223bb6f-685011c2%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=958%2B228"
             }
           ],
           "quotes": [
@@ -2496,11 +2435,11 @@
           "images": [
             {
               "alt": "Prayer Groups",
-              "src": "/images/synced/IMG_2285-2.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Copilot_20250619_120337.png?etag=W%2F%221a2a70-6853ee9c%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=262%2B262"
             },
             {
               "alt": "Prayer group gathering",
-              "src": "/images/synced/IMG_2132.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Screenshot%202025-06-19%20113825.png?etag=%22dc20-6853e8d1%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=493%2B689"
             }
           ],
           "quotes": [
@@ -2540,7 +2479,7 @@
           "images": [
             {
               "alt": "Savio Friends logo",
-              "src": "/images/synced/555221a6-ad30-461f-9513-96ab08f2935a.JPG"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Savio%20Friends%20Logo.jpg?etag=W%2F%227086-685bbed9%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=158%2B158"
             }
           ],
           "quotes": [],
@@ -2563,11 +2502,11 @@
           "images": [
             {
               "alt": "SMYM logo",
-              "src": "/images/synced/08b3ee64-1603-4eed-b728-c2da1cf90783.JPG"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/SMYM%20LOGO.png?etag=%22fe62-6853f06d%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=134%2B157"
             },
             {
               "alt": "SMYM",
-              "src": "/images/synced/7b64889a-daff-4e47-a71e-30453e6531f91.JPG"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Gemini_Generated_Image_4b11ry4b11ry4b11.png?etag=W%2F%226dd20b-68552386%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=284%2B284"
             }
           ],
           "quotes": [
@@ -2635,11 +2574,11 @@
           "images": [
             {
               "alt": "Women's Forum",
-              "src": "/images/synced/cf7f6842-65e4-43f5-8ff1-6c649e9a10f2.JPG"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/Copilot_20250620_093023.png?etag=W%2F%22290305-68551ca5%22&sourceContentType=image%2Fpng&ignoreAspectRatio&resize=200%2B200&extract=3%2B0%2B197%2B197"
             },
             {
               "alt": "Women's Forum 2025",
-              "src": "/images/synced/20260628_124212.jpg"
+              "src": "https://impro.usercontent.one/appid/oneComWsb/domain/stbenedictmission.org/media/stbenedictmission.org/onewebmedia/womens%20forum%202025.jpg?etag=%223eac4-68501272%22&sourceContentType=image%2Fjpeg&ignoreAspectRatio&resize=477%2B358"
             }
           ],
           "quotes": [
@@ -2766,7 +2705,7 @@
     "We’re St. Benedict Mission — a joyful Malayalam-speaking Catholic community in Saltley. Whether you’ve been here for years or you’re walking in for the first time, there’s a place for you at Sunday Qurbana.": "ഞങ്ങൾ സെൻ്റ് ബെനഡിക്റ്റ് മിഷൻ ആണ് - സാൾട്ട്‌ലിയിലെ മലയാളം സംസാരിക്കുന്ന സന്തോഷകരമായ ഒരു കത്തോലിക്കാ സമൂഹം. നിങ്ങൾ വർഷങ്ങളായി ഇവിടെയാണെങ്കിലും അല്ലെങ്കിൽ നിങ്ങൾ ആദ്യമായി നടക്കുകയാണെങ്കിലും, ഞായറാഴ്ച കുർബാനയിൽ നിങ്ങൾക്കായി ഒരു സ്ഥലമുണ്ട്.",
     "One hour. A lot of grace.": "ഒരു മണിക്കൂർ. ഒരുപാട് കൃപ.",
     "See What’s Happening": "എന്താണ് സംഭവിക്കുന്നതെന്ന് കാണുക",
-    "Every Sunday at 7:30 am and 11:00 am": "എല്ലാ ഞായറാഴ്ചയും രാവിലെ 11:00 മണിക്ക്",
+    "Every Sunday at 11:00 am": "എല്ലാ ഞായറാഴ്ചയും രാവിലെ 11:00 മണിക്ക്",
     "We gather every Sunday at 11:00 am for Malayalam Qurbana in the Syro-Malabar Rite. Come a little early, bring your family, and stay for a friendly hello after Mass.": "സീറോ മലബാർ റീത്തിൽ മലയാളം കുർബാനയ്ക്കായി ഞങ്ങൾ എല്ലാ ഞായറാഴ്ചയും രാവിലെ 11:00 മണിക്ക് ഒത്തുകൂടുന്നു. കുർബാനയ്ക്ക് ശേഷം അൽപ്പം നേരത്തെ വരൂ, കുടുംബത്തെ കൂട്ടിക്കൊണ്ടു വരൂ.",
     "Pray with us.": "ഞങ്ങളോടൊപ്പം പ്രാർത്ഥിക്കുക.",
     "Malayalam Qurbana, Syro-Malabar Rite": "മലയാളം കുർബാന, സീറോ മലബാർ റീത്ത്",
@@ -2784,9 +2723,9 @@
     "What we’re about": "നമ്മൾ എന്തിനെക്കുറിച്ചാണ്",
     "We’re a Syro-Malabar community that prays together, celebrates together, and looks out for one another — right here in Birmingham.": "ഞങ്ങൾ ഒരുമിച്ച് പ്രാർത്ഥിക്കുകയും ഒരുമിച്ച് ആഘോഷിക്കുകയും പരസ്‌പരം നോക്കുകയും ചെയ്യുന്ന ഒരു സീറോ മലബാർ കമ്മ്യൂണിറ്റിയാണ് - ഇവിടെ ബർമിങ്ങാമിൽ.",
     "The additional parking is a two-minute walk from the church": "അധിക പാർക്കിംഗ് പള്ളിയിൽ നിന്ന് രണ്ട് മിനിറ്റ് നടക്കണം",
-    "Extra parking: St Saviours Road, B8 1EP": "അധിക പാർക്കിംഗ്: മോസ്ക് കാർ പാർക്ക് (270 Bridge Road, Birmingham B8 1TB)",
+    "Extra parking: St Saviours Road, B8 1EP": "അധിക പാർക്കിംഗ്: സെൻ്റ് സേവിയേഴ്സ് റോഡ്, B8 1EP",
     "“For where two or three gather in my name, there am I with them.”": "“രണ്ടോ മൂന്നോ പേർ എൻ്റെ നാമത്തിൽ എവിടെ കൂടുന്നുവോ അവിടെ ഞാൻ അവരോടുകൂടെയുണ്ട്.”",
-    "Additional car parking at the mosque car park nearby (What3Words: 270 Bridge Road, Birmingham B8 1TB)": "സെൻ്റ് സേവിയേഴ്‌സ് റോഡിലെ B8 1EP-ൽ പ്രത്യേക എൻട്രിയും എക്‌സിറ്റും ഉള്ള അധിക കാർ പാർക്കിംഗ്",
+    "Additional car parking with separate entry and exit at B8 1EP, St Saviours Road": "സെൻ്റ് സേവിയേഴ്‌സ് റോഡിലെ B8 1EP-ൽ പ്രത്യേക എൻട്രിയും എക്‌സിറ്റും ഉള്ള അധിക കാർ പാർക്കിംഗ്",
     "We thankfully remember the local ordinaries and mission priests who welcomed Syro-Malabar families and provided pastoral care and support.": "സീറോ മലബാർ കുടുംബങ്ങളെ സ്വാഗതം ചെയ്യുകയും അജപാലന പരിപാലനവും പിന്തുണയും നൽകുകയും ചെയ്ത നാട്ടിലെ സാധാരണക്കാരേയും മിഷൻ വൈദികരേയും നന്ദിയോടെ സ്മരിക്കുന്നു.",
     "People who are glad you’re here.": "നിങ്ങൾ ഇവിടെ വന്നതിൽ സന്തോഷിക്കുന്ന ആളുകൾ.",
     "Matthew 18:20": "മത്തായി 18:20",
@@ -2853,7 +2792,7 @@
     "St. Benedict Voice": "സെൻ്റ് ബെനഡിക്റ്റ് വോയ്സ്",
     "Let’s make it easy to visit.": "സന്ദർശിക്കുന്നത് എളുപ്പമാക്കാം.",
     "Prayers & Bible": "പ്രാർത്ഥനകളും ബൈബിളും",
-    "Sunday Qurbana at 7:30 am and 11:00 am": "ഞായറാഴ്ച രാവിലെ 11ന് കുർബാന",
+    "Sunday Qurbana at 11:00 am": "ഞായറാഴ്ച രാവിലെ 11ന് കുർബാന",
     "Plan a Visit": "ഒരു സന്ദർശനം ആസൂത്രണം ചെയ്യുക",
     "Member registration, Gift Aid declaration, private event booking and standing order forms.": "അംഗ രജിസ്ട്രേഷൻ, ഗിഫ്റ്റ് എയ്ഡ് ഡിക്ലറേഷൻ, സ്വകാര്യ ഇവൻ്റ് ബുക്കിംഗ്, സ്റ്റാൻഡിംഗ് ഓർഡർ ഫോമുകൾ.",
     "Not sure yet": "ഇതുവരെ ഉറപ്പില്ല",
@@ -2866,7 +2805,7 @@
     "0121 327 0585 (mobile 07470 017 082)": "0121 327 0585 (മൊബൈൽ 07470 017 082)",
     "Your name": "നിങ്ങളുടെ പേര്",
     "Stations of the Cross in English and Malayalam, St. Sebastian prayer and the POC Bible.": "ഇംഗ്ലീഷിലും മലയാളത്തിലും കുരിശിൻ്റെ സ്‌റ്റേഷനുകൾ, സെൻ്റ് സെബാസ്റ്റ്യൻ പ്രാർത്ഥനയും പിഒസി ബൈബിളും.",
-    "Sunday Qurbana, 7:30 am and 11:00 am": "ഞായറാഴ്ച കുർബാന, 11.00",
+    "Sunday Qurbana, 11:00 am": "ഞായറാഴ്ച കുർബാന, 11.00",
     "Thank you. We received your request and someone from our team will be in touch soon.": "നന്ദി. നിങ്ങളുടെ അഭ്യർത്ഥന ഞങ്ങൾക്ക് ലഭിച്ചു, ഞങ്ങളുടെ ടീമിലെ ആരെങ്കിലും ഉടൻ ബന്ധപ്പെടും.",
     "Service": "സേവനം",
     "Email address": "ഇമെയിൽ വിലാസം",
@@ -2884,7 +2823,7 @@
     "Parish Newsletter": "ഇടവക വാർത്താക്കുറിപ്പ്",
     "mass-schedule.txt": "mass-schedule.txt",
     "Sunday Qurbana times, feast days and where to find the latest schedule.": "ഞായറാഴ്ച കുർബാന സമയങ്ങൾ, പെരുന്നാൾ ദിവസങ്ങൾ, ഏറ്റവും പുതിയ ഷെഡ്യൂൾ എവിടെ കണ്ടെത്താം.",
-    "Additional car parking is available at the mosque car park nearby. What3Words: 270 Bridge Road, Birmingham B8 1TB.": "സെൻ്റ് സേവിയേഴ്‌സ് റോഡിലെ B8 1EP-ൽ, പള്ളിയിൽ നിന്ന് രണ്ട് മിനിറ്റ് നടക്കാൻ പ്രത്യേക പ്രവേശനവും എക്സിറ്റും സഹിതം അധിക കാർ പാർക്കിംഗ് ലഭ്യമാണ്.",
+    "Additional car parking with separate entry and exit at St Saviours Road, B8 1EP, a two-minute walk from the church.": "സെൻ്റ് സേവിയേഴ്‌സ് റോഡിലെ B8 1EP-ൽ പ്രത്യേക പ്രവേശനവും പുറത്തുകടക്കലും ഉള്ള അധിക കാർ പാർക്കിംഗ്, പള്ളിയിൽ നിന്ന് രണ്ട് മിനിറ്റ് നടത്തം.",
     "Weekly parish news, upcoming feasts, Mass times and ministry updates.": "പ്രതിവാര ഇടവക വാർത്തകൾ, വരാനിരിക്കുന്ന വിരുന്നുകൾ, കുർബാന സമയങ്ങൾ, ശുശ്രൂഷാ അപ്ഡേറ്റുകൾ.",
     "View or download the Mass Schedule, St. Benedict Voice newsletter, Catechism Calendar and parish forms. All resources are maintained here on our own website.": "മാസ് ഷെഡ്യൂൾ, സെൻ്റ് ബെനഡിക്റ്റ് വോയ്‌സ് വാർത്താക്കുറിപ്പ്, മതബോധന കലണ്ടർ, ഇടവക ഫോമുകൾ എന്നിവ കാണുക അല്ലെങ്കിൽ ഡൗൺലോഡ് ചെയ്യുക. എല്ലാ വിഭവങ്ങളും ഞങ്ങളുടെ സ്വന്തം വെബ്സൈറ്റിൽ ഇവിടെ പരിപാലിക്കപ്പെടുന്നു.",
     "Published every Sunday": "എല്ലാ ഞായറാഴ്ചയും പ്രസിദ്ധീകരിക്കുന്നു",
@@ -2892,7 +2831,7 @@
     "Read newsletter": "വാർത്താക്കുറിപ്പ് വായിക്കുക",
     "parish-newsletter.txt": "parish-newsletter.txt",
     "Feast-day and additional Mass times are published in the weekly St. Benedict Voice newsletter on this website.": "ഈ വെബ്‌സൈറ്റിലെ സെൻ്റ് ബെനഡിക്റ്റ് വോയ്‌സ് വാർത്താക്കുറിപ്പിൽ പെരുന്നാൾ ദിനവും അധിക കുർബാന സമയങ്ങളും പ്രസിദ്ധീകരിക്കുന്നു.",
-    "Sunday: Malayalam Holy Qurbana at 7:30 am and 11:00 am, Syro-Malabar Rite. Weekdays: see newsletter for times.": "ഞായറാഴ്ച: മലയാളം കുർബാന രാവിലെ 11:00, സീറോ മലബാർ റീത്ത്.",
+    "Sunday: Malayalam Qurbana at 11:00 am, Syro-Malabar Rite.": "ഞായറാഴ്ച: മലയാളം കുർബാന രാവിലെ 11:00, സീറോ മലബാർ റീത്ത്.",
     "Venue: Our Lady of the Rosary & St. Terese of Lisieux RC Church, 141 Parkfield Road, Saltley, Birmingham B8 3BB.": "സ്ഥലം: ഔർ ലേഡി ഓഫ് ദി റോസറി & സെൻ്റ് തെരേസ് ഓഫ് ലിസിയൂക്സ് ആർസി ചർച്ച്, 141 പാർക്ക്ഫീൽഡ് റോഡ്, സാൾട്ട്ലി, ബർമിംഗ്ഹാം B8 3BB.",
     "St. Benedict Voice is published every Sunday for our parish family.": "സെൻ്റ് ബെനഡിക്റ്റ് വോയ്സ് എല്ലാ ഞായറാഴ്ചയും ഞങ്ങളുടെ ഇടവക കുടുംബത്തിനായി പ്രസിദ്ധീകരിക്കുന്നു.",
     "Catechism Calendar": "മതബോധന കലണ്ടർ",
@@ -3021,6 +2960,7 @@
     "Privacy": "സ്വകാര്യത",
     "Thank you — message received.": "നന്ദി - സന്ദേശം ലഭിച്ചു.",
     "Your details are used only to respond to your message and are never shared outside the parish.": "നിങ്ങളുടെ സന്ദേശത്തോട് പ്രതികരിക്കാൻ മാത്രമാണ് നിങ്ങളുടെ വിശദാംശങ്ങൾ ഉപയോഗിക്കുന്നത്, ഇടവകയ്ക്ക് പുറത്ത് ഒരിക്കലും പങ്കിടില്ല.",
+    "Additional car parking facilities with separate entry and exit are available at B8 1EP, St Saviours Road. It is a two-minute walking distance to the church.": "പ്രത്യേക എൻട്രിയും എക്സിറ്റും ഉള്ള അധിക കാർ പാർക്കിംഗ് സൗകര്യങ്ങൾ B8 1EP, സെൻ്റ് സേവിയേഴ്സ് റോഡിൽ ലഭ്യമാണ്. പള്ളിയിലേക്ക് രണ്ട് മിനിറ്റ് നടക്കാനുള്ള ദൂരമുണ്ട്.",
     "Your message has been saved. A member of our parish team will be in touch soon.": "നിങ്ങളുടെ സന്ദേശം സംരക്ഷിച്ചു. ഞങ്ങളുടെ ഇടവക ടീമിലെ ഒരു അംഗം ഉടൻ ബന്ധപ്പെടും.",
     "Follow parish life on Instagram.": "Instagram-ൽ ഇടവക ജീവിതം പിന്തുടരുക.",
     "Your privacy is important to us. Personal information shared through this website is used only to respond to your enquiry, prayer request or visit request.": "നിങ്ങളുടെ സ്വകാര്യത ഞങ്ങൾക്ക് പ്രധാനമാണ്. ഈ വെബ്‌സൈറ്റിലൂടെ പങ്കിടുന്ന വ്യക്തിഗത വിവരങ്ങൾ നിങ്ങളുടെ അന്വേഷണത്തിനോ പ്രാർത്ഥനാ അഭ്യർത്ഥനകളോ സന്ദർശന അഭ്യർത്ഥനയോടോ പ്രതികരിക്കാൻ മാത്രമാണ് ഉപയോഗിക്കുന്നത്.",
@@ -3382,6 +3322,7 @@
     "Plan Your Visit": "നിങ്ങളുടെ സന്ദർശനം ആസൂത്രണം ചെയ്യുക",
     "Find our address and mission director's contact details, see the map, or send us a message using the form below. Everything is here on our own website.": "ഞങ്ങളുടെ വിലാസവും മിഷൻ ഡയറക്ടറുടെ കോൺടാക്റ്റ് വിശദാംശങ്ങളും കണ്ടെത്തുക, മാപ്പ് കാണുക അല്ലെങ്കിൽ ചുവടെയുള്ള ഫോം ഉപയോഗിച്ച് ഞങ്ങൾക്ക് ഒരു സന്ദേശം അയയ്ക്കുക. എല്ലാം ഇവിടെ ഞങ്ങളുടെ സ്വന്തം വെബ്സൈറ്റിൽ ഉണ്ട്.",
     "Birmingham, B8 3QU": "ബർമിംഗ്ഹാം, B8 3QU",
+    "Additional car parking is available with separate entry and exit at St Saviours Road, B8 1EP, a two-minute walk from the church.": "സെൻ്റ് സേവിയേഴ്‌സ് റോഡിലെ B8 1EP-ൽ, പള്ളിയിൽ നിന്ന് രണ്ട് മിനിറ്റ് നടക്കാൻ പ്രത്യേക പ്രവേശനവും എക്സിറ്റും സഹിതം അധിക കാർ പാർക്കിംഗ് ലഭ്യമാണ്.",
     "Venue: Our Lady of the Rosary & St. Terese of Lisieux RC Church, 141 Parkfield Road, Saltley, Birmingham B8 3QU.": "സ്ഥലം: ഔർ ലേഡി ഓഫ് ദി റോസറി & സെൻ്റ് തെരേസ് ഓഫ് ലിസിയൂക്സ് ആർസി ചർച്ച്, 141 പാർക്ക്ഫീൽഡ് റോഡ്, സാൾട്ട്ലി, ബർമിംഗ്ഹാം B8 3QU.",
     "A safe, welcoming and respectful parish.": "സുരക്ഷിതവും സ്വാഗതാർഹവും ആദരവുമുള്ള ഇടവക.",
     "Independent, confidential support for adults who have experienced abuse by someone in the Church. Monday–Friday 9am–9pm, Saturday 9am–1pm, Sunday 1pm–5pm.": "സഭയിലെ ഒരാളുടെ ദുരുപയോഗം അനുഭവിച്ച മുതിർന്നവർക്ക് സ്വതന്ത്രവും രഹസ്യാത്മകവുമായ പിന്തുണ. തിങ്കൾ-വെള്ളി 9am-9pm, ശനിയാഴ്ച 9am-1pm, ഞായറാഴ്ച 1pm-5pm.",
@@ -3400,7 +3341,7 @@
     "in Birmingham.": "ബർമിംഗ്ഹാമിൽ.",
     "St. Benedict Mission is a Syro-Malabar Catholic mission in Saltley, Birmingham, part of the Eparchy of Great Britain. Everyone is welcome at our Sunday Qurbana.": "ഗ്രേറ്റ് ബ്രിട്ടൻ്റെ എപ്പാർക്കിയുടെ ഭാഗമായ ബർമിംഗ്ഹാമിലെ സാൾട്ട്‌ലിയിലുള്ള സീറോ മലബാർ കാത്തലിക് മിഷനാണ് സെൻ്റ് ബെനഡിക്റ്റ് മിഷൻ. ഞായറാഴ്ച കുർബാനയിലേക്ക് ഏവർക്കും സ്വാഗതം.",
     "Read the Newsletter": "വാർത്താക്കുറിപ്പ് വായിക്കുക",
-    "Sundays at 7:30 am and 11:00 am.": "ഞായറാഴ്ചകളിൽ രാവിലെ 11.00.",
+    "Sundays at 11:00 am.": "ഞായറാഴ്ചകളിൽ രാവിലെ 11.00.",
     "Come to Mass": "കുർബാനയ്ക്ക് വരൂ",
     "B8 3QU, United Kingdom": "B8 3QU, യുണൈറ്റഡ് കിംഗ്ഡം",
     "We celebrate Malayalam Qurbana in the Syro-Malabar Rite every Sunday at Our Lady of the Rosary & St. Terese of Lisieux RC Church. Check the weekly newsletter for feast-day and additional Mass times.": "എല്ലാ ഞായറാഴ്ചയും സീറോ മലബാർ റീത്തിൽ ഞങ്ങൾ മലയാളം കുർബാന ആഘോഷിക്കുന്നു. പെരുന്നാൾ ദിനത്തിനും അധിക കുർബാന സമയങ്ങൾക്കുമായി പ്രതിവാര വാർത്താക്കുറിപ്പ് പരിശോധിക്കുക.",
@@ -3418,7 +3359,7 @@
     "Come worship with us.": "ഞങ്ങളോടൊപ്പം ആരാധന നടത്തുക.",
     "Birmingham B8 3QU, UK": "ബിർമിംഗ്ഹാം B8 3QU, യുകെ",
     "Visit us": "ഞങ്ങളെ സന്ദർശിക്കൂ",
-    "Join us for Sunday Qurbana at 7:30 am and 11:00 am, or share a prayer request with our team. Newsletters, forms and official links are available on our Resources page.": "ഞായറാഴ്ച രാവിലെ 11:00 മണിക്ക് കുർബാനയിൽ ഞങ്ങളോടൊപ്പം ചേരുക, അല്ലെങ്കിൽ ഞങ്ങളുടെ ടീമുമായി ഒരു പ്രാർത്ഥനാ അഭ്യർത്ഥന പങ്കിടുക. വാർത്താക്കുറിപ്പുകളും ഫോമുകളും ഔദ്യോഗിക ലിങ്കുകളും ഞങ്ങളുടെ റിസോഴ്‌സ് പേജിൽ ലഭ്യമാണ്.",
+    "Join us for Sunday Qurbana at 11:00 am, or share a prayer request with our team. Newsletters, forms and official links are available on our Resources page.": "ഞായറാഴ്ച രാവിലെ 11:00 മണിക്ക് കുർബാനയിൽ ഞങ്ങളോടൊപ്പം ചേരുക, അല്ലെങ്കിൽ ഞങ്ങളുടെ ടീമുമായി ഒരു പ്രാർത്ഥനാ അഭ്യർത്ഥന പങ്കിടുക. വാർത്താക്കുറിപ്പുകളും ഫോമുകളും ഔദ്യോഗിക ലിങ്കുകളും ഞങ്ങളുടെ റിസോഴ്‌സ് പേജിൽ ലഭ്യമാണ്.",
     "Christmas Season": "ക്രിസ്തുമസ് കാലം",
     "Advent": "ആഗമനകാലം",
     "Lent": "നോമ്പുകാലം",
@@ -3427,7 +3368,7 @@
     "Ordinary Time": "സാധാരണ കാലം",
     "Next Qurbana": "അടുത്ത കുർബാന",
     "We couldn't save your request. Please try again.": "നിങ്ങളുടെ അഭ്യർത്ഥന സംരക്ഷിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
-    "Parking at B8 1EP · 2 min walk": "മോസ്ക് കാർ പാർക്ക് · What3Words",
+    "Parking at B8 1EP · 2 min walk": "B8 1EP-യിൽ പാർക്കിംഗ് · 2 മിനിറ്റ് നടത്തം",
     "Come as you are": "നിങ്ങൾ ഇരിക്കുന്നതുപോലെ വരൂ",
     "No pressure, no dress code worries — just come as you are.": "സമ്മർദ്ദമില്ല, വസ്ത്രധാരണത്തെക്കുറിച്ച് ആശങ്കയില്ല — നിങ്ങൾ ഇരിക്കുന്നതുപോലെ വരൂ.",
     "Add Sunday Qurbana to calendar": "ഞായർ കുർബാന കലണ്ടറിൽ ചേർക്കുക",
@@ -3525,7 +3466,7 @@
     "We couldn't find that church group.": "ആ സഭാ സംഘം കണ്ടെത്താനായില്ല.",
     "Open church in Maps": "പള്ളി Maps-ൽ തുറക്കുക",
     "Open car park in Maps": "കാർ പാർക്ക് Maps-ൽ തുറക്കുക",
-    "Copy B8 1EP": "കാർ പാർക്ക് ലൊക്കേഷൻ പകർത്തുക",
+    "Copy B8 1EP": "B8 1EP പകർത്തുക",
     "Pinch or scroll to zoom · drag to move the map": "സൂം ചെയ്യാൻ പിഞ്ച് അല്ലെങ്കിൽ സ്ക്രോൾ ചെയ്യുക · മാപ്പ് നീക്കാൻ വലിച്ചിടുക",
     "Skip to main content": "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക",
     "Map loading…": "മാപ്പ് ലോഡ് ചെയ്യുന്നു…",
@@ -3543,7 +3484,7 @@
     "Altar servers, choir, catechism, prayer groups, youth and fellowship groups. Tap a group to find out more, or contact us to join.": "ബലിപീഠ സഹായികൾ, ഗായകസംഘം, മതബോധനം, പ്രാർത്ഥനാ സംഘങ്ങൾ, യുവജനവും കൂട്ടായ്മകളും. കൂടുതൽ അറിയാൻ ഒരു ഗ്രൂപ്പിൽ ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ചേരാൻ ഞങ്ങളെ ബന്ധപ്പെടുക.",
     "Newsletter and resources": "വാർത്താക്കുറിപ്പും വിഭവങ്ങളും",
     "The weekly St. Benedict Voice newsletter, prayer texts, forms and parish links.": "ആഴ്ചതോറുമുള്ള സെന്റ് ബെനഡിക്ട് വോയ്‌സ് വാർത്താക്കുറിപ്പ്, പ്രാർത്ഥനാ പാഠങ്ങൾ, ഫോമുകൾ, പാരിഷ് ലിങ്കുകൾ.",
-    "Coming for the first time, or asking for prayers for someone? Send us a message on the Contact page — we read every message.": "ആദ്യമായി വരുകയാണോ, അല്ലെങ്കിൽ ആരെങ്കിലും വേണ്ടി പ്രാർത്ഥന ആവശ്യപ്പെടുന്നുണ്ടോ? താഴെയുള്ള ഫോം ഉപയോഗിക്കൂ — എല്ലാ സന്ദേശങ്ങളും ഞങ്ങൾ വായിക്കുന്നു.",
+    "Coming for the first time, or asking for prayers for someone? Use the form below — we read every message.": "ആദ്യമായി വരുകയാണോ, അല്ലെങ്കിൽ ആരെങ്കിലും വേണ്ടി പ്രാർത്ഥന ആവശ്യപ്പെടുന്നുണ്ടോ? താഴെയുള്ള ഫോം ഉപയോഗിക്കൂ — എല്ലാ സന്ദേശങ്ങളും ഞങ്ങൾ വായിക്കുന്നു.",
     "Our Lady of the Rosary Church, Saltley": "അവർ ലേഡി ഓഫ് ദ റോസറി പള്ളി, സാൾട്ട്ലി",
     "Mass times, newsletter and forms": "കുർബാന സമയങ്ങൾ, വാർത്താക്കുറിപ്പ്, ഫോമുകൾ",
     "Mass schedule, the St. Benedict Voice newsletter, the catechism calendar and parish forms — all in one place.": "കുർബാന സമയക്രമം, സെന്റ് ബെനഡിക്ട് വോയ്‌സ് വാർത്താക്കുറിപ്പ്, മതബോധന കലണ്ടർ, പാരിഷ് ഫോമുകൾ — എല്ലാം ഒരിടത്ത്.",
@@ -3657,7 +3598,7 @@
     "Men's Forum Annual Picnic 2026 at St. Benedict Mission": "സെന്റ് ബെനഡിക്ട് മിഷനിലെ പുരുഷ ഫോറം വാർഷിക പിക്നിക് 2026",
     "You are very welcome here. Come pray with us and feel at home at St. Benedict Mission.": "നിങ്ങൾ ഇവിടെ വളരെ സ്വാഗതം. ഞങ്ങളോടൊപ്പം പ്രാർത്ഥിക്കാൻ വരൂ; സെന്റ് ബെനഡിക്ട് മിഷനിൽ വീട്ടിലെപ്പോലെ അനുഭവപ്പെടൂ.",
     "Stations of the Cross in English, Malayalam and Manglish, St. Sebastian prayer and the POC Bible.": "ഇംഗ്ലീഷ്, മലയാളം, മംഗ്ലീഷ് എന്നിവയിൽ കുരിശിന്റെ വഴി, വിശുദ്ധ സെബാസ്റ്റ്യൻ പ്രാർത്ഥന, POC ബൈബിൾ.",
-    "Syro-Malabar Catholic mission in the Eparchy of Great Britain. Sunday Holy Qurbana at 7:30 am and 11:00 am. Everyone is welcome.": "ഗ്രേറ്റ് ബ്രിട്ടൻ എപ്പാർക്കിയിലെ സീറോ-മലബാർ കത്തോലിക്ക മിഷൻ. ഞായറാഴ്ച രാവിലെ 11:00 ന് വിശുദ്ധ കുർബാന. എല്ലാവരും സ്വാഗതം.",
+    "Syro-Malabar Catholic mission in the Eparchy of Great Britain. Sunday Holy Qurbana at 11:00 am. Everyone is welcome.": "ഗ്രേറ്റ് ബ്രിട്ടൻ എപ്പാർക്കിയിലെ സീറോ-മലബാർ കത്തോലിക്ക മിഷൻ. ഞായറാഴ്ച രാവിലെ 11:00 ന് വിശുദ്ധ കുർബാന. എല്ലാവരും സ്വാഗതം.",
     "Living Stone supports international students in Birmingham while they study and live away from home. The group meets for prayer, friendship and mutual support.": "ലിവിംഗ് സ്റ്റോൺ ബർമിംഗ്ഹാമിലെ അന്തർദേശീയ വിദ്യാർത്ഥികൾക്ക് വീടിന് દૂરെ പഠിക്കുകയും ജീവിക്കുകയും ചെയ്യുമ്പോൾ പിന്തുണ നൽകുന്നു. പ്രാർത്ഥനയ്ക്കും സൗഹൃദത്തിനും പരസ്പര പിന്തുണയ്ക്കും സംഘം കൂടുന്നു.",
     "We celebrate Malayalam Holy Qurbana in the Syro-Malabar Rite at Our Lady of the Rosary & St. Terese of Lisieux RC Church. Check the weekly newsletter for the latest schedule.": "ഔർ ലേഡി ഓഫ് ദ റോസറി & സെന്റ് തെരേസ ഓഫ് ലിസ്യൂ RC പള്ളിയിൽ സീറോ-മലബാർ റീറ്റിൽ മലയാളം വിശുദ്ധ കുർബാന ഞങ്ങൾ അർപ്പിക്കുന്നു. ഏറ്റവും പുതിയ സമയക്രമത്തിനായി ആഴ്ചതോറുമുള്ള വാർത്താക്കുറിപ്പ് പരിശോധിക്കൂ.",
     "Search gallery": "ഗാലറി തിരയുക",
@@ -3673,7 +3614,7 @@
     "Friday": "വെള്ളി",
     "Saturday": "ശനി",
     "Downloads & Forms": "ഡൗൺലോഡുകളും ഫോമുകളും",
-    "St Saviours Rd, B8 1EP": "മോസ്ക് കാർ പാർക്ക് (270 Bridge Road, Birmingham B8 1TB)",
+    "St Saviours Rd, B8 1EP": "St Saviours Rd, B8 1EP",
     "B8 1EP": "B8 1EP",
     "result": "ഫലം",
     "results": "ഫലങ്ങൾ",
@@ -3700,7 +3641,7 @@
     "quick.directionsBody": "141 Parkfield Road, Saltley, Birmingham B8 3BB.",
     "quick.openDirections": "ദിശകൾ തുറക്കുക",
     "quick.carPark": "കാർ പാർക്ക്",
-    "quick.carParkBody": "അടുത്തുള്ള മോസ്ക് കാർ പാർക്ക് ഉപയോഗിക്കാം: 270 Bridge Road, Birmingham B8 1TB.",
+    "quick.carParkBody": "അധിക കാർ പാർക്കിംഗ്: St Saviours Road, B8 1EP (2 മിനിറ്റ് നടത്തം, പ്രത്യേക എൻട്രി/എക്സിറ്റ്).",
     "quick.parkingMap": "പാർക്കിംഗ് മാപ്പ് തുറക്കുക",
     "quick.call": "വിളിക്കുക",
     "quick.callNow": "ഇപ്പോൾ വിളിക്കുക",
@@ -3747,7 +3688,7 @@
     "A message from Fr. Fanzwa": "ഫാ. ഫാൻസ്വയിൽ നിന്നുള്ള ഒരു സന്ദേശം",
     "Malayalam Holy Qurbana": "മലയാളം വിശുദ്ധ കുർബാന",
     "Saltley, Birmingham": "സാൾട്ട്ലി, ബർമിംഗ്ഹാം",
-    "Syro-Malabar Catholic mission in the Eparchy of Great Britain. Sunday Holy Qurbana at 7:30 am and 11:00 am. Everyone is welcome.": "ഗ്രേറ്റ് ബ്രിട്ടൻ എപ്പാർക്കിയിലെ സീറോ-മലബാർ കത്തോലിക്ക മിഷൻ. ഞായറാഴ്ച രാവിലെ 11:00 ന് വിശുദ്ധ കുർബാന. എല്ലാവരെയും സ്വാഗതം ചെയ്യുന്നു.",
+    "Syro-Malabar Catholic mission in the Eparchy of Great Britain. Sunday Holy Qurbana at 11:00 am. Everyone is welcome.": "ഗ്രേറ്റ് ബ്രിട്ടൻ എപ്പാർക്കിയിലെ സീറോ-മലബാർ കത്തോലിക്ക മിഷൻ. ഞായറാഴ്ച രാവിലെ 11:00 ന് വിശുദ്ധ കുർബാന. എല്ലാവരെയും സ്വാഗതം ചെയ്യുന്നു.",
     "Plan a visit": "സന്ദർശനം ആസൂത്രണം ചെയ്യുക",
     "Latest newsletter": "ഏറ്റവും പുതിയ വാർത്താക്കുറിപ്പ്"
   }

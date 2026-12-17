@@ -11,7 +11,7 @@ import { useLanguage } from "@/lib/i18n";
 import { CarParkVisual } from "@/components/ui/car-park-visual";
 
 const fieldClass =
-  "glass-input w-full rounded-[4px] px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/80";
+  "glass-input w-full rounded-[1rem] px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/80";
 
 const labelClass = "mb-2 block text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-muted";
 
@@ -80,7 +80,10 @@ export function ContactPageContent() {
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <Reveal className="space-y-8">
               <article className="liquid-glass-dark rounded-[var(--radius-card)] p-8 text-white md:p-10">
-<div className="mt-6 space-y-1 text-white/80">
+                <p className="eyebrow text-accent-dark">
+                  <EditableText path="pages.contact.addressTitle" value={data.addressTitle} />
+                </p>
+                <div className="mt-6 space-y-1 text-white/80">
                   {data.addressLines.map((line, index) => (
                     <EditableText
                       key={index}
@@ -109,7 +112,7 @@ export function ContactPageContent() {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-[4px] border border-white/25 px-4 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-accent hover:text-accent-dark"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-accent hover:text-accent-dark"
                       >
                         {social.title}
                         <ArrowUpRight className="h-3 w-3" strokeWidth={1.7} />
@@ -133,7 +136,10 @@ export function ContactPageContent() {
               </div>
 
               <article className="liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-8 md:p-10">
-<EditableText
+                <p className="eyebrow text-accent-dark">
+                  <EditableText path="pages.contact.directorTitle" value={data.directorTitle} />
+                </p>
+                <EditableText
                   as="h2"
                   path="pages.contact.director.name"
                   value={data.director.name}
@@ -184,14 +190,14 @@ export function ContactPageContent() {
                   <EditableText path="pages.contact.formTitle" value={data.formTitle} />
                 </h2>
 
-                <div className="liquid-glass mt-8 inline-flex w-full flex-wrap gap-1 rounded-[4px] p-1.5">
+                <div className="liquid-glass mt-8 inline-flex w-full flex-wrap gap-1 rounded-full p-1.5">
                   {data.form.tabs.map((item, index) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => changeTab(item.id)}
                       aria-pressed={tab === item.id}
-                      className={`flex-1 rounded-[4px] px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.12em] transition-all ${
+                      className={`flex-1 rounded-full px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.12em] transition-all ${
                         tab === item.id
                           ? "bg-forest text-white shadow-sm"
                           : "text-muted hover:text-ink"
@@ -207,7 +213,7 @@ export function ContactPageContent() {
 
                 {submitted ? (
                   <div className="flex min-h-[420px] flex-col items-center justify-center px-4 text-center">
-                    <span className="grid h-14 w-14 place-items-center rounded-[4px] bg-forest text-white">
+                    <span className="grid h-14 w-14 place-items-center rounded-full bg-forest text-white">
                       <Check className="h-6 w-6" strokeWidth={1.7} />
                     </span>
                     <EditableText
@@ -389,7 +395,7 @@ export function ContactPageContent() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="site-button inline-flex w-full items-center justify-center rounded-[4px] bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                      className="site-button inline-flex w-full items-center justify-center rounded-full bg-forest px-8 py-4 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                       {submitting ? (
                         "Sending…"
@@ -413,7 +419,8 @@ export function ContactPageContent() {
       <section className="section-pad relative overflow-hidden bg-cream">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
-<div className="mt-6 max-w-3xl space-y-4">
+            <p className="eyebrow text-accent-dark">{data.privacyTitle}</p>
+            <div className="mt-6 max-w-3xl space-y-4">
               {data.privacy.map((paragraph, index) => (
                 <p key={index} className="text-sm leading-7 text-muted">
                   {paragraph}

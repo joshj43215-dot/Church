@@ -57,7 +57,7 @@ export function ResourcesPageContent() {
                 <Reveal key={item.id} delay={index * 90}>
                   <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-7 shadow-[0_18px_45px_rgba(2, 40, 22, 0.35)] md:p-9">
                     <div className="flex items-start justify-between gap-4">
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[4px] bg-cream text-accent-dark">
+                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-cream text-accent-dark">
                         <FileText className="h-5 w-5" strokeWidth={1.6} />
                       </span>
                       <EditableText
@@ -112,7 +112,7 @@ export function ResourcesPageContent() {
                       <button
                         type="button"
                         onClick={() => setExpanded(isOpen ? null : item.id)}
-                        className="inline-flex items-center gap-2 rounded-[4px] border border-line px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
+                        className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-accent hover:text-accent-dark"
                         aria-expanded={isOpen}
                       >
                         <EditableText
@@ -126,7 +126,7 @@ export function ResourcesPageContent() {
                       <button
                         type="button"
                         onClick={() => downloadResource(item)}
-                        className="site-button inline-flex items-center gap-2 rounded-[4px] bg-forest px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
+                        className="site-button inline-flex items-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.74rem] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#9E7B3E] hover:text-[#F7F4EE]"
                       >
                         <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
                         <EditableText
@@ -138,7 +138,8 @@ export function ResourcesPageContent() {
 
                     {isOpen ? (
                       <div className="mt-8 border-t border-line pt-7">
-<div className="mt-5 space-y-4">
+                        <p className="eyebrow text-muted">Contents</p>
+                        <div className="mt-5 space-y-4">
                           {item.body.map((line, lineIndex) => {
                             const urlMatch = line.match(/https?:\/\/[^\s]+/);
                             const href = urlMatch?.[0] || (lineIndex === 0 ? item.href : undefined);

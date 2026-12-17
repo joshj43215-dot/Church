@@ -34,7 +34,8 @@ export function AdministrationPageContent() {
                 />
               </div>
               <div className="bg-[linear-gradient(180deg,rgba(20,59,45,0.97),rgba(11,32,24,0.99))] p-8">
-<h2 className="mt-4 font-serif text-[2.4rem] leading-none">
+                <p className="eyebrow text-accent">{data.director.role}</p>
+                <h2 className="mt-4 font-serif text-[2.4rem] leading-none">
                   {data.director.name}
                 </h2>
               </div>
@@ -42,11 +43,18 @@ export function AdministrationPageContent() {
           </Reveal>
 
           <div>
+            <Reveal>
+              <p className="eyebrow flex items-center gap-3 text-accent-dark">
+                <span className="h-px w-8 bg-accent" />
+                {data.currentTitle}
+              </p>
+            </Reveal>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {data.current.map((person, index) => (
                 <Reveal key={person.id} delay={(index % 4) * 70}>
                   <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-6">
-<h3 className="mt-3 font-serif text-[1.6rem] leading-none text-ink">
+                    <p className="eyebrow text-accent-dark">{person.role}</p>
+                    <h3 className="mt-3 font-serif text-[1.6rem] leading-none text-ink">
                       {person.name}
                     </h3>
                   </article>
@@ -54,6 +62,12 @@ export function AdministrationPageContent() {
               ))}
             </div>
 
+            <Reveal className="mt-14">
+              <p className="eyebrow flex items-center gap-3 text-accent-dark">
+                <span className="h-px w-8 bg-accent" />
+                {data.historyTitle}
+              </p>
+            </Reveal>
             <div className="mt-8 space-y-4">
               {data.history.map((entry, index) => (
                 <Reveal key={entry.id} delay={index * 70}>

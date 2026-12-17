@@ -1,6 +1,5 @@
 "use client";
 
-import { Clock3, Mail, MapPin, ParkingCircle, Phone } from "lucide-react";
 import { PageHero } from "@/components/pages/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
@@ -13,34 +12,7 @@ export function QuickAccessPageContent() {
   const phone = content.site.phone;
   const email = content.site.email;
   const address = content.site.location;
-  const mapUrl =
-    location?.mapUrl ||
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-  const parkingMapUrl = "https://www.google.com/maps/search/?api=1&query=270+Bridge+Road+Birmingham+B8+1TB";
-
-  const cards = [
-    {
-      icon: Clock3,
-      label: t("quick.massTimes", "Mass times"),
-      title: t("quick.massTimesTitle", "Sunday Mass"),
-      body: t("quick.massTimesBody", "Sunday 11:00 AM — Malayalam Holy Qurbana. Please check the newsletter for feast-day changes."),
-      link: { href: "/newsletter", label: t("quick.newsletter", "Newsletter") },
-    },
-    {
-      icon: MapPin,
-      label: t("quick.addressLabel", "Church address"),
-      title: "141 Parkfield Road",
-      body: "Saltley, Birmingham B8 3BB",
-      link: { href: mapUrl, label: t("quick.openDirections", "Open in Google Maps") },
-    },
-    {
-      icon: ParkingCircle,
-      label: t("quick.carPark", "Car park"),
-      title: "Mosque car park",
-      body: t("quick.carParkBody", "Use the mosque car park nearby: 270 Bridge Road, Birmingham B8 1TB."),
-      link: { href: parkingMapUrl, label: t("quick.parkingMap", "Open parking map") },
-    },
-  ] as const;
+  const mapUrl = location?.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
   return (
     <main id="main-content" className="flex-1">
@@ -55,74 +27,73 @@ export function QuickAccessPageContent() {
 
       <section className="section-pad relative overflow-hidden bg-paper">
         <div className="relative z-10 mx-auto max-w-[1100px] px-4 sm:px-6 md:px-10">
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {cards.map((card, index) => {
-              const Icon = card.icon;
-              return (
-                <Reveal key={card.label} delay={index * 40}>
-                  <div className="h-full rounded-[1.25rem] border border-line bg-white/70 p-5 shadow-sm backdrop-blur-sm">
-                    <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 place-items-center rounded-[4px] bg-accent/10 text-accent-dark">
-                        <Icon className="h-5 w-5" strokeWidth={1.7} />
-                      </span>
-</div>
-                    <p className="mt-4 font-serif text-[1.6rem] leading-tight text-ink">{card.title}</p>
-                    <p className="mt-2 text-sm leading-7 text-muted sm:text-[15px]">{card.body}</p>
-                    {"link" in card && card.link ? (
-                      <a
-                        href={card.link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-block text-sm font-semibold text-accent-dark underline decoration-line underline-offset-4 hover:text-accent"
-                      >
-                        {card.link.label}
-                      </a>
-                    ) : null}
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <Reveal>
+              <div className="space-y-8">
+                <div>
+                  <p className="eyebrow text-accent-dark">{t("quick.massTimes", "Mass times")}</p>
+                  <p className="mt-3 font-serif text-[2rem] leading-none text-ink">{t("quick.massTimesTitle", "Sunday Mass")}</p>
+                  <p className="mt-4 text-base leading-8 text-muted">
+                    {t("quick.massTimesBody", "Sunday 11:00 AM — Malayalam Holy Qurbana. Please check the newsletter for feast-day changes.")}
+                  </p>
+                </div>
 
-          <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_1.2fr]">
-            <Reveal delay={120}>
-              <div className="h-full rounded-[1.25rem] border border-line bg-white/70 p-5 shadow-sm backdrop-blur-sm">
-<div className="mt-4 space-y-3">
-                  <a href={`tel:${phone.replace(/\s+/g, "")}`} className="flex items-center gap-3 text-[15px] text-ink hover:text-accent-dark">
-                    <Phone className="h-4 w-4 text-accent-dark" />
-                    <span>{phone}</span>
-                  </a>
-                  <a href={`mailto:${email}`} className="flex items-center gap-3 break-all text-[15px] text-ink hover:text-accent-dark">
-                    <Mail className="h-4 w-4 text-accent-dark" />
-                    <span>{email}</span>
+                <div className="border-t border-line pt-6">
+                  <p className="eyebrow text-accent-dark">{t("quick.addressLabel", "Church address")}</p>
+                  <p className="mt-3 text-base leading-8 text-muted">141 Parkfield Road, Saltley, Birmingham B8 3BB</p>
+                  <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-accent-dark underline decoration-line underline-offset-4 hover:text-accent">
+                    {t("quick.openDirections", "Open in Google Maps")}
                   </a>
                 </div>
 
-                <div className="mt-6 border-t border-line pt-5">
-<div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:text-[15px]">
-                    <a href="/newsletter" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.newsletter", "Newsletter")}</a>
-                    <a href="/events" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.events", "Events")}</a>
-                    <a href="/resources" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.resources", "Resources & forms")}</a>
-                    <a href="/contact" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.contactPage", "Contact page")}</a>
-                  </div>
+                <div className="border-t border-line pt-6">
+                  <p className="eyebrow text-accent-dark">{t("quick.carPark", "Car park")}</p>
+                  <p className="mt-3 text-base leading-8 text-muted">
+                    {t("quick.carParkBody", "Additional car parking: St Saviours Road, B8 1EP (separate entry/exit, 2-minute walk).")}
+                  </p>
+                  <a href="https://www.google.com/maps/search/?api=1&query=St+Saviours+Road+B8+1EP+Birmingham" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-accent-dark underline decoration-line underline-offset-4 hover:text-accent">
+                    {t("quick.parkingMap", "Open parking map")}
+                  </a>
                 </div>
               </div>
             </Reveal>
 
-            <Reveal delay={160}>
-              <div className="overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-sm [overscroll-behavior:contain]" onTouchMove={(e) => e.stopPropagation()}>
-                <iframe
-                  title="Map: Mosque car park, 270 Bridge Road, Birmingham B8 1TB"
-                  src="https://maps.google.com/maps?q=270+Bridge+Road,+Birmingham+B8+1TB&t=&z=17&ie=UTF8&iwloc=&output=embed"
-                  className="block h-[260px] w-full border-0 sm:h-[320px] touch-pan-x touch-pan-y"
-                  loading="lazy"
-                  allowFullScreen
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+            <Reveal delay={80}>
+              <div className="space-y-8">
+                <div>
+                  <p className="eyebrow text-accent-dark">{t("quick.contactLabel", "Contact")}</p>
+                  <div className="mt-4 space-y-2 text-base leading-8 text-muted">
+                    <p><a href={`tel:${phone.replace(/\s+/g, "")}`} className="underline decoration-line underline-offset-4 hover:text-accent-dark">{phone}</a></p>
+                    <p><a href={`mailto:${email}`} className="underline decoration-line underline-offset-4 hover:text-accent-dark">{email}</a></p>
+                  </div>
+                </div>
+
+                <div className="border-t border-line pt-6">
+                  <p className="eyebrow text-accent-dark">{t("quick.linksLabel", "Useful links")}</p>
+                  <div className="mt-4 space-y-3 text-base">
+                    <p><a href="/newsletter" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.newsletter", "Newsletter")}</a></p>
+                    <p><a href="/events" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.events", "Events")}</a></p>
+                    <p><a href="/resources" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.resources", "Resources & forms")}</a></p>
+                    <p><a href="/contact" className="text-ink underline decoration-line underline-offset-4 hover:text-accent-dark">{t("quick.contactPage", "Contact page")}</a></p>
+                  </div>
+                </div>
               </div>
-              <p className="mt-2 text-xs text-muted">{t("visit.mapHint", "Pinch or scroll to zoom · drag to move the map")}</p>
             </Reveal>
           </div>
+
+          <Reveal delay={120} className="mt-12">
+            <div className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
+              <iframe
+                title="Map: St. Benedict Mission and nearby car park"
+                src="https://maps.google.com/maps?q=141%20Parkfield%20Road%2C%20Saltley%2C%20Birmingham%20B8%203BB&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                className="block h-[340px] w-full border-0 sm:h-[420px]"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <p className="mt-3 text-sm text-muted">{t("visit.mapHint", "Pinch or scroll to zoom · drag to move the map")}</p>
+          </Reveal>
         </div>
       </section>
     </main>

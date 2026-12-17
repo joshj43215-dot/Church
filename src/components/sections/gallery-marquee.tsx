@@ -17,13 +17,17 @@ export function GalleryMarquee({ albums }: { albums: GalleryAlbum[] }) {
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-<h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
+            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+              <span className="h-px w-8 bg-accent" />
+              {t("gallery.eyebrow", "Gallery")}
+            </p>
+            <h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
               {t("gallery.title", "Life at St. Benedict.")}
             </h2>
           </div>
           <Link
             href="/gallery"
-            className="liquid-glass-surface group inline-flex shrink-0 items-center gap-2.5 rounded-[4px] px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:text-accent-dark"
+            className="liquid-glass-surface group inline-flex shrink-0 items-center gap-2.5 rounded-full px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-ink transition-all duration-300 hover:-translate-y-0.5 hover:text-accent-dark"
           >
             {t("gallery.viewAll", "View all albums")}
             <ArrowUpRight
@@ -42,7 +46,7 @@ export function GalleryMarquee({ albums }: { albums: GalleryAlbum[] }) {
               href={album.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="duotone gallery-photo-bg group relative block aspect-[4/3] w-[72vw] max-w-[360px] shrink-0 overflow-hidden rounded-[6px] shadow-[0_18px_40px_rgba(2, 40, 22, 0.45)] ring-1 ring-white/40 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(2, 40, 22, 0.55)] focus-visible:-translate-y-1.5 md:w-[360px]"
+              className="duotone gallery-photo-bg group relative block aspect-[4/3] w-[72vw] max-w-[360px] shrink-0 overflow-hidden rounded-[1.75rem] shadow-[0_18px_40px_rgba(2, 40, 22, 0.45)] ring-1 ring-white/40 transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_rgba(2, 40, 22, 0.55)] focus-visible:-translate-y-1.5 md:w-[360px]"
             >
               <Image
                 src={album.image.src}

@@ -29,7 +29,11 @@ export function ServicesSection({
         <div className="grid items-start gap-10 sm:gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <Reveal>
-<h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
+              <p className="eyebrow flex items-center gap-3 text-accent-dark">
+                <span className="h-px w-8 bg-accent" />
+                <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
+              </p>
+              <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
                 <EditableText path={`${sectionPath}.data.title`} value={data.title} />
               </h2>
               <EditableText
@@ -43,9 +47,9 @@ export function ServicesSection({
             <div className="mt-8 space-y-3.5 sm:mt-12 sm:space-y-4">
               {data.services.map((service, index) => (
                 <Reveal key={service.id}>
-                  <div className="liquid-glass personality-card group flex items-center justify-between rounded-[1.25rem] px-4 py-5 sm:rounded-[6px] sm:px-6 sm:py-6">
+                  <div className="liquid-glass personality-card group flex items-center justify-between rounded-[1.25rem] px-4 py-5 sm:rounded-[1.5rem] sm:px-6 sm:py-6">
                     <div className="flex min-w-0 items-start gap-3.5 sm:gap-4">
-                      <span className="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-[4px] bg-gradient-to-br from-accent/20 to-gold/25 text-accent-dark">
+                      <span className="mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent/20 to-gold/25 text-accent-dark">
                         <Clock3 className="h-4 w-4" strokeWidth={1.6} />
                       </span>
                       <div>
@@ -69,7 +73,7 @@ export function ServicesSection({
                         />
                       </div>
                     </div>
-                    <span className="hidden h-10 w-10 place-items-center rounded-[4px] bg-white/10 text-ink transition-all duration-300 group-hover:bg-[#9E7B3E] group-hover:text-[#F7F4EE] sm:grid">
+                    <span className="hidden h-10 w-10 place-items-center rounded-full bg-white/10 text-ink transition-all duration-300 group-hover:bg-[#9E7B3E] group-hover:text-[#F7F4EE] sm:grid">
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                     </span>
                   </div>
@@ -80,11 +84,11 @@ export function ServicesSection({
 
           <Reveal delay={140} className="flex items-start">
             <div
-              className="shine-card personality-card liquid-glass-dark relative w-full overflow-hidden rounded-[6px] p-5 text-white sm:rounded-[6px] sm:p-8 md:p-12"
+              className="shine-card personality-card liquid-glass-dark relative w-full overflow-hidden rounded-[1.5rem] p-5 text-white sm:rounded-[2rem] sm:p-8 md:p-12"
             >
               <div className="location-pattern absolute inset-0 opacity-60" />
-              <div className="absolute -right-10 -top-10 h-36 w-36 rounded-[4px] bg-gold/25 blur-2xl" />
-              <div className="absolute -left-8 bottom-10 h-28 w-28 rounded-[4px] bg-accent/20 blur-2xl" />
+              <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-gold/25 blur-2xl" />
+              <div className="absolute -left-8 bottom-10 h-28 w-28 rounded-full bg-accent/20 blur-2xl" />
 
               <div className="relative flex h-full flex-col">
                 <div>

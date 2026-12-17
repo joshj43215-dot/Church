@@ -29,7 +29,11 @@ export function EventsSection({
 <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
-<h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
+            <p className="eyebrow flex items-center gap-3 text-accent-dark backdrop-blur-md">
+              <span className="h-px w-8 bg-accent" />
+              <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
+            </p>
+            <h2 className="mt-6 font-serif text-[clamp(2.1rem,6.5vw,5rem)] font-medium leading-[0.95] tracking-[-0.02em] text-ink">
               <EditableText path={`${sectionPath}.data.title`} value={data.title} />
             </h2>
             <EditableText
@@ -65,7 +69,7 @@ export function EventsSection({
                 type="button"
                 href="/church-groups"
                 path={`${sectionPath}.data.events.${index}.learnMoreLabel`}
-                className="liquid-glass glass-lift personality-card group block h-full rounded-[6px] p-3 pb-9"
+                className="liquid-glass glass-lift personality-card group block h-full rounded-[1.75rem] p-3 pb-9"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-paper">
                   <EditableZone
@@ -89,7 +93,7 @@ export function EventsSection({
                     as="span"
                     path={`${sectionPath}.data.events.${index}.date`}
                     value={event.date}
-                    className="absolute left-4 top-4 rounded-[4px] border border-line bg-paper/95 px-3 py-2 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-accent"
+                    className="absolute left-4 top-4 rounded-full border border-line bg-paper/95 px-3 py-2 font-display text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-accent"
                   />
                 </div>
 

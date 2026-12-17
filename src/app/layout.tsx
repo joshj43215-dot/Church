@@ -1,27 +1,30 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
-import { Manjari, Manrope } from "next/font/google";
+import { EB_Garamond, Source_Sans_3 } from "next/font/google";
 import { AccessibilityToolbar } from "@/components/ui/accessibility-toolbar";
 import { SeasonTheme } from "@/components/ui/season-theme";
 import { SeasonThemeSync } from "@/components/ui/season-theme-sync";
+import { RouteWash } from "@/components/ui/route-wash";
+import { GlassPointer } from "@/components/ui/glass-pointer";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { FirstLoadIntro } from "@/components/ui/first-load-intro";
 import { LanguageProvider } from "@/lib/i18n";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const ebGaramond = EB_Garamond({
+  variable: "--font-eb-garamond",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const manjari = Manjari({
-  variable: "--font-manjari",
-  subsets: ["malayalam", "latin"],
-  weight: ["400", "700"],
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -30,7 +33,7 @@ const siteDescription =
   "St. Benedict Mission is a Syro-Malabar Catholic mission in Saltley, Birmingham, with Malayalam Qurbana every Sunday at 11:00 am.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://st-benedict-mission.vercel.app"),
+  metadataBase: new URL("https://stbenedictmission.org"),
   title: siteTitle,
   description: siteDescription,
   applicationName: "St. Benedict Mission",
@@ -79,7 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${manjari.variable} h-full antialiased`}
+      className={`${ebGaramond.variable} ${sourceSans.variable} h-full antialiased`}
     >
       <head>
         <style
@@ -88,6 +91,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               "@media (max-width:767px),(max-width:1024px) and (max-height:540px){html{scrollbar-width:none}*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}}",
           }}
         />
+        <link rel="preconnect" href="https://impro.usercontent.one" crossOrigin="" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(()=>{try{const root=document.documentElement;root.classList.add('js');const stored=localStorage.getItem('sbm-accessibility');let pref=null;try{pref=stored?JSON.parse(stored):null}catch{}const t=pref&&pref.theme;const dark=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);root.classList.toggle('dark',dark);root.dataset.theme=dark?'dark':'light';}catch(e){document.documentElement.classList.add('js');}})();`,
@@ -106,7 +110,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <LanguageProvider>
           <SmoothScroll />
           <SeasonThemeSync />
+          <FirstLoadIntro />
+          <GlassPointer />
           <ScrollProgress />
+          <RouteWash />
+          <div className="grain-overlay" aria-hidden />
           <AccessibilityToolbar />
           <script
             type="application/ld+json"
@@ -116,7 +124,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 "@type": "Church",
                 name: "St. Benedict Mission",
                 description: siteDescription,
-                url: "https://st-benedict-mission.vercel.app/",
+                url: "https://stbenedictmission.org/",
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: "141 Parkfield Road, Saltley",

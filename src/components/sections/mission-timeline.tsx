@@ -16,7 +16,11 @@ export function MissionTimeline() {
 <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4 sm:gap-8">
           <Reveal>
-<h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
+            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+              <span className="h-px w-8 bg-accent" />
+              {t("timeline.eyebrow", "Key dates")}
+            </p>
+            <h2 className="font-editorial mt-5 text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.02em] text-ink">
               {t("timeline.title", "Since 2018")}
             </h2>
           </Reveal>
@@ -31,8 +35,8 @@ export function MissionTimeline() {
           <div className="absolute inset-x-0 top-6 hidden h-px bg-forest/15 md:block" />
           {history.map((item, index) => (
             <Reveal key={item.id} delay={index * 120}>
-              <div className="liquid-glass-surface glass-lift relative h-full rounded-[1.25rem] p-5 sm:rounded-[6px] sm:p-6">
-                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-[4px] bg-forest font-display text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold ring-4 ring-white/50">
+              <div className="liquid-glass-surface glass-lift relative h-full rounded-[1.25rem] p-5 sm:rounded-[1.5rem] sm:p-6">
+                <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full bg-forest font-display text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-gold ring-4 ring-white/50">
                   0{index + 1}
                 </span>
                 <p className="mt-6 font-display text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-accent-dark">

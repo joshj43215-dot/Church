@@ -240,6 +240,16 @@ export function HeroSection({
       <div className="hero-content-wrap relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-center px-3 pb-10 pt-24 sm:px-6 sm:pb-16 sm:pt-32 md:px-10 lg:pb-24">
         <Reveal className="max-w-6xl">
           <div className="lg:max-w-[68rem]">
+          {data.eyebrow ? (
+          <p className="eyebrow hero-rise hero-rise-1 flex items-center gap-3 text-white/90 sm:gap-4">
+            <span className="h-px w-6 shrink-0 bg-gold sm:w-10" />
+            {language === "en" ? (
+              <EditableText path={`${sectionPath}.data.eyebrow`} value={data.eyebrow} />
+            ) : (
+              t("hero.eyebrow", data.eyebrow)
+            )}
+          </p>
+          ) : null}
 
           <h1
             aria-label={
@@ -299,7 +309,7 @@ export function HeroSection({
               type="button"
               path={`${sectionPath}.data.primaryCta.label`}
               href={data.primaryCta.href}
-              className="site-button group inline-flex w-full items-center justify-center gap-3 rounded-[4px] bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-[#e9fbf3] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_8px_20px_rgba(0, 70, 37, 0.45)] transition-all duration-200 hover:brightness-105 sm:w-auto"
+              className="site-button group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[linear-gradient(180deg,var(--accent-top,#6E262C)_0%,var(--accent,#6E262C)_55%,var(--accent-bottom,#4F1A1E)_100%)] px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-[#e9fbf3] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_8px_20px_rgba(0, 70, 37, 0.45)] transition-all duration-200 hover:brightness-105 sm:w-auto"
             >
               {language === "en"
                 ? data.primaryCta.label
@@ -316,7 +326,7 @@ export function HeroSection({
                 type="button"
                 path={`${sectionPath}.data.secondaryCta.label`}
                 href={data.secondaryCta.href}
-                className="site-button inline-flex w-full items-center justify-center gap-3 rounded-[4px] border border-white/45 bg-white/5 px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-[16px] backdrop-saturate-[180%] transition-all duration-300 hover:border-white hover:bg-white/10 sm:w-auto"
+                className="site-button inline-flex w-full items-center justify-center gap-3 rounded-full border border-white/45 bg-white/5 px-8 py-4 text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-[16px] backdrop-saturate-[180%] transition-all duration-300 hover:border-white hover:bg-white/10 sm:w-auto"
               >
                 {language === "en"
                   ? data.secondaryCta.label
@@ -369,7 +379,7 @@ export function HeroSection({
 
       <div className="absolute inset-x-0 bottom-4 hidden md:block">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-10">
-          <div className="liquid-glass-dark glass-sheen flex items-center gap-4 rounded-[4px] px-5 py-3.5">
+          <div className="liquid-glass-dark glass-sheen flex items-center gap-4 rounded-full px-5 py-3.5">
             {data.meta.map((item, index) => (
               <div key={item.label} className="flex items-center gap-3 px-2">
                 {index === 0 ? (

@@ -26,7 +26,14 @@ export function SafeguardingPageContent() {
       <section className="section-pad relative overflow-hidden bg-cream">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <Reveal>
-<ShieldCheck className="mt-10 h-10 w-10 text-accent-dark" strokeWidth={1.3} />
+            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+              <span className="h-px w-8 bg-accent" />
+              <EditableText
+                path="pages.safeguarding.commitmentTitle"
+                value={data.commitmentTitle}
+              />
+            </p>
+            <ShieldCheck className="mt-10 h-10 w-10 text-accent-dark" strokeWidth={1.3} />
           </Reveal>
           <div>
             {data.commitment.map((paragraph, index) => (
@@ -46,12 +53,10 @@ export function SafeguardingPageContent() {
       <section className="section-pad relative overflow-hidden bg-cream">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <Reveal>
-            <EditableText
-              as="h2"
-              path="pages.safeguarding.reportTitle"
-              value={data.reportTitle}
-              className="text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl"
-            />
+            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+              <span className="h-px w-8 bg-accent" />
+              <EditableText path="pages.safeguarding.reportTitle" value={data.reportTitle} />
+            </p>
           </Reveal>
           <ol className="space-y-5">
             {data.reportSteps.map((step, index) => (
@@ -74,7 +79,11 @@ export function SafeguardingPageContent() {
       <section className="section-pad relative overflow-hidden bg-cream">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 md:px-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <Reveal>
-<ShieldCheck className="mt-10 h-10 w-10 text-accent-dark" strokeWidth={1.3} />
+            <p className="eyebrow flex items-center gap-3 text-accent-dark">
+              <span className="h-px w-8 bg-accent" />
+              {data.supportTitle}
+            </p>
+            <ShieldCheck className="mt-10 h-10 w-10 text-accent-dark" strokeWidth={1.3} />
           </Reveal>
           <div>
             <Reveal>
@@ -84,7 +93,7 @@ export function SafeguardingPageContent() {
               {data.supportPoints.map((point, index) => (
                 <Reveal key={index} delay={index * 60}>
                   <li className="flex gap-4 text-[1rem] leading-8 text-muted">
-                    <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-[4px] bg-accent" />
+                    <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                     <span>{point}</span>
                   </li>
                 </Reveal>
@@ -97,7 +106,13 @@ export function SafeguardingPageContent() {
       <section className="section-pad relative overflow-hidden bg-paper">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
           <Reveal>
-<h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none text-ink">
+            <p className="eyebrow text-accent-dark">
+              <EditableText
+                path="pages.safeguarding.representativeTitle"
+                value={data.representativeTitle}
+              />
+            </p>
+            <h2 className="mt-5 font-serif text-[clamp(1.95rem,5.5vw,4rem)] font-medium leading-none text-ink">
               {t("safeguarding.peopleTitle", "People you can talk to.")}
             </h2>
           </Reveal>
@@ -160,7 +175,7 @@ export function SafeguardingPageContent() {
                     <ul className="mt-5 space-y-2">
                       {block.bullets.map((bullet, bIndex) => (
                         <li key={bIndex} className="flex gap-3 text-sm leading-7 text-muted">
-                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[4px] bg-accent" />
+                          <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                           <span>{bullet}</span>
                         </li>
                       ))}
@@ -175,6 +190,11 @@ export function SafeguardingPageContent() {
 
       <section className="section-pad relative overflow-hidden bg-cream">
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
+          <Reveal>
+            <p className="eyebrow text-accent-dark">
+              <EditableText path="pages.safeguarding.helplineTitle" value={data.helplineTitle} />
+            </p>
+          </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {data.helplines.map((item, index) => (
               <Reveal key={item.id} delay={index * 70}>
@@ -214,7 +234,10 @@ export function SafeguardingPageContent() {
         <div className="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <Reveal>
-<EditableText
+              <p className="eyebrow text-[#D4B978]">
+                <EditableText path="pages.safeguarding.policyTitle" value={data.policyTitle} />
+              </p>
+              <EditableText
                 as="p"
                 path="pages.safeguarding.emergencyNote"
                 value={data.emergencyNote}
