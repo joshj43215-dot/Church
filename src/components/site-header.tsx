@@ -43,7 +43,7 @@ export function SiteHeader() {
   };
 
   const onHome = pathname === "/";
-  const useLightHero = false;
+  const useLightHero = onHome && !scrolled;
 
   useEffect(() => {
     const onScroll = () => {
