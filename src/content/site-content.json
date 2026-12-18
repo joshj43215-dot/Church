@@ -1,16 +1,16 @@
 {
   "theme": {
     "colors": {
-      "paper": "#F7F4EE",
+      "paper": "#FAFAF8",
       "white": "#FFFFFF",
       "ink": "#18202C",
-      "muted": "#525863",
-      "line": "#D8D1C5",
+      "muted": "#5A5F68",
+      "line": "#DDDDD8",
       "accent": "#6E262C",
       "accentDark": "#6E262C",
       "forest": "#18202C",
       "forestSoft": "#2A3442",
-      "cream": "#EDE8DE",
+      "cream": "#F2F2EF",
       "overlay": "rgba(24, 32, 44, 0.55)"
     },
     "fonts": {
