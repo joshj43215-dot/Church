@@ -5,12 +5,12 @@
       "white": "#FFFFFF",
       "ink": "#18202C",
       "muted": "#5A5F68",
-      "line": "#E3E3E0",
+      "line": "#E5E5E5",
       "accent": "#6E262C",
       "accentDark": "#6E262C",
       "forest": "#18202C",
       "forestSoft": "#2A3442",
-      "cream": "#F7F7F5",
+      "cream": "#FFFFFF",
       "overlay": "rgba(24, 32, 44, 0.55)"
     },
     "fonts": {
