@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "St. Benedict Mission",
     images: [
       {
-        url: "/images/og.jpg",
+        url: "/images/og.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "St. Benedict Mission, Saltley, Birmingham",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/images/og.jpg"],
+    images: ["/images/og.jpg?v=2"],
   },
 };
 
