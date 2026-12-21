@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 export function ThankYouSection() {
   return (
-    <section className="bg-paper px-4 py-14 sm:px-6 md:px-10 md:py-20">
+    <section className="bg-paper px-4 py-10 sm:px-6 md:px-10 md:py-14">
       <div className="mx-auto max-w-[1100px]">
         <Reveal>
           <div className="grid items-center gap-8 rounded-[1.5rem] border border-line bg-white p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:p-10">

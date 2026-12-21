@@ -34,7 +34,7 @@
   --font-sans-source: var(--font-source-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-serif-source: var(--font-eb-garamond), "EB Garamond", Georgia, "Times New Roman", serif;
   --font-display-source: var(--font-source-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
-  --section-y: clamp(2.5rem, 6vw, 6rem);
+  --section-y: clamp(2rem, 4.5vw, 4.5rem);
   color-scheme: light;
 }
 

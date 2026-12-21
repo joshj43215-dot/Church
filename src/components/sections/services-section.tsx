@@ -44,7 +44,7 @@ export function ServicesSection({
               />
             </Reveal>
 
-            <div className="mt-8 space-y-3.5 sm:mt-12 sm:space-y-4">
+            <div className="mt-6 space-y-3.5 sm:mt-8 sm:space-y-4">
               {data.services.map((service, index) => (
                 <Reveal key={service.id}>
                   <div className="liquid-glass personality-card group flex items-center justify-between rounded-[1.25rem] px-4 py-5 sm:rounded-[1.5rem] sm:px-6 sm:py-6">

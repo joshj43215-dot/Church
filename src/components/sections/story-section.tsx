@@ -62,7 +62,7 @@ export function StorySection({
           </Reveal>
         </div>
 
-        <div className="mt-10 sm:mt-14 lg:mt-16">
+        <div className="mt-8 sm:mt-10 lg:mt-12">
           <div className="max-w-5xl lg:columns-2 lg:gap-14">
             {data.body.map((paragraph, index) => (
               <Reveal key={paragraph} delay={index * 60}>
@@ -78,7 +78,7 @@ export function StorySection({
             ))}
           </div>
 
-          <div className="mt-10 grid gap-5 border-t border-line pt-8 sm:mt-14 sm:grid-cols-2 sm:gap-6 sm:pt-12 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 border-t border-line pt-8 sm:mt-10 sm:grid-cols-2 sm:gap-6 sm:pt-10 lg:grid-cols-3">
             {data.values.map((value, index) => (
               <Reveal key={value.id} delay={index * 90}>
                 <div className="liquid-glass-surface glass-lift h-full rounded-[1.5rem] p-6">
@@ -103,7 +103,7 @@ export function StorySection({
           </div>
         </div>
 
-        <div className="mt-14 border-t border-line pt-10 sm:mt-24 sm:pt-16">
+        <div className="mt-10 border-t border-line pt-8 sm:mt-14 sm:pt-12">
           <Reveal>
             <EditableText
               as="p"
@@ -119,7 +119,7 @@ export function StorySection({
             />
           </Reveal>
 
-          <div className="mt-8 grid gap-8 sm:mt-12 sm:gap-10 md:grid-cols-2 md:gap-14">
+          <div className="mt-8 grid gap-8 sm:mt-10 sm:gap-10 md:grid-cols-2 md:gap-12">
             {data.leaders.map((leader, index) => (
               <Reveal key={leader.id} delay={index * 120} className="flex flex-col gap-4 sm:flex-row sm:gap-6 md:gap-8">
                 <EditableZone
