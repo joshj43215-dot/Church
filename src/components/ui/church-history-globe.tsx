@@ -194,6 +194,7 @@ export function ChurchHistoryGlobe() {
     let targetQuat = new THREE.Quaternion();
     let targetCamZ = 4.2;
     let currentCamZ = 4.2;
+    let autoFocus = true;
 
     function focus(id: NodeId, zoom = true) {
       const n = NODES[id];
@@ -203,6 +204,7 @@ export function ChurchHistoryGlobe() {
       const q = new THREE.Quaternion().setFromUnitVectors(from, to);
       targetQuat.copy(q);
       targetCamZ = zoom ? 2.1 : 4.2;
+      autoFocus = true;
       setActive(id);
       setZoomed(zoom);
     }
@@ -237,15 +239,36 @@ export function ChurchHistoryGlobe() {
     }
     window.addEventListener("wheel", onWheel, { passive: true });
 
+    // drag to rotate
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    const onDown = (e: PointerEvent) => { dragging = true; lastX = e.clientX; lastY = e.clientY; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); };
+    const onUp = () => { dragging = false; };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      globeGroup.rotation.y += dx * 0.005;
+      globeGroup.rotation.x += dy * 0.003;
+      globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
+      autoFocus = false;
+    };
+    renderer.domElement.style.cursor = "grab";
+    renderer.domElement.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointermove", onMove);
+
     let raf = 0;
     const clock = new THREE.Clock();
     const animate = () => {
       const t = clock.getElapsedTime();
       ring.rotation.z = t * 0.05;
-      if (!zoomedRef.current) {
+      if (!dragging && !zoomedRef.current) {
         globeGroup.rotation.y += 0.0015;
-      } else {
-        globeGroup.quaternion.slerp(targetQuat, 0.06);
+      } else if (!dragging && zoomedRef.current && autoFocus) {
+        globeGroup.quaternion.slerp(targetQuat, 0.04);
       }
       currentCamZ += (targetCamZ - currentCamZ) * 0.06;
       camera.position.z = currentCamZ;
@@ -276,6 +299,9 @@ export function ChurchHistoryGlobe() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointermove", onMove);
+      renderer.domElement.removeEventListener("pointerdown", onDown);
       renderer.domElement.removeEventListener("click", onClick);
       renderer.dispose();
       mount.removeChild(renderer.domElement);
