@@ -49,9 +49,9 @@ export function QuickAccessPageContent() {
                 <div className="border-t border-line pt-6">
                   <p className="eyebrow text-accent-dark">{t("quick.carPark", "Car park")}</p>
                   <p className="mt-3 text-base leading-8 text-muted">
-                    {t("quick.carParkBody", "Additional car parking: St Saviours Road, B8 1EP (separate entry/exit, 2-minute walk).")}
+                    {t("quick.carParkBody", "Use the mosque car park nearby: 270 Bridge Road, Birmingham B8 1TB.")}
                   </p>
-                  <a href="https://www.google.com/maps/search/?api=1&query=St+Saviours+Road+B8+1EP+Birmingham" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-accent-dark underline decoration-line underline-offset-4 hover:text-accent">
+                  <a href="https://www.google.com/maps/search/?api=1&query=270+Bridge+Road+Birmingham+B8+1TB" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-accent-dark underline decoration-line underline-offset-4 hover:text-accent">
                     {t("quick.parkingMap", "Open parking map")}
                   </a>
                 </div>

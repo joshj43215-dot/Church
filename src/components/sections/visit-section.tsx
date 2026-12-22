@@ -89,7 +89,7 @@ export function VisitSection({
         <Reveal delay={80}>
           <div className="mt-8 flex flex-wrap gap-2">
             {[
-              t("visit.chipParking", "Parking at B8 1EP · 2 min walk"),
+              t("visit.chipParking", "Mosque car park · 2 min walk"),
               t("visit.chipCome", "Visitors welcome"),
               t("visit.chipMalayalam", "Malayalam Qurbana"),
             ].map(
