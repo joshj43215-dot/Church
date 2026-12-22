@@ -239,23 +239,27 @@ export function ChurchHistoryGlobe() {
     }
     window.addEventListener("wheel", onWheel, { passive: true });
 
-    // drag to rotate
+    // drag to rotate with inertia
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    const onDown = (e: PointerEvent) => { dragging = true; lastX = e.clientX; lastY = e.clientY; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); };
-    const onUp = () => { dragging = false; };
+    let velocityX = 0;
+    let velocityY = 0;
+    const onDown = (e: PointerEvent) => { dragging = true; autoFocus = false; lastX = e.clientX; lastY = e.clientY; velocityX = 0; velocityY = 0; renderer.domElement.style.cursor = "grabbing"; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); };
+    const onUp = () => { dragging = false; renderer.domElement.style.cursor = "grab"; };
     const onMove = (e: PointerEvent) => {
       if (!dragging) return;
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
-      globeGroup.rotation.y += dx * 0.005;
-      globeGroup.rotation.x += dy * 0.003;
+      velocityY = dx * 0.005;
+      velocityX = dy * 0.003;
+      globeGroup.rotation.y += velocityY;
+      globeGroup.rotation.x += velocityX;
       globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
-      autoFocus = false;
     };
     renderer.domElement.style.cursor = "grab";
+    renderer.domElement.style.touchAction = "none";
     renderer.domElement.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointermove", onMove);
@@ -265,9 +269,19 @@ export function ChurchHistoryGlobe() {
     const animate = () => {
       const t = clock.getElapsedTime();
       ring.rotation.z = t * 0.05;
-      if (!dragging && !zoomedRef.current) {
+      if (!dragging) {
+        globeGroup.rotation.y += velocityY;
+        globeGroup.rotation.x += velocityX;
+        globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
+        velocityX *= 0.95;
+        velocityY *= 0.95;
+        if (Math.abs(velocityX) < 0.0001) velocityX = 0;
+        if (Math.abs(velocityY) < 0.0001) velocityY = 0;
+      }
+      if (!dragging && !zoomedRef.current && Math.abs(velocityY) < 0.0005 && Math.abs(velocityX) < 0.0005) {
         globeGroup.rotation.y += 0.0015;
-      } else if (!dragging && zoomedRef.current && autoFocus) {
+      }
+      if (!dragging && zoomedRef.current && autoFocus && Math.abs(velocityY) < 0.001 && Math.abs(velocityX) < 0.001) {
         globeGroup.quaternion.slerp(targetQuat, 0.04);
       }
       currentCamZ += (targetCamZ - currentCamZ) * 0.06;
