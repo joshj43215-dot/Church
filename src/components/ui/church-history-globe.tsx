@@ -60,11 +60,11 @@ const NODES: Record<NodeId, NodeInfo> = {
   },
   england: {
     id: "england",
-    name: "England",
+    name: "Birmingham, England",
     lat: 52.4862,
     lon: -1.8904,
     era: "Today",
-    title: "Local mission today",
+    title: "Mission today in England",
     body: "The story continues locally through communities like St. Benedict Mission in Birmingham, where faith, prayer, and parish life continue today.",
     next: [],
   },
@@ -204,6 +204,8 @@ export function ChurchHistoryGlobe() {
       const q = new THREE.Quaternion().setFromUnitVectors(from, to);
       targetQuat.copy(q);
       targetCamZ = zoom ? 2.1 : 4.2;
+      velocityX = 0;
+      velocityY = 0;
       autoFocus = true;
       setActive(id);
       setZoomed(zoom);
