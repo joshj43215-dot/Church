@@ -1,9 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { PageHero } from "@/components/pages/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
 import { useLanguage } from "@/lib/i18n";
+
+const ChurchHistoryGlobe = dynamic(
+  () => import("@/components/ui/church-history-globe").then((m) => m.ChurchHistoryGlobe),
+  { ssr: false }
+);
 
 export function HistoryPageContent() {
   const { content } = useSiteContent();
@@ -20,6 +26,8 @@ export function HistoryPageContent() {
         titlePath="pages.history.title"
         descriptionPath="pages.history.description"
       />
+
+      <ChurchHistoryGlobe />
 
       <section className="section-pad relative overflow-hidden bg-paper">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
