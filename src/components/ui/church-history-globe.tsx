@@ -53,9 +53,8 @@ export function ChurchHistoryGlobe() {
     return ids.map((id) => nodeMap.get(id)!).filter(Boolean);
   }, [showExtra, nodeMap]);
 
-  const active = nodeMap.get(activeId) ?? nodes[0] ?? christianityHistory[0];
+  const active = nodeMap.get(activeId) ?? christianityHistory[0];
   const activeIndex = Math.max(0, nodes.findIndex((n) => n.id === activeId));
-  const safeIndex = nodes.length ? Math.min(activeIndex, nodes.length - 1) : 0;
 
   useEffect(() => { activeRef.current = activeId; setShowDetails(false); }, [activeId]);
 
@@ -264,38 +263,20 @@ export function ChurchHistoryGlobe() {
 
     function onScrollProgress() {
       const track = trackRef.current;
-      const card = globeCardRef.current;
       if (!track) return;
       const rect = track.getBoundingClientRect();
       const vh = window.innerHeight;
       const total = Math.max(rect.height - vh, 1);
       const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      const p = Math.min(Math.max(scrolled / total, 0), 1);
+      const p = scrolled / total;
       scrollProgressRef.current = p;
 
       const list = nodes.length ? nodes : christianityHistory;
-      const segments = Math.max(list.length - 1, 1);
-      const segFloat = p * segments;
-      const segIndex = Math.min(segments - 1, Math.floor(segFloat));
-      const local = Math.min(Math.max(segFloat - segIndex, 0), 1);
-      const idx = Math.min(list.length - 1, Math.round(segFloat));
+      const idx = Math.min(list.length - 1, Math.floor(p * list.length + 0.0001));
       const id = list[idx]?.id;
       if (id && id !== lastScrollNodeRef.current) {
         lastScrollNodeRef.current = id;
         focus(id, true);
-      }
-
-      // Subtle promo-style motion during transitions (keeps globe centered at rest).
-      if (card) {
-        const isDesktop = window.innerWidth >= 1024;
-        const t = Math.sin(local * Math.PI); // 0 at rest, 1 mid-transition
-        const dir = segIndex % 2 === 0 ? 1 : -1;
-        const maxX = isDesktop ? Math.min(window.innerWidth * 0.08, 120) : 10;
-        const x = t * maxX * dir;
-        const tilt = t * (isDesktop ? 6 : 2) * dir;
-        const y = t * (isDesktop ? -10 : -4);
-        const scale = 1 + t * 0.01;
-        card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
@@ -377,20 +358,18 @@ export function ChurchHistoryGlobe() {
       <div ref={trackRef} className="relative h-[220vh] sm:h-[300vh] lg:h-[360vh]">
         <div className="sticky top-0">
           <div
+            ref={globeCardRef}
+            style={{ transformStyle: "preserve-3d", willChange: "transform" }}
             className="relative overflow-hidden bg-[radial-gradient(circle_at_30%_20%,#efe6d2_0%,#ddd3bf_28%,#b9c2b8_58%,#8f9a93_100%)]"
           >
             <div className="absolute left-3 top-3 z-10 rounded-full border border-[#d8ccb0] bg-[#fbf8f2]/92 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#6a5a3a] sm:left-8 sm:top-8 sm:text-[10px]">
               Tap a place · Scroll for timeline
             </div>
 
-            <div style={{ perspective: "1000px" }} className="lg:absolute lg:inset-0">
-              <div ref={globeCardRef} style={{ transformStyle: "preserve-3d", willChange: "transform" }} className="h-full w-full">
-                <div ref={mountRef} className="h-[42svh] w-full sm:h-[58svh] lg:h-[100svh]" />
-              </div>
-            </div>
+            <div ref={mountRef} className="h-[42svh] w-full sm:h-[58svh] lg:h-[100svh]" />
 
             {/* Desktop overlay info card */}
-            <div className={`absolute top-24 z-10 hidden max-w-lg lg:block ${activeIndex % 2 === 0 ? "right-10" : "left-10"}`}>
+            <div className="absolute left-8 top-20 z-10 hidden max-w-lg md:left-10 lg:block">
               <div className="rounded-[24px] border border-[#ddd4c2]/80 bg-[#fbf8f2]/86 p-6 shadow-[0_20px_60px_rgba(31,42,42,0.10)] backdrop-blur">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
@@ -407,7 +386,7 @@ export function ChurchHistoryGlobe() {
                 <div className="mt-5">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Related churches / traditions</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {(active.churches || []).map((church) => (
+                    {active.churches.map((church) => (
                       <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-3 py-1.5 text-[0.74rem] text-[#4f5855]">
                         {church}
                       </span>
@@ -444,7 +423,7 @@ export function ChurchHistoryGlobe() {
                 </button>
                 {showDetails && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {(active.churches || []).map((church) => (
+                    {active.churches.map((church) => (
                       <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-2.5 py-1 text-[0.67rem] text-[#4f5855]">
                         {church}
                       </span>
@@ -499,7 +478,7 @@ export function ChurchHistoryGlobe() {
                     <button
                       onClick={() => {
                         const i = Math.max(0, activeIndex - 1);
-                        const target = visibleNodes[i]; if (target) apiRef.current?.focus(target.id, true);
+                        apiRef.current?.focus(visibleNodes[i].id, true);
                       }}
                       className="min-h-[44px] flex-1 rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/90 px-4 py-2 text-sm text-[#3f4a46] hover:border-[#b89a5b] sm:flex-none"
                     >
@@ -507,9 +486,9 @@ export function ChurchHistoryGlobe() {
                     </button>
                     <button
                       onClick={() => {
-                        const i = Math.min(visibleNodes.length - 1, safeIndex + 1);
-                        const next = visibleNodes[i];
-                        if (next) apiRef.current?.focus(next.id, true);
+                        const i = Math.min(visibleNodes.length - 1, activeIndex + 1);
+                        const next = visibleNodes[i]?.id;
+                        if (next) apiRef.current?.focus(next, true);
                       }}
                       className="min-h-[44px] flex-1 rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 py-2 text-sm font-medium text-[#2a332f] hover:bg-[#eadab6] sm:flex-none"
                     >
