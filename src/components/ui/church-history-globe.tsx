@@ -134,9 +134,17 @@ export function ChurchHistoryGlobe() {
     scene.add(globeGroup);
 
     const texture = new THREE.TextureLoader().load("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
+    texture.colorSpace = THREE.SRGBColorSpace;
     const globe = new THREE.Mesh(
       new THREE.SphereGeometry(1, 64, 64),
-      new THREE.MeshPhongMaterial({ map: texture, emissive: new THREE.Color(0x1a1a18), shininess: 5, specular: new THREE.Color(0x3a3a32) })
+      new THREE.MeshPhongMaterial({
+        map: texture,
+        color: new THREE.Color(0xd6ccb8),
+        emissive: new THREE.Color(0x2a2620),
+        emissiveIntensity: 0.18,
+        shininess: 3,
+        specular: new THREE.Color(0x2f2d28),
+      })
     );
     globeGroup.add(globe);
 
