@@ -1,7 +1,7 @@
 {
   "pageHashes": {
     "home": "6a01af48d923cf8eacab85263c0808586cf35a3666424665f5c26e7524480c81",
-    "newsletter": "5644c1e6e13e2136e1bff4cab65b490d1f67be2b714e69ecd7482b514cf316e3",
+    "newsletter": "de10a345ccf1b82e18c59fe3e80af40bad61e54e6ab6528c54ffd1a93afb4765",
     "events": "4ed075c1383dad381f855090e117c721cc5e87ac9f7fa7a616024d17e4a48b2f",
     "gallery": "d2f3dc0caeb2fb5b425d259882da16b8de2edd17d2560006f1b13c656d4cfe6e",
     "administration": "7eb431f71e742eec1d564374c16df32428c8c7550fa4113128acbc2626593ac4",
@@ -13,5 +13,5 @@
     "group-cml": "06717fa6388135bb8b137e19362458beaf7d3813e9474843b69a3fe959a7fde8",
     "group-smym": "4556820c33db567d04c3ec6b8823fb72385c04aaeb2ef3b2953837c06ce190be"
   },
-  "lastRun": "2026-12-13T00:56:15.986Z"
+  "lastRun": "2026-12-23T17:41:27.959Z"
 }
