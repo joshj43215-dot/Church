@@ -377,6 +377,16 @@ export function ChurchHistoryGlobe() {
                 <p className="mt-4 text-sm tracking-[0.02em] text-[#6b726d]">{active.era}</p>
                 <h2 className="mt-2 font-serif text-4xl leading-[0.95] text-[#1f2a2a] md:text-5xl">{active.title}</h2>
                 <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-[#4f5855]">{active.summary}</p>
+                <div className="mt-5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Related churches / traditions</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {active.churches.map((church) => (
+                      <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-3 py-1.5 text-[0.74rem] text-[#4f5855]">
+                        {church}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
