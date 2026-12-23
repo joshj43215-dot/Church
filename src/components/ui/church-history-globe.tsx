@@ -91,6 +91,7 @@ export function ChurchHistoryGlobe() {
   const activeRef = useRef<NodeId>("jerusalem");
   const zoomedRef = useRef(false);
   const scrollProgressRef = useRef(0);
+  const lastScrollNodeRef = useRef<NodeId>("jerusalem");
   const apiRef = useRef<{ focus: (id: NodeId, zoom?: boolean) => void } | null>(null);
 
   useEffect(() => { activeRef.current = active; }, [active]);
@@ -329,8 +330,14 @@ export function ChurchHistoryGlobe() {
       const p = scrolled / total;
       scrollProgressRef.current = p;
       if (card) {
-        const y = p * 140;
-        card.style.transform = `translate3d(0, ${y}px, 0)`;
+        card.style.transform = `translate3d(0, 0, 0)`;
+      }
+      // Step through locations as the user scrolls: Jerusalem first.
+      const idx = Math.min(ORDER.length - 1, Math.floor(p * ORDER.length + 0.0001));
+      const id = ORDER[idx];
+      if (id && id !== lastScrollNodeRef.current) {
+        lastScrollNodeRef.current = id;
+        apiRef.current?.focus(id, true);
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
