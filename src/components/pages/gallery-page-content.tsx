@@ -187,7 +187,7 @@ export function GalleryPageContent() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("gallery.searchPlaceholder", "Search by name (typos ok)…")}
-                className="w-full rounded-full border border-line bg-white/80 py-3 pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-accent"
+                className="w-full rounded-full border border-line bg-white/80 py-3 pl-11 pr-4 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
               />
             </div>
             <p className="mt-3 text-sm text-muted">

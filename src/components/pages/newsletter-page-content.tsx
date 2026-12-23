@@ -53,7 +53,7 @@ export function NewsletterPageContent() {
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t("Search by date, e.g. January", "Search by date, e.g. January")}
                   aria-label={t("Search newsletters by date", "Search newsletters by date")}
-                  className="w-full bg-transparent text-base text-ink outline-none placeholder:text-muted/60 sm:text-sm"
+                  className="w-full bg-transparent text-base text-ink outline-none placeholder:text-muted sm:text-sm"
                 />
 
               </label>

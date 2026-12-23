@@ -646,7 +646,7 @@ function SectionOverlay({
       }`}
       onMouseDown={(event) => event.stopPropagation()}
     >
-      <span className="px-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/60">
+      <span className="px-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/85">
         {index + 1} · {label}
       </span>
 

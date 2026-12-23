@@ -74,7 +74,7 @@ export function EventsPageContent() {
               <article className="liquid-glass-dark relative overflow-hidden rounded-[1.75rem] p-8 text-white md:p-10">
                 <div className="location-pattern absolute inset-0 opacity-30" />
                 <div className="relative flex h-full flex-col">
-                  <p className="eyebrow text-gold/80">{t("eventsPage.stayInTouch", "Stay in touch")}</p>
+                  <p className="eyebrow text-gold">{t("eventsPage.stayInTouch", "Stay in touch")}</p>
                   <h3 className="font-editorial mt-4 text-[clamp(1.9rem,3vw,2.5rem)] font-medium leading-none">
                     {t("eventsPage.neverMiss", "Feast days and notices")}
                   </h3>

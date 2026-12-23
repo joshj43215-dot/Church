@@ -26,7 +26,7 @@ export function ActionBanners() {
             <div className="location-pattern absolute inset-0 opacity-40" />
             <div className="relative flex h-full flex-col">
               <FileText className="h-7 w-7 text-gold" strokeWidth={1.5} />
-              <p className="eyebrow mt-7 text-gold/80">{t("action.week", "This week")}</p>
+              <p className="eyebrow mt-7 text-gold">{t("action.week", "This week")}</p>
               <h2 className="font-editorial mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-medium leading-none">
                 {t("action.newsletterTitle", "St. Benedict Voice")}
               </h2>

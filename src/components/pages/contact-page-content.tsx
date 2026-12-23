@@ -11,7 +11,7 @@ import { useLanguage } from "@/lib/i18n";
 import { CarParkVisual } from "@/components/ui/car-park-visual";
 
 const fieldClass =
-  "glass-input w-full rounded-[1rem] px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted/80";
+  "glass-input w-full rounded-[1rem] px-4 py-3.5 text-base text-ink sm:text-sm outline-none transition-all duration-300 placeholder:text-muted";
 
 const labelClass = "mb-2 block text-[0.74rem] font-semibold uppercase tracking-[0.18em] text-muted";
 

@@ -352,7 +352,7 @@ export function ChurchHistoryGlobe() {
 
           {node.next.length > 0 && (
             <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">Next path</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/85">Next path</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {node.next.map((id) => (
                   <button key={id} onClick={() => apiRef.current?.focus(id, true)} className="rounded-full bg-[#9E7B3E] px-5 py-3 text-sm font-semibold text-white hover:brightness-110">
@@ -363,7 +363,7 @@ export function ChurchHistoryGlobe() {
             </div>
           )}
 
-          <p className="mt-8 text-xs leading-6 text-white/45">Simplified visual overview for learning. Historical details can be expanded.</p>
+          <p className="mt-8 text-[0.85rem] leading-6 text-white/80">Simplified visual overview for learning. Historical details can be expanded.</p>
         </div>
       </div>
     </section>

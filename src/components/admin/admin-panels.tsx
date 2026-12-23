@@ -878,7 +878,7 @@ export function AIPanel({
             onChange={(event) => setPrompt(event.target.value)}
             rows={5}
             placeholder="Rewrite the hero, switch to an Easter theme, add event ideas…"
-            className="mt-2 w-full resize-none rounded-lg border border-line bg-paper px-3 py-3 text-sm leading-6 text-ink outline-none placeholder:text-muted/60 focus:border-accent"
+            className="mt-2 w-full resize-none rounded-lg border border-line bg-paper px-3 py-3 text-sm leading-6 text-ink outline-none placeholder:text-muted focus:border-accent"
           />
           <button
             type="button"

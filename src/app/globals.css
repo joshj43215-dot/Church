@@ -1323,3 +1323,42 @@ html.dark option { color: #f5f1e8; background-color: #1f2937; }
 html.dark .bg-white\/70, html.dark .bg-white\/80, html.dark .bg-white\/90 { background-color: rgba(31,41,55,0.9) !important; }
 html.dark [style*="background-color: white"], html.dark [style*="background-color:#fff"], html.dark [style*="background: white"] { background-color: #1f2937 !important; color: #f5f1e8 !important; }
 html.dark .prose, html.dark .prose * { color: inherit; }
+
+/* Solid accent surfaces in dark mode keep WCAG-safe contrast with white text */
+html.dark .bg-accent { background-color: #6E262C !important; }
+html.dark .hover\:bg-accent:hover { background-color: #7C2D34 !important; }
+
+/* Explicit light-mode tokens so the white theme always wins over any stale .dark class */
+html[data-theme="light"]:not(.high-contrast) {
+  --paper: #FFFFFF !important;
+  --white: #ffffff !important;
+  --ink: #18202C !important;
+  --muted: #5F6670 !important;
+  --line: #E8E8E8 !important;
+  --accent: #6E262C !important;
+  --accent-dark: #6E262C !important;
+  --forest: #18202C !important;
+  --forest-soft: #2A3442 !important;
+  --cream: #FFFFFF !important;
+  --glass-bg: #FFFFFF !important;
+  --glass-bg-strong: #FFFFFF !important;
+  --glass-border: #E8E8E8 !important;
+  color-scheme: light !important;
+}
+html[data-theme="light"]:not(.high-contrast) body { background-color: #FFFFFF !important; color: #18202C !important; }
+html[data-theme="light"]:not(.high-contrast) .bg-white,
+html[data-theme="light"]:not(.high-contrast) .bg-paper,
+html[data-theme="light"]:not(.high-contrast) .bg-cream { background-color: #FFFFFF !important; color: #18202C !important; }
+html[data-theme="light"]:not(.high-contrast) .text-ink { color: #18202C !important; }
+html[data-theme="light"]:not(.high-contrast) .text-muted { color: #5F6670 !important; }
+html[data-theme="light"]:not(.high-contrast) .border-line { border-color: #E8E8E8 !important; }
+/* Dark surfaces in light mode need light-coloured text accents */
+html[data-theme="light"]:not(.high-contrast) .bg-forest .text-accent-dark,
+html[data-theme="light"]:not(.high-contrast) .bg-forest .text-accent,
+html[data-theme="light"]:not(.high-contrast) .bg-forest .text-gold,
+html[data-theme="light"]:not(.high-contrast) .warm-card .text-accent-dark,
+html[data-theme="light"]:not(.high-contrast) .liquid-glass-dark .text-accent-dark { color: #D8AEB1 !important; }
+html[data-theme="light"]:not(.high-contrast) .bg-forest .text-muted,
+html[data-theme="light"]:not(.high-contrast) .bg-forest .text-ink,
+html[data-theme="light"]:not(.high-contrast) .warm-card .text-muted,
+html[data-theme="light"]:not(.high-contrast) .liquid-glass-dark .text-muted { color: #E4DDD2 !important; }

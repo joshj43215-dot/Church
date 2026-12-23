@@ -146,7 +146,7 @@ export function SiteHeader() {
             scrolled
               ? "liquid-glass shadow-[0_16px_44px_rgba(2, 40, 22, 0.45)]"
               : onHome
-                ? "bg-transparent border-transparent shadow-none"
+                ? "border border-white/15 bg-[#0F141B]/70 shadow-[0_12px_36px_rgba(0,0,0,0.28)] backdrop-blur-[16px] backdrop-saturate-[160%]"
                 : "liquid-glass shadow-[0_8px_24px_rgba(24,32,44,0.08)]"
           }`}
         >
@@ -185,7 +185,11 @@ export function SiteHeader() {
                   } ${
                     active ? "is-active" : ""
                   } ${
-                    active
+                    useLightHero
+                      ? active
+                        ? "text-white"
+                        : "text-white/90 hover:text-white"
+                      : active
                         ? "text-accent"
                         : "text-ink/80 hover:text-ink"
                   }`}

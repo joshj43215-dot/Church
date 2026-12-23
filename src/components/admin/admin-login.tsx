@@ -57,13 +57,13 @@ export function AdminLogin() {
             <h1 className="mt-6 font-serif text-[clamp(3rem,5vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.03em]">
               Shape every detail.
             </h1>
-            <p className="mt-7 max-w-md text-base leading-8 text-white/65">
+            <p className="mt-7 max-w-md text-base leading-8 text-white/85">
               Edit copy, images, sections, colors, mobile spacing, and seasonal themes without
               touching code.
             </p>
           </div>
 
-          <p className="text-xs uppercase tracking-[0.2em] text-white/40">
+          <p className="text-xs uppercase tracking-[0.2em] text-white/80">
             Fluid content studio
           </p>
         </div>
@@ -102,7 +102,7 @@ export function AdminLogin() {
                   autoComplete="current-password"
                   autoFocus
                   required
-                  className="w-full rounded-[var(--radius-card)] border border-line bg-white px-4 py-4 pr-12 text-sm text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-accent focus:ring-1 focus:ring-accent"
+                  className="w-full rounded-[var(--radius-card)] border border-line bg-white px-4 py-4 pr-12 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-1 focus:ring-accent"
                   placeholder="••••••••"
                 />
                 <button

@@ -22,7 +22,7 @@ export function SectionHeading({
       className={`${align === "center" ? "mx-auto text-center" : ""} ${className}`.trim()}
     >
       <p
-        className={`eyebrow flex items-center gap-3 ${align === "center" ? "justify-center" : ""} ${light ? "text-gold/80" : "text-accent-dark"}`}
+        className={`eyebrow flex items-center gap-3 ${align === "center" ? "justify-center" : ""} ${light ? "text-gold" : "text-accent-dark"}`}
       >
         <span className={`h-px w-8 ${light ? "bg-gold/60" : "bg-accent-dark"}`} />
         {eyebrow}
