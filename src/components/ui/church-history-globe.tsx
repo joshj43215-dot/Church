@@ -262,7 +262,7 @@ export function ChurchHistoryGlobe() {
     window.addEventListener("resize", onResize);
 
     function quatFor(id: string) {
-      const n = nodeById(nodes, id);
+      const n = nodes.find((x) => x.id === id) || christianityHistory.find((x) => x.id === id);
       if (!n) return globeGroup.quaternion.clone();
       const p = latLonToVec3(n.lat, n.lon, 1.06);
       const from = p.clone().normalize();
