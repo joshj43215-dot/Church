@@ -6,7 +6,7 @@ import { useSiteContent } from "@/content";
 
 const ChurchHistoryGlobe = dynamic(
   () => import("@/components/ui/church-history-globe").then((m) => m.ChurchHistoryGlobe),
-  { ssr: false }
+  { ssr: false, loading: () => <div className="min-h-[60vh] bg-[#f6f2ea]" /> }
 );
 
 export function HistoryPageContent() {

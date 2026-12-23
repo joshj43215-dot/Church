@@ -53,8 +53,9 @@ export function ChurchHistoryGlobe() {
     return ids.map((id) => nodeMap.get(id)!).filter(Boolean);
   }, [showExtra, nodeMap]);
 
-  const active = nodeMap.get(activeId) ?? christianityHistory[0];
+  const active = nodeMap.get(activeId) ?? nodes[0] ?? christianityHistory[0];
   const activeIndex = Math.max(0, nodes.findIndex((n) => n.id === activeId));
+  const safeIndex = nodes.length ? Math.min(activeIndex, nodes.length - 1) : 0;
 
   useEffect(() => { activeRef.current = activeId; setShowDetails(false); }, [activeId]);
 
@@ -409,7 +410,7 @@ export function ChurchHistoryGlobe() {
                 <div className="mt-5">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Related churches / traditions</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {active.churches.map((church) => (
+                    {(active.churches || []).map((church) => (
                       <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-3 py-1.5 text-[0.74rem] text-[#4f5855]">
                         {church}
                       </span>
@@ -446,7 +447,7 @@ export function ChurchHistoryGlobe() {
                 </button>
                 {showDetails && (
                   <div className="mt-3 flex flex-wrap gap-1.5">
-                    {active.churches.map((church) => (
+                    {(active.churches || []).map((church) => (
                       <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-2.5 py-1 text-[0.67rem] text-[#4f5855]">
                         {church}
                       </span>
@@ -501,7 +502,7 @@ export function ChurchHistoryGlobe() {
                     <button
                       onClick={() => {
                         const i = Math.max(0, activeIndex - 1);
-                        apiRef.current?.focus(visibleNodes[i].id, true);
+                        const target = visibleNodes[i]; if (target) apiRef.current?.focus(target.id, true);
                       }}
                       className="min-h-[44px] flex-1 rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/90 px-4 py-2 text-sm text-[#3f4a46] hover:border-[#b89a5b] sm:flex-none"
                     >
@@ -509,9 +510,9 @@ export function ChurchHistoryGlobe() {
                     </button>
                     <button
                       onClick={() => {
-                        const i = Math.min(visibleNodes.length - 1, activeIndex + 1);
-                        const next = visibleNodes[i]?.id;
-                        if (next) apiRef.current?.focus(next, true);
+                        const i = Math.min(visibleNodes.length - 1, safeIndex + 1);
+                        const next = visibleNodes[i];
+                        if (next) apiRef.current?.focus(next.id, true);
                       }}
                       className="min-h-[44px] flex-1 rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 py-2 text-sm font-medium text-[#2a332f] hover:bg-[#eadab6] sm:flex-none"
                     >
