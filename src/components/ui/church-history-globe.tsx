@@ -5,12 +5,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import {
   christianityHistory,
-  timelineFilters,
   traditionColors,
   traditionLabels,
   type HistoryNode,
-  type TimelineFilter,
 } from "@/content/christianity-history";
+
+const MAIN_PATH = ["jerusalem", "antioch", "alexandria", "rome", "kerala", "birmingham"];
+const EXTRA_PATH = ["armenia", "constantinople", "mesopotamia", "brest"];
 
 function latLonToVec3(lat: number, lon: number, radius: number) {
   const phi = (90 - lat) * (Math.PI / 180);
@@ -34,15 +35,9 @@ export function ChurchHistoryGlobe() {
   const scrollProgressRef = useRef(0);
   const lastScrollNodeRef = useRef<string>("");
 
-  const [filter, setFilter] = useState<TimelineFilter>("all");
+  const [showExtra, setShowExtra] = useState(false);
   const [activeId, setActiveId] = useState("jerusalem");
   const hoveredIdRef = useRef<string | null>(null);
-
-  const nodes = useMemo(() => {
-    const f = timelineFilters.find((t) => t.id === filter)!;
-    const filtered = christianityHistory.filter((n) => n.year >= f.from && n.year <= f.to);
-    return filtered.length ? filtered : christianityHistory;
-  }, [filter]);
 
   const nodeMap = useMemo(() => {
     const m = new Map<string, HistoryNode>();
@@ -50,13 +45,19 @@ export function ChurchHistoryGlobe() {
     return m;
   }, []);
 
+  const nodes = useMemo(() => {
+    const ids = showExtra
+      ? ["jerusalem", "antioch", "alexandria", "rome", "kerala", ...EXTRA_PATH, "birmingham"]
+      : MAIN_PATH;
+    return ids.map((id) => nodeMap.get(id)!).filter(Boolean);
+  }, [showExtra, nodeMap]);
+
   const active = nodeMap.get(activeId) ?? christianityHistory[0];
   const activeIndex = Math.max(0, nodes.findIndex((n) => n.id === activeId));
 
   useEffect(() => { activeRef.current = activeId; }, [activeId]);
 
   useEffect(() => {
-    // When filter changes, make sure active node is inside the filtered list.
     if (!nodes.some((n) => n.id === activeId)) {
       const next = nodes[0]?.id ?? "jerusalem";
       setActiveId(next);
@@ -422,23 +423,25 @@ export function ChurchHistoryGlobe() {
             {/* Bottom timeline controls */}
             <div className="border-t border-[#ddd4c2]/60 bg-[#f6f2ea] px-3 pb-4 pt-3 sm:px-6 sm:pb-5 lg:absolute lg:inset-x-0 lg:bottom-0 lg:border-t-0 lg:bg-gradient-to-t lg:from-[#f6f2ea] lg:via-[#f6f2ea]/90 lg:to-transparent lg:px-10 lg:pt-16">
               <div className="mx-auto max-w-[1440px]">
-                <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                  {timelineFilters.map((f) => (
+                {activeId === "kerala" && (
+                  <div className="mb-3 flex flex-wrap items-center gap-2 rounded-[16px] border border-[#ddd4c2] bg-[#fbf8f2]/85 p-3">
+                    <p className="mr-2 text-[0.8rem] text-[#5f6864]">Choose the next step:</p>
                     <button
-                      key={f.id}
-                      onClick={() => { setFilter(f.id); lastScrollNodeRef.current = ""; }}
-                      className={`shrink-0 rounded-full border px-3 py-2 text-[0.64rem] font-semibold uppercase tracking-[0.1em] transition-colors sm:text-[0.72rem] ${
-                        filter === f.id
-                          ? "border-[#b89a5b] bg-[#efe3c8] text-[#2a332f]"
-                          : "border-[#d8d0bf] bg-[#fbf8f2]/75 text-[#5f6864] hover:border-[#b89a5b]"
-                      }`}
+                      onClick={() => { lastScrollNodeRef.current = ""; setShowExtra(false); apiRef.current?.focus("birmingham", true); }}
+                      className="rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 py-2 text-[0.78rem] font-medium text-[#2a332f]"
                     >
-                      {f.label}
+                      Our church in the UK
                     </button>
-                  ))}
-                </div>
+                    <button
+                      onClick={() => { lastScrollNodeRef.current = ""; setShowExtra(true); apiRef.current?.focus("armenia", true); }}
+                      className="rounded-full border border-[#d8d0bf] bg-white/60 px-4 py-2 text-[0.78rem] text-[#5f6864] hover:border-[#b89a5b]"
+                    >
+                      Explore other roots
+                    </button>
+                  </div>
+                )}
 
-                <div className="mt-3 flex flex-col gap-3 sm:mt-4 lg:flex-row lg:items-end lg:justify-between">
+                <div className="flex flex-col gap-3 sm:mt-1 lg:flex-row lg:items-end lg:justify-between">
                   <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {visibleNodes.map((n) => (
                       <button
@@ -469,7 +472,11 @@ export function ChurchHistoryGlobe() {
                     <button
                       onClick={() => {
                         const i = Math.min(visibleNodes.length - 1, activeIndex + 1);
-                        apiRef.current?.focus(visibleNodes[i].id, true);
+                        const next = visibleNodes[i]?.id;
+                        if (!showExtra && activeId === "kerala" && next === "birmingham") {
+                          // default main path goes straight to Birmingham
+                        }
+                        if (next) apiRef.current?.focus(next, true);
                       }}
                       className="rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 py-2 text-sm font-medium text-[#2a332f] hover:bg-[#eadab6]"
                     >

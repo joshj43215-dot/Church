@@ -81,19 +81,6 @@ export const christianityHistory: HistoryNode[] = [
     connections: ["constantinople"],
   },
   {
-    id: "kerala",
-    churches: ["Syro-Malabar Catholic Church", "Syro-Malankara Catholic Church"],
-    title: "Kerala, India",
-    era: "52 AD",
-    year: 52,
-    lat: 9.9312,
-    lng: 76.2673,
-    tradition: "east-syriac",
-    summary:
-      "St. Thomas the Apostle is held to have brought the faith to India in 52 AD. This is the root of the St. Thomas Christians in Kerala, from which the Syro-Malabar Catholic Church and the Syro-Malankara Catholic Church come.",
-    connections: ["mesopotamia", "birmingham"],
-  },
-  {
     id: "rome",
     churches: ["Latin (Roman) Catholic Church", "Papal communion of the 23 Eastern Catholic Churches"],
     title: "Rome",
@@ -105,6 +92,19 @@ export const christianityHistory: HistoryNode[] = [
     summary:
       "Rome became the centre of the Western Latin Church and the Papacy, one of the most important sees of early Christianity. Communion with the Bishop of Rome is what unites the Eastern Catholic Churches with the wider Catholic Church.",
     connections: ["constantinople", "armenia"],
+  },
+  {
+    id: "kerala",
+    churches: ["Syro-Malabar Catholic Church", "Syro-Malankara Catholic Church"],
+    title: "Kerala, India",
+    era: "52 AD",
+    year: 52,
+    lat: 9.9312,
+    lng: 76.2673,
+    tradition: "east-syriac",
+    summary:
+      "St. Thomas the Apostle is held to have brought the faith to India in 52 AD. This is the root of the St. Thomas Christians in Kerala, from which the Syro-Malabar Catholic Church and the Syro-Malankara Catholic Church come.",
+    connections: ["mesopotamia", "birmingham"],
   },
   {
     id: "armenia",
@@ -168,7 +168,7 @@ export const christianityHistory: HistoryNode[] = [
     lng: -1.8904,
     tradition: "modern-hub",
     summary:
-      "A modern diaspora hub in the West Midlands. Post-WWII migration brought Eastern European communities (including Ukrainian Greek Catholics), and later NHS healthcare migration from Kerala brought Syro-Malabar Catholic families. Today these ancient Eastern Catholic traditions continue locally, including the Syro-Malabar presence at St. Benedict Mission in Birmingham.",
+      "Birmingham is home to St. Benedict Mission, serving Syro-Malabar Catholic families in the West Midlands. This local community is rooted in the St. Thomas Christian faith of Kerala and has grown through families who came to the UK, including many through NHS and professional life. It is a home for Malayalam Qurbana, faith, and community.",
     connections: [],
   },
 ];
