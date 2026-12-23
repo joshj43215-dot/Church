@@ -285,20 +285,17 @@ export function ChurchHistoryGlobe() {
         focus(id, true);
       }
 
-      // "Sauce bottle" promo motion: glide left/right and tilt during transitions.
+      // Subtle promo-style motion during transitions (keeps globe centered at rest).
       if (card) {
         const isDesktop = window.innerWidth >= 1024;
-        const fromSide = segIndex % 2 === 0 ? -1 : 1; // alternate
-        const toSide = (segIndex + 1) % 2 === 0 ? -1 : 1;
-        // ease in-out
-        const ease = local < 0.5 ? 2 * local * local : 1 - Math.pow(-2 * local + 2, 2) / 2;
-        const side = fromSide + (toSide - fromSide) * ease;
-        const maxX = isDesktop ? window.innerWidth * 0.18 : window.innerWidth * 0.06;
-        const x = side * maxX;
-        const tilt = Math.sin(local * Math.PI) * (isDesktop ? 15 : 8) * (fromSide === -1 ? 1 : -1);
-        const y = Math.sin(local * Math.PI) * (isDesktop ? -24 : -10);
-        const scale = 1 + Math.sin(local * Math.PI) * 0.02;
-        card.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${tilt}deg) scale(${scale})`;
+        const t = Math.sin(local * Math.PI); // 0 at rest, 1 mid-transition
+        const dir = segIndex % 2 === 0 ? 1 : -1;
+        const maxX = isDesktop ? Math.min(window.innerWidth * 0.08, 120) : 10;
+        const x = t * maxX * dir;
+        const tilt = t * (isDesktop ? 6 : 2) * dir;
+        const y = t * (isDesktop ? -10 : -4);
+        const scale = 1 + t * 0.01;
+        card.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
