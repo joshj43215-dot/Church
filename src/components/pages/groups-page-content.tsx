@@ -37,7 +37,8 @@ export function GroupsPageContent() {
                   >
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-cream">
                       {cover ? (
-                        <Image quality={100}
+                        <Image
+                          quality={82}
                           src={cover.src}
                           alt={cover.alt}
                           fill

@@ -81,20 +81,29 @@ export function SafeguardingPageContent() {
           <Reveal>
             <p className="eyebrow flex items-center gap-3 text-accent-dark">
               <span className="h-px w-8 bg-accent" />
-              {data.supportTitle}
+              <EditableText path="pages.safeguarding.supportTitle" value={data.supportTitle} />
             </p>
             <ShieldCheck className="mt-10 h-10 w-10 text-accent-dark" strokeWidth={1.3} />
           </Reveal>
           <div>
             <Reveal>
-              <p className="mb-6 text-[1.02rem] leading-8 text-muted">{data.supportIntro}</p>
+              <EditableText
+                as="p"
+                path="pages.safeguarding.supportIntro"
+                value={data.supportIntro}
+                className="mb-6 text-[1.02rem] leading-8 text-muted"
+              />
             </Reveal>
             <ul className="space-y-3">
               {data.supportPoints.map((point, index) => (
                 <Reveal key={index} delay={index * 60}>
                   <li className="flex gap-4 text-[1rem] leading-8 text-muted">
                     <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    <span>{point}</span>
+                    <EditableText
+                      as="span"
+                      path={`pages.safeguarding.supportPoints.${index}`}
+                      value={point}
+                    />
                   </li>
                 </Reveal>
               ))}
@@ -165,18 +174,31 @@ export function SafeguardingPageContent() {
             {data.extraSections.map((block, index) => (
               <Reveal key={block.id} delay={(index % 2) * 90}>
                 <article className="h-full liquid-glass-surface glass-lift rounded-[var(--radius-card)] p-8">
-                  <h2 className="font-serif text-[1.9rem] leading-none text-ink">{block.title}</h2>
+                  <EditableText
+                    as="h2"
+                    path={`pages.safeguarding.extraSections.${index}.title`}
+                    value={block.title}
+                    className="font-serif text-[1.9rem] leading-none text-ink"
+                  />
                   {block.paragraphs.map((paragraph, pIndex) => (
-                    <p key={pIndex} className="mt-4 text-sm leading-7 text-muted">
-                      {paragraph}
-                    </p>
+                    <EditableText
+                      key={pIndex}
+                      as="p"
+                      path={`pages.safeguarding.extraSections.${index}.paragraphs.${pIndex}`}
+                      value={paragraph}
+                      className="mt-4 text-sm leading-7 text-muted"
+                    />
                   ))}
                   {block.bullets.length > 0 ? (
                     <ul className="mt-5 space-y-2">
                       {block.bullets.map((bullet, bIndex) => (
                         <li key={bIndex} className="flex gap-3 text-sm leading-7 text-muted">
                           <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                          <span>{bullet}</span>
+                          <EditableText
+                            as="span"
+                            path={`pages.safeguarding.extraSections.${index}.bullets.${bIndex}`}
+                            value={bullet}
+                          />
                         </li>
                       ))}
                     </ul>

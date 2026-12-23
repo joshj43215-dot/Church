@@ -39,6 +39,9 @@ export const metadata: Metadata = {
   applicationName: "St. Benedict Mission",
   keywords: ["St. Benedict Mission", "Syro-Malabar Catholic", "Malayalam Qurbana", "Saltley", "Birmingham"],
   manifest: "/manifest.webmanifest",
+  alternates: {
+    canonical: "/",
+  },
   appleWebApp: {
     capable: true,
     title: "St. Benedict",
@@ -50,6 +53,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "St. Benedict Mission",
+    locale: "en_GB",
     images: [
       {
         url: "/images/og.jpg?v=2",
