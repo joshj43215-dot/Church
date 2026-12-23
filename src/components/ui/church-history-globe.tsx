@@ -84,10 +84,13 @@ function latLonToVec3(lat: number, lon: number, radius: number) {
 
 export function ChurchHistoryGlobe() {
   const mountRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const globeCardRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<NodeId>("jerusalem");
   const [zoomed, setZoomed] = useState(false);
   const activeRef = useRef<NodeId>("jerusalem");
   const zoomedRef = useRef(false);
+  const scrollProgressRef = useRef(0);
   const apiRef = useRef<{ focus: (id: NodeId, zoom?: boolean) => void } | null>(null);
 
   useEffect(() => { activeRef.current = active; }, [active]);
@@ -273,6 +276,7 @@ export function ChurchHistoryGlobe() {
     const clock = new THREE.Clock();
     const animate = () => {
       const t = clock.getElapsedTime();
+      const scrollRotY = scrollProgressRef.current * Math.PI * 2;
       if (!dragging) {
         globeGroup.rotation.y += velocityY;
         globeGroup.rotation.x += velocityX;
@@ -282,11 +286,14 @@ export function ChurchHistoryGlobe() {
         if (Math.abs(velocityX) < 0.0001) velocityX = 0;
         if (Math.abs(velocityY) < 0.0001) velocityY = 0;
       }
-      if (!dragging && !zoomedRef.current && Math.abs(velocityY) < 0.0005 && Math.abs(velocityX) < 0.0005) {
-        globeGroup.rotation.y += 0.0008;
-      }
-      if (!dragging && zoomedRef.current && autoFocus && Math.abs(velocityY) < 0.001 && Math.abs(velocityX) < 0.001) {
-        globeGroup.quaternion.slerp(targetQuat, 0.04);
+      if (!dragging && Math.abs(velocityY) < 0.0005 && Math.abs(velocityX) < 0.0005) {
+        if (zoomedRef.current && autoFocus) {
+          globeGroup.quaternion.slerp(targetQuat, 0.04);
+        } else {
+          // Scroll-driven rotation (360deg over the 300vh section) with a gentle idle drift.
+          globeGroup.rotation.y += (scrollRotY - globeGroup.rotation.y) * 0.08;
+          globeGroup.rotation.x += (0 - globeGroup.rotation.x) * 0.06;
+        }
       }
       currentCamZ += (targetCamZ - currentCamZ) * 0.06;
       camera.position.z = currentCamZ;
@@ -311,12 +318,32 @@ export function ChurchHistoryGlobe() {
     }
     window.addEventListener("resize", onResize);
 
+    function onScrollProgress() {
+      const track = trackRef.current;
+      const card = globeCardRef.current;
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = Math.max(rect.height - vh, 1);
+      const scrolled = Math.min(Math.max(-rect.top, 0), total);
+      const p = scrolled / total;
+      scrollProgressRef.current = p;
+      if (card) {
+        const y = p * 140;
+        card.style.transform = `translate3d(0, ${y}px, 0)`;
+      }
+    }
+    window.addEventListener("scroll", onScrollProgress, { passive: true });
+    window.addEventListener("resize", onScrollProgress);
+    onScrollProgress();
+
     // initial focus
     targetQuat.copy(globeGroup.quaternion);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onScrollProgress);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointermove", onMove);
@@ -331,18 +358,26 @@ export function ChurchHistoryGlobe() {
 
   return (
     <section className="bg-[#f6f2ea] text-[#1f2a2a]">
-      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-        <div className="relative overflow-hidden rounded-[24px] border border-[#d8d0bf] bg-[radial-gradient(circle_at_30%_20%,#efe6d2_0%,#ddd3bf_28%,#b9c2b8_58%,#8f9a93_100%)] shadow-[0_20px_60px_rgba(31,42,42,0.08)]">
-          <div className="absolute left-4 top-4 z-10 rounded-full border border-[#d8ccb0] bg-[#fbf8f2]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6a5a3a]">
-            Drag to explore · Click a place
+      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+        <div ref={trackRef} className="relative h-[220vh] lg:h-[300vh]">
+          <div className="sticky top-[12%] lg:top-[20%]" style={{ perspective: "1000px" }}>
+            <div
+              ref={globeCardRef}
+              style={{ transformStyle: "preserve-3d", willChange: "transform" }}
+              className="relative overflow-hidden rounded-[24px] border border-[#d8d0bf] bg-[radial-gradient(circle_at_30%_20%,#efe6d2_0%,#ddd3bf_28%,#b9c2b8_58%,#8f9a93_100%)] shadow-[0_20px_60px_rgba(31,42,42,0.08)]"
+            >
+              <div className="absolute left-4 top-4 z-10 rounded-full border border-[#d8ccb0] bg-[#fbf8f2]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6a5a3a]">
+                Drag to explore · Click a place
+              </div>
+              <div ref={mountRef} className="h-[420px] w-full sm:h-[560px] lg:h-[680px]" />
+              <p className="pointer-events-none absolute bottom-4 left-4 text-[11px] tracking-[0.08em] text-[#4f5a54]/80">
+                Scroll to turn the globe
+              </p>
+            </div>
           </div>
-          <div ref={mountRef} className="h-[420px] w-full sm:h-[560px] lg:h-[680px]" />
-          <p className="pointer-events-none absolute bottom-4 left-4 text-[11px] tracking-[0.08em] text-[#4f5a54]/80">
-            A simple map of key places in the story
-          </p>
         </div>
 
-        <div className="rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2] p-6 md:p-8">
+        <div className="lg:sticky lg:top-[20%] rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2] p-6 md:p-8">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
           <p className="mt-4 text-sm tracking-[0.02em] text-[#6b726d]">{node.era}</p>
           <h2 className="mt-2 font-serif text-4xl leading-[0.95] text-[#1f2a2a] md:text-5xl">{node.title}</h2>
