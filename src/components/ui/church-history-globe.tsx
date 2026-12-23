@@ -340,10 +340,16 @@ export function ChurchHistoryGlobe() {
       renderer.domElement.removeEventListener("click", onClick);
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
       renderer.dispose();
-      mount.removeChild(renderer.domElement);
+      if (renderer.domElement.parentNode === mount) {
+        mount.removeChild(renderer.domElement);
+      } else {
+        renderer.domElement.remove();
+      }
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nodes]);
+
+  const visibleNodes = nodes;
 
   return (
     <section className="bg-[#f6f2ea] text-[#1f2a2a]">
