@@ -227,7 +227,12 @@ export function ChurchHistoryGlobe() {
     let lastY = 0;
     let velocityX = 0;
     let velocityY = 0;
-    const onDown = (e: PointerEvent) => { dragging = true; autoFocus = false; lastX = e.clientX; lastY = e.clientY; velocityX = 0; velocityY = 0; renderer.domElement.style.cursor = "grabbing"; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return; // allow touch scroll
+      dragging = true; autoFocus = false; lastX = e.clientX; lastY = e.clientY; velocityX = 0; velocityY = 0;
+      renderer.domElement.style.cursor = "grabbing";
+      (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    };
     const onUp = () => { dragging = false; renderer.domElement.style.cursor = "grab"; };
     const onMove = (e: PointerEvent) => {
       if (!dragging) return;
@@ -241,7 +246,7 @@ export function ChurchHistoryGlobe() {
       globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
     };
     renderer.domElement.style.cursor = "grab";
-    renderer.domElement.style.touchAction = "none";
+    renderer.domElement.style.touchAction = "pan-y";
     renderer.domElement.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointermove", onMove);
@@ -256,7 +261,6 @@ export function ChurchHistoryGlobe() {
 
     function onScrollProgress() {
       const track = trackRef.current;
-      const card = globeCardRef.current;
       if (!track) return;
       const rect = track.getBoundingClientRect();
       const vh = window.innerHeight;
@@ -264,10 +268,7 @@ export function ChurchHistoryGlobe() {
       const scrolled = Math.min(Math.max(-rect.top, 0), total);
       const p = scrolled / total;
       scrollProgressRef.current = p;
-      if (card) {
-        const y = p * window.innerHeight * 0.35;
-        card.style.transform = `translate3d(0, ${y}px, 0)`;
-      }
+
       const list = nodes.length ? nodes : christianityHistory;
       const idx = Math.min(list.length - 1, Math.floor(p * list.length + 0.0001));
       const id = list[idx]?.id;
