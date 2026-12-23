@@ -363,25 +363,25 @@ export function ChurchHistoryGlobe() {
             <div ref={mountRef} className="h-[100svh] w-full" />
 
             {/* Info card */}
-            <div className="absolute left-4 right-4 top-16 z-10 max-w-md sm:left-8 sm:top-20 md:left-10 md:max-w-lg">
-              <div className="rounded-[24px] border border-[#ddd4c2]/80 bg-[#fbf8f2]/84 p-5 shadow-[0_20px_60px_rgba(31,42,42,0.10)] backdrop-blur md:p-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
+            <div className="absolute left-3 right-3 top-14 z-10 max-w-[34rem] sm:left-8 sm:top-20 md:left-10 md:max-w-lg">
+              <div className="rounded-[20px] border border-[#ddd4c2]/80 bg-[#fbf8f2]/88 p-4 shadow-[0_20px_60px_rgba(31,42,42,0.10)] backdrop-blur sm:rounded-[24px] md:p-6">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7a6438] sm:text-[11px]">Church history</p>
                   <span
-                    className="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a332f]"
+                    className="rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2a332f] sm:px-3 sm:text-[10px]"
                     style={{ backgroundColor: `${traditionColors[active.tradition]}33`, border: `1px solid ${traditionColors[active.tradition]}66` }}
                   >
                     {traditionLabels[active.tradition]}
                   </span>
                 </div>
-                <p className="mt-4 text-sm tracking-[0.02em] text-[#6b726d]">{active.era}</p>
-                <h2 className="mt-2 font-serif text-4xl leading-[0.95] text-[#1f2a2a] md:text-5xl">{active.title}</h2>
-                <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-[#4f5855]">{active.summary}</p>
-                <div className="mt-5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Related churches / traditions</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                <p className="mt-3 text-[0.8rem] tracking-[0.02em] text-[#6b726d] sm:mt-4 sm:text-sm">{active.era}</p>
+                <h2 className="mt-1 font-serif text-[2rem] leading-[0.95] text-[#1f2a2a] sm:text-4xl md:text-5xl">{active.title}</h2>
+                <p className="mt-3 max-w-xl text-[0.9rem] leading-7 text-[#4f5855] sm:mt-4 sm:text-[0.98rem] sm:leading-8">{active.summary}</p>
+                <div className="mt-4 sm:mt-5">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#7a6438] sm:text-[10px]">Related churches / traditions</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5 sm:mt-3 sm:gap-2">
                     {active.churches.map((church) => (
-                      <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-3 py-1.5 text-[0.74rem] text-[#4f5855]">
+                      <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-2.5 py-1 text-[0.68rem] text-[#4f5855] sm:px-3 sm:py-1.5 sm:text-[0.74rem]">
                         {church}
                       </span>
                     ))}
@@ -391,17 +391,17 @@ export function ChurchHistoryGlobe() {
             </div>
 
             {/* Bottom timeline controls */}
-            <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#f6f2ea] via-[#f6f2ea]/88 to-transparent px-4 pb-5 pt-20 sm:px-8 md:px-10">
+            <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#f6f2ea] via-[#f6f2ea]/90 to-transparent px-3 pb-4 pt-16 sm:px-8 sm:pb-5 sm:pt-20 md:px-10">
               <div className="mx-auto max-w-[1440px]">
-                <div className="flex flex-wrap gap-2">
+                <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                   {timelineFilters.map((f) => (
                     <button
                       key={f.id}
                       onClick={() => { setFilter(f.id); lastScrollNodeRef.current = ""; }}
-                      className={`rounded-full border px-3 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                      className={`shrink-0 rounded-full border px-3 py-2 text-[0.66rem] font-semibold uppercase tracking-[0.1em] transition-colors sm:text-[0.72rem] sm:tracking-[0.12em] ${
                         filter === f.id
                           ? "border-[#b89a5b] bg-[#efe3c8] text-[#2a332f]"
-                          : "border-[#d8d0bf] bg-[#fbf8f2]/70 text-[#5f6864] hover:border-[#b89a5b]"
+                          : "border-[#d8d0bf] bg-[#fbf8f2]/75 text-[#5f6864] hover:border-[#b89a5b]"
                       }`}
                     >
                       {f.label}
@@ -409,16 +409,16 @@ export function ChurchHistoryGlobe() {
                   ))}
                 </div>
 
-                <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-                  <div className="flex flex-wrap gap-2.5">
+                <div className="mt-3 flex flex-col gap-3 sm:mt-4 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
+                  <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {visibleNodes.map((n) => (
                       <button
                         key={n.id}
                         onClick={() => apiRef.current?.focus(n.id, true)}
-                        className={`rounded-full border px-3 py-2 text-[0.8rem] transition-colors ${
+                        className={`shrink-0 rounded-full border px-3 py-2 text-[0.74rem] transition-colors sm:text-[0.8rem] ${
                           activeId === n.id
                             ? "border-[#b89a5b] bg-[#efe3c8] text-[#2a332f]"
-                            : "border-[#d8d0bf] bg-[#fbf8f2]/70 text-[#5f6864] hover:border-[#b89a5b] hover:text-[#2a332f]"
+                            : "border-[#d8d0bf] bg-[#fbf8f2]/75 text-[#5f6864] hover:border-[#b89a5b] hover:text-[#2a332f]"
                         }`}
                       >
                         <span className="mr-2 inline-block h-2 w-2 rounded-full align-middle" style={{ backgroundColor: traditionColors[n.tradition] }} />
@@ -433,7 +433,7 @@ export function ChurchHistoryGlobe() {
                         const i = Math.max(0, activeIndex - 1);
                         apiRef.current?.focus(visibleNodes[i].id, true);
                       }}
-                      className="rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/80 px-4 py-2 text-sm text-[#3f4a46] hover:border-[#b89a5b]"
+                      className="rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/85 px-4 py-2 text-sm text-[#3f4a46] hover:border-[#b89a5b]"
                     >
                       Previous
                     </button>
@@ -449,7 +449,7 @@ export function ChurchHistoryGlobe() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-[#5f6864]">
+                <div className="mt-3 hidden flex-wrap gap-x-4 gap-y-2 text-[11px] text-[#5f6864] sm:flex">
                   {(Object.keys(traditionLabels) as Array<keyof typeof traditionLabels>).map((k) => (
                     <span key={k} className="inline-flex items-center gap-2">
                       <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: traditionColors[k] }} />
