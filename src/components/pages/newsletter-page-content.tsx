@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FileText, Search } from "lucide-react";
+import { Download, ExternalLink, FileText, Search, X } from "lucide-react";
 import { PageHero } from "@/components/pages/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
@@ -13,6 +13,7 @@ export function NewsletterPageContent() {
   const data = content.pages.newsletter;
   const [query, setQuery] = useState("");
   const [activeYear, setActiveYear] = useState("all");
+  const [selectedIssue, setSelectedIssue] = useState<{ label: string; href: string } | null>(null);
 
   const filteredYears = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -111,11 +112,10 @@ export function NewsletterPageContent() {
               <div className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
                 {year.issues.map((issue, index) => (
                   <Reveal key={issue.id} delay={(index % 4) * 50}>
-                    <a
-                      href={issue.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center gap-3 border-b border-line py-3 text-sm text-muted transition-colors hover:text-accent-dark"
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIssue({ label: issue.label, href: issue.href })}
+                      className="group flex w-full items-center gap-3 border-b border-line py-3 text-left text-sm text-muted transition-colors hover:text-accent-dark"
                     >
                       <FileText
                         className="h-4 w-4 shrink-0 text-accent-dark"
@@ -124,7 +124,10 @@ export function NewsletterPageContent() {
                       <span className="underline-offset-4 group-hover:underline">
                         {issue.label}
                       </span>
-                    </a>
+                      <span className="ml-auto text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted/70 group-hover:text-accent-dark">
+                        {t("View", "View")}
+                      </span>
+                    </button>
                   </Reveal>
                 ))}
               </div>
@@ -136,6 +139,62 @@ export function NewsletterPageContent() {
           </Reveal>
         </div>
       </section>
+
+      {selectedIssue ? (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/70 p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedIssue.label}
+          onClick={() => setSelectedIssue(null)}
+        >
+          <div
+            className="flex h-full max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.25rem] bg-paper shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3 sm:px-5">
+              <div className="min-w-0">
+                <p className="truncate font-serif text-xl text-ink sm:text-2xl">{selectedIssue.label}</p>
+                <p className="text-[0.7rem] uppercase tracking-[0.16em] text-muted">{t("St. Benedict Voice newsletter", "St. Benedict Voice newsletter")}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={selectedIssue.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted hover:text-ink"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t("Open", "Open")}</span>
+                </a>
+                <a
+                  href={selectedIssue.href}
+                  download
+                  className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted hover:text-ink"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">{t("Download", "Download")}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSelectedIssue(null)}
+                  className="inline-flex items-center justify-center rounded-full bg-forest p-2 text-white hover:bg-forest-soft"
+                  aria-label={t("Close", "Close")}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+            <div className="flex-1 bg-[#525659]">
+              <iframe
+                src={`${selectedIssue.href}#view=FitH`}
+                title={selectedIssue.label}
+                className="h-full min-h-[70vh] w-full"
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
     </main>
   );
 }
