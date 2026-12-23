@@ -106,15 +106,18 @@ export function ChurchHistoryGlobe() {
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     mount.appendChild(renderer.domElement);
 
-    const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+    const ambient = new THREE.AmbientLight(0xfff6e8, 0.95);
     scene.add(ambient);
-    const dir = new THREE.DirectionalLight(0x9ecbff, 1.2);
+    const dir = new THREE.DirectionalLight(0xf2d9a6, 1.1);
     dir.position.set(5, 3, 5);
     scene.add(dir);
+    const fill = new THREE.DirectionalLight(0x8fb0c9, 0.35);
+    fill.position.set(-4, -2, -3);
+    scene.add(fill);
 
-    // stars
+    // subtle stars
     const starGeo = new THREE.BufferGeometry();
-    const starCount = 1200;
+    const starCount = 500;
     const pos = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
       const r = 18 + Math.random() * 20;
@@ -125,7 +128,7 @@ export function ChurchHistoryGlobe() {
       pos[i*3+2] = r * Math.cos(phi);
     }
     starGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x9fd3ff, size: 0.03 })));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe8dcc4, size: 0.025, transparent: true, opacity: 0.7 })));
 
     const globeGroup = new THREE.Group();
     scene.add(globeGroup);
@@ -133,26 +136,18 @@ export function ChurchHistoryGlobe() {
     const texture = new THREE.TextureLoader().load("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
     const globe = new THREE.Mesh(
       new THREE.SphereGeometry(1, 64, 64),
-      new THREE.MeshPhongMaterial({ map: texture, emissive: new THREE.Color(0x0a1a2a), shininess: 8 })
+      new THREE.MeshPhongMaterial({ map: texture, emissive: new THREE.Color(0x1a1a18), shininess: 5, specular: new THREE.Color(0x3a3a32) })
     );
     globeGroup.add(globe);
 
     const atmosphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.03, 64, 64),
-      new THREE.MeshBasicMaterial({ color: 0x6ecbff, transparent: true, opacity: 0.08, side: THREE.BackSide })
+      new THREE.SphereGeometry(1.02, 64, 64),
+      new THREE.MeshBasicMaterial({ color: 0xd8c7a0, transparent: true, opacity: 0.06, side: THREE.BackSide })
     );
     globeGroup.add(atmosphere);
 
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(1.45, 0.005, 16, 160),
-      new THREE.MeshBasicMaterial({ color: 0x8fd3ff, transparent: true, opacity: 0.35 })
-    );
-    ring.rotation.x = Math.PI / 2.2;
-    ring.rotation.y = 0.3;
-    scene.add(ring);
-
-    const markerGeo = new THREE.SphereGeometry(0.018, 16, 16);
-    const markerMat = new THREE.MeshBasicMaterial({ color: 0xffd36e });
+    const markerGeo = new THREE.SphereGeometry(0.016, 16, 16);
+    const markerMat = new THREE.MeshBasicMaterial({ color: 0xd8b46a });
     const markers: { id: NodeId; mesh: THREE.Mesh; halo: THREE.Mesh }[] = [];
 
     ORDER.forEach((id) => {
@@ -163,8 +158,8 @@ export function ChurchHistoryGlobe() {
       mesh.userData.id = id;
       globeGroup.add(mesh);
       const halo = new THREE.Mesh(
-        new THREE.RingGeometry(0.03, 0.045, 32),
-        new THREE.MeshBasicMaterial({ color: 0xffd36e, transparent: true, opacity: 0.7, side: THREE.DoubleSide })
+        new THREE.RingGeometry(0.028, 0.04, 32),
+        new THREE.MeshBasicMaterial({ color: 0xd8b46a, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
       );
       halo.position.copy(p.clone().multiplyScalar(1.01));
       halo.lookAt(p.clone().multiplyScalar(2));
@@ -176,11 +171,11 @@ export function ChurchHistoryGlobe() {
     function addArc(a: NodeId, b: NodeId) {
       const start = latLonToVec3(NODES[a].lat, NODES[a].lon, 1.01);
       const end = latLonToVec3(NODES[b].lat, NODES[b].lon, 1.01);
-      const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(1.35);
+      const mid = start.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(1.28);
       const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
       const pts = curve.getPoints(60);
       const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      const mat = new THREE.LineBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: 0.55 });
+      const mat = new THREE.LineBasicMaterial({ color: 0xc9a96a, transparent: true, opacity: 0.35 });
       globeGroup.add(new THREE.Line(geo, mat));
     }
     addArc("jerusalem","rome");
@@ -270,7 +265,6 @@ export function ChurchHistoryGlobe() {
     const clock = new THREE.Clock();
     const animate = () => {
       const t = clock.getElapsedTime();
-      ring.rotation.z = t * 0.05;
       if (!dragging) {
         globeGroup.rotation.y += velocityY;
         globeGroup.rotation.x += velocityX;
@@ -281,7 +275,7 @@ export function ChurchHistoryGlobe() {
         if (Math.abs(velocityY) < 0.0001) velocityY = 0;
       }
       if (!dragging && !zoomedRef.current && Math.abs(velocityY) < 0.0005 && Math.abs(velocityX) < 0.0005) {
-        globeGroup.rotation.y += 0.0015;
+        globeGroup.rotation.y += 0.0008;
       }
       if (!dragging && zoomedRef.current && autoFocus && Math.abs(velocityY) < 0.001 && Math.abs(velocityX) < 0.001) {
         globeGroup.quaternion.slerp(targetQuat, 0.04);
@@ -290,10 +284,11 @@ export function ChurchHistoryGlobe() {
       camera.position.z = currentCamZ;
       markers.forEach(m => {
         const isActive = m.id === activeRef.current;
-        const s = isActive ? 1.8 + Math.sin(t*3)*0.15 : 1;
+        const s = isActive ? 1.55 + Math.sin(t*2.2)*0.08 : 1;
         m.mesh.scale.setScalar(s);
-        (m.mesh.material as THREE.MeshBasicMaterial).color.set(isActive ? 0xfff0a8 : 0xffd36e);
-        m.halo.scale.setScalar(isActive ? 1.6 + Math.sin(t*2)*0.1 : 1);
+        (m.mesh.material as THREE.MeshBasicMaterial).color.set(isActive ? 0xf3deb0 : 0xd8b46a);
+        m.halo.scale.setScalar(isActive ? 1.35 + Math.sin(t*1.8)*0.06 : 1);
+        (m.halo.material as THREE.MeshBasicMaterial).opacity = isActive ? 0.75 : 0.35;
       });
       renderer.render(scene, camera);
       raf = requestAnimationFrame(animate);
@@ -327,43 +322,57 @@ export function ChurchHistoryGlobe() {
   const node = NODES[active];
 
   return (
-    <section className="bg-[#07111d] text-white">
-      <div className="mx-auto grid max-w-[1440px] gap-6 px-4 py-10 sm:px-6 md:px-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-        <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[radial-gradient(circle_at_top,#16304f,transparent_45%),linear-gradient(180deg,#0a1625_0%,#050b12_100%)]">
-          <div className="absolute left-4 top-4 z-10 rounded-full border border-cyan-300/20 bg-black/30 px-3 py-2 text-[11px] uppercase tracking-[0.2em] text-cyan-100/90 backdrop-blur">
-            Scroll to zoom • Click a marker
+    <section className="bg-[#f6f2ea] text-[#1f2a2a]">
+      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="relative overflow-hidden rounded-[24px] border border-[#d8d0bf] bg-[radial-gradient(circle_at_30%_20%,#efe6d2_0%,#ddd3bf_28%,#b9c2b8_58%,#8f9a93_100%)] shadow-[0_20px_60px_rgba(31,42,42,0.08)]">
+          <div className="absolute left-4 top-4 z-10 rounded-full border border-[#d8ccb0] bg-[#fbf8f2]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6a5a3a]">
+            Drag to explore · Click a place
           </div>
-          <div ref={mountRef} className="h-[420px] w-full sm:h-[560px] lg:h-[700px]" />
+          <div ref={mountRef} className="h-[420px] w-full sm:h-[560px] lg:h-[680px]" />
+          <p className="pointer-events-none absolute bottom-4 left-4 text-[11px] tracking-[0.08em] text-[#4f5a54]/80">
+            A simple map of key places in the story
+          </p>
         </div>
 
-        <div className="rounded-[28px] border border-white/10 bg-white/5 p-6 backdrop-blur md:p-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-200/90">Church history</p>
-          <p className="mt-3 text-sm text-cyan-100/70">{node.era}</p>
-          <h2 className="mt-2 font-serif text-4xl leading-none md:text-5xl">{node.title}</h2>
-          <p className="mt-5 max-w-xl text-base leading-8 text-white/78">{node.body}</p>
+        <div className="rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2] p-6 md:p-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
+          <p className="mt-4 text-sm tracking-[0.02em] text-[#6b726d]">{node.era}</p>
+          <h2 className="mt-2 font-serif text-4xl leading-[0.95] text-[#1f2a2a] md:text-5xl">{node.title}</h2>
+          <p className="mt-5 max-w-xl text-[1rem] leading-8 text-[#4f5855]">{node.body}</p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-2.5">
             {ORDER.map((id) => (
-              <button key={id} onClick={() => apiRef.current?.focus(id, true)} className={`rounded-full border px-4 py-2 text-sm transition ${active===id ? "border-cyan-300/50 bg-cyan-300/15 text-white" : "border-white/15 text-white/75 hover:border-white/30 hover:text-white"}`}>
+              <button
+                key={id}
+                onClick={() => apiRef.current?.focus(id, true)}
+                className={`rounded-full border px-4 py-2 text-[0.82rem] transition-colors ${
+                  active === id
+                    ? "border-[#b89a5b] bg-[#efe3c8] text-[#2a332f]"
+                    : "border-[#d8d0bf] bg-transparent text-[#5f6864] hover:border-[#b89a5b] hover:text-[#2a332f]"
+                }`}
+              >
                 {NODES[id].name}
               </button>
             ))}
           </div>
 
           {node.next.length > 0 && (
-            <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/85">Next path</p>
+            <div className="mt-8 border-t border-[#e2d9c7] pt-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Next in the story</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {node.next.map((id) => (
-                  <button key={id} onClick={() => apiRef.current?.focus(id, true)} className="rounded-full bg-[#9E7B3E] px-5 py-3 text-sm font-semibold text-white hover:brightness-110">
-                    Go to {NODES[id].name}
+                  <button
+                    key={id}
+                    onClick={() => apiRef.current?.focus(id, true)}
+                    className="inline-flex items-center gap-2 border-b border-[#b89a5b] pb-1 text-sm font-medium text-[#3f4a46] transition-colors hover:text-[#1f2a2a]"
+                  >
+                    {NODES[id].name}
+                    <span aria-hidden>→</span>
                   </button>
                 ))}
               </div>
             </div>
           )}
-
-          <p className="mt-8 text-[0.85rem] leading-6 text-white/80">Simplified visual overview for learning. Historical details can be expanded.</p>
         </div>
       </div>
     </section>
