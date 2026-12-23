@@ -330,7 +330,9 @@ export function ChurchHistoryGlobe() {
       const p = scrolled / total;
       scrollProgressRef.current = p;
       if (card) {
-        card.style.transform = `translate3d(0, 0, 0)`;
+        const y = p * window.innerHeight * 0.55;
+        const x = Math.sin(p * Math.PI) * window.innerWidth * 0.06;
+        card.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       }
       // Step through locations as the user scrolls: Jerusalem first.
       const idx = Math.min(ORDER.length - 1, Math.floor(p * ORDER.length + 0.0001));
