@@ -358,66 +358,69 @@ export function ChurchHistoryGlobe() {
 
   return (
     <section className="bg-[#f6f2ea] text-[#1f2a2a]">
-      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 sm:px-6 md:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-        <div ref={trackRef} className="relative h-[220vh] lg:h-[300vh]">
-          <div className="sticky top-[12%] lg:top-[20%]" style={{ perspective: "1000px" }}>
-            <div
-              ref={globeCardRef}
-              style={{ transformStyle: "preserve-3d", willChange: "transform" }}
-              className="relative overflow-hidden rounded-[24px] border border-[#d8d0bf] bg-[radial-gradient(circle_at_30%_20%,#efe6d2_0%,#ddd3bf_28%,#b9c2b8_58%,#8f9a93_100%)] shadow-[0_20px_60px_rgba(31,42,42,0.08)]"
-            >
-              <div className="absolute left-4 top-4 z-10 rounded-full border border-[#d8ccb0] bg-[#fbf8f2]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6a5a3a]">
-                Drag to explore · Click a place
+      <div ref={trackRef} className="relative h-[260vh] lg:h-[320vh]">
+        <div className="sticky top-0" style={{ perspective: "1000px" }}>
+          <div
+            ref={globeCardRef}
+            style={{ transformStyle: "preserve-3d", willChange: "transform" }}
+            className="relative overflow-hidden bg-[radial-gradient(circle_at_30%_20%,#efe6d2_0%,#ddd3bf_28%,#b9c2b8_58%,#8f9a93_100%)]"
+          >
+            <div className="absolute left-4 top-4 z-10 rounded-full border border-[#d8ccb0] bg-[#fbf8f2]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6a5a3a] sm:left-8 sm:top-8">
+              Drag to explore · Click a place
+            </div>
+            <div ref={mountRef} className="h-[100svh] w-full" />
+            <p className="pointer-events-none absolute bottom-5 left-4 text-[11px] tracking-[0.08em] text-[#4f5a54]/80 sm:left-8">
+              Scroll to turn the globe
+            </p>
+
+            <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#f6f2ea] via-[#f6f2ea]/70 to-transparent px-4 pb-6 pt-24 sm:px-8 md:px-10">
+              <div className="mx-auto grid max-w-[1440px] gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
+                <div className="max-w-xl rounded-[24px] border border-[#ddd4c2]/80 bg-[#fbf8f2]/92 p-6 backdrop-blur md:p-8">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
+                  <p className="mt-4 text-sm tracking-[0.02em] text-[#6b726d]">{node.era}</p>
+                  <h2 className="mt-2 font-serif text-4xl leading-[0.95] text-[#1f2a2a] md:text-5xl">{node.title}</h2>
+                  <p className="mt-5 max-w-xl text-[1rem] leading-8 text-[#4f5855]">{node.body}</p>
+
+                  <div className="mt-6 flex flex-wrap gap-2.5">
+                    {ORDER.map((id) => (
+                      <button
+                        key={id}
+                        onClick={() => apiRef.current?.focus(id, true)}
+                        className={`rounded-full border px-4 py-2 text-[0.82rem] transition-colors ${
+                          active === id
+                            ? "border-[#b89a5b] bg-[#efe3c8] text-[#2a332f]"
+                            : "border-[#d8d0bf] bg-white/40 text-[#5f6864] hover:border-[#b89a5b] hover:text-[#2a332f]"
+                        }`}
+                      >
+                        {NODES[id].name}
+                      </button>
+                    ))}
+                  </div>
+
+                  {node.next.length > 0 && (
+                    <div className="mt-6 border-t border-[#e2d9c7] pt-4">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Next in the story</p>
+                      <div className="mt-3 flex flex-wrap gap-3">
+                        {node.next.map((id) => (
+                          <button
+                            key={id}
+                            onClick={() => apiRef.current?.focus(id, true)}
+                            className="inline-flex items-center gap-2 border-b border-[#b89a5b] pb-1 text-sm font-medium text-[#3f4a46] transition-colors hover:text-[#1f2a2a]"
+                          >
+                            {NODES[id].name}
+                            <span aria-hidden>→</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
-              <div ref={mountRef} className="h-[420px] w-full sm:h-[560px] lg:h-[680px]" />
-              <p className="pointer-events-none absolute bottom-4 left-4 text-[11px] tracking-[0.08em] text-[#4f5a54]/80">
-                Scroll to turn the globe
-              </p>
             </div>
           </div>
-        </div>
-
-        <div className="lg:sticky lg:top-[20%] rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2] p-6 md:p-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
-          <p className="mt-4 text-sm tracking-[0.02em] text-[#6b726d]">{node.era}</p>
-          <h2 className="mt-2 font-serif text-4xl leading-[0.95] text-[#1f2a2a] md:text-5xl">{node.title}</h2>
-          <p className="mt-5 max-w-xl text-[1rem] leading-8 text-[#4f5855]">{node.body}</p>
-
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {ORDER.map((id) => (
-              <button
-                key={id}
-                onClick={() => apiRef.current?.focus(id, true)}
-                className={`rounded-full border px-4 py-2 text-[0.82rem] transition-colors ${
-                  active === id
-                    ? "border-[#b89a5b] bg-[#efe3c8] text-[#2a332f]"
-                    : "border-[#d8d0bf] bg-transparent text-[#5f6864] hover:border-[#b89a5b] hover:text-[#2a332f]"
-                }`}
-              >
-                {NODES[id].name}
-              </button>
-            ))}
-          </div>
-
-          {node.next.length > 0 && (
-            <div className="mt-8 border-t border-[#e2d9c7] pt-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Next in the story</p>
-              <div className="mt-3 flex flex-wrap gap-3">
-                {node.next.map((id) => (
-                  <button
-                    key={id}
-                    onClick={() => apiRef.current?.focus(id, true)}
-                    className="inline-flex items-center gap-2 border-b border-[#b89a5b] pb-1 text-sm font-medium text-[#3f4a46] transition-colors hover:text-[#1f2a2a]"
-                  >
-                    {NODES[id].name}
-                    <span aria-hidden>→</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </div>
+
     </section>
   );
 }
