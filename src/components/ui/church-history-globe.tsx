@@ -70,7 +70,7 @@ export function ChurchHistoryGlobe() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, mount.clientWidth / mount.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 4.2);
+    camera.position.set(0, 0, 3.1);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -175,8 +175,8 @@ export function ChurchHistoryGlobe() {
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let targetQuat = new THREE.Quaternion();
-    let targetCamZ = 3.6;
-    let currentCamZ = 4.2;
+    let targetCamZ = 2.8;
+    let currentCamZ = 3.1;
     let autoFocus = true;
 
     function focus(id: string, zoom = true) {
@@ -187,7 +187,7 @@ export function ChurchHistoryGlobe() {
       const to = new THREE.Vector3(0, 0, 1);
       const q = new THREE.Quaternion().setFromUnitVectors(from, to);
       targetQuat.copy(q);
-      targetCamZ = zoom ? 2.25 : 4.0;
+      targetCamZ = zoom ? 2.1 : 2.8;
       autoFocus = true;
       setActiveId(id);
     }
@@ -363,8 +363,8 @@ export function ChurchHistoryGlobe() {
             <div ref={mountRef} className="h-[100svh] w-full" />
 
             {/* Info card */}
-            <div className="absolute left-4 right-4 top-16 z-10 max-w-xl sm:left-8 sm:top-20 md:left-10">
-              <div className="rounded-[24px] border border-[#ddd4c2]/85 bg-[#fbf8f2]/92 p-5 shadow-[0_20px_60px_rgba(31,42,42,0.10)] backdrop-blur md:p-7">
+            <div className="absolute left-4 right-4 top-16 z-10 max-w-md sm:left-8 sm:top-20 md:left-10 md:max-w-lg">
+              <div className="rounded-[24px] border border-[#ddd4c2]/80 bg-[#fbf8f2]/84 p-5 shadow-[0_20px_60px_rgba(31,42,42,0.10)] backdrop-blur md:p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
                   <span
