@@ -310,8 +310,7 @@ export function ChurchHistoryGlobe() {
         // update UI state without snapping camera (camera is scrubbed above)
         activeRef.current = id;
         setActiveId(id);
-        setHoveredId(null);
-        onSelect?.(id);
+        hoveredIdRef.current = null;
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
