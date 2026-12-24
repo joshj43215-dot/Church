@@ -96,7 +96,36 @@
     "exploreLabel": "Explore",
     "connectLabel": "Connect",
     "rightsLabel": "All rights reserved.",
-    "photoCredit": "<br>"
+    "photoCredit": "<br>",
+    "upcomingServices": [
+      {
+        "date": "2026-12-24",
+        "day": "Thursday",
+        "time": "8:30 pm",
+        "label": "Christmas Eve Holy Qurbana",
+        "note": "Nativity Play 8:00 pm, Holy Qurbana 8:30 pm"
+      },
+      {
+        "date": "2026-12-25",
+        "day": "Friday",
+        "time": "11:00 am",
+        "label": "Christmas Day Holy Qurbana",
+        "note": "Latin Mass 9:30 am, Holy Qurbana 11:00 am"
+      },
+      {
+        "date": "2027-01-01",
+        "day": "Thursday",
+        "time": "12:00 am",
+        "label": "New Year Holy Qurbana",
+        "note": "Adoration & Year End Prayer 11:00 pm (31 Dec), Holy Qurbana 12:00 am"
+      },
+      {
+        "day": "Sunday",
+        "time": "11:00 am",
+        "label": "Sunday Malayalam Qurbana",
+        "note": "Regular weekly Holy Qurbana"
+      }
+    ]
   },
   "sections": [
     {

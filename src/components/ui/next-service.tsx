@@ -32,7 +32,7 @@ function parseTime(value: string) {
   return { hour, minute: Number(match[2] ?? 0) };
 }
 
-type ServiceLike = { day: string; time: string; note?: string };
+type ServiceLike = { day: string; time: string; note?: string; date?: string; label?: string };
 
 function nextOccurrence(dayIndex: number, hour: number, minute: number, now: Date) {
   const target = new Date(now);
@@ -43,13 +43,29 @@ function nextOccurrence(dayIndex: number, hour: number, minute: number, now: Dat
   return target;
 }
 
+function parseDateService(service: ServiceLike, now: Date) {
+  if (!service.date) return null;
+  const m = service.date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const { hour, minute } = parseTime(service.time);
+  const target = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), hour, minute, 0, 0);
+  if (target.getTime() <= now.getTime()) return null;
+  return target;
+}
+
 function pickNextService(services: ServiceLike[], now: Date) {
   let best: { service: ServiceLike; target: Date } | null = null;
   for (const service of services) {
-    const dayIndex = parseDayIndex(service.day);
-    if (dayIndex == null) continue;
-    const { hour, minute } = parseTime(service.time);
-    const target = nextOccurrence(dayIndex, hour, minute, now);
+    let target: Date | null = null;
+    if (service.date) {
+      target = parseDateService(service, now);
+    } else {
+      const dayIndex = parseDayIndex(service.day);
+      if (dayIndex == null) continue;
+      const { hour, minute } = parseTime(service.time);
+      target = nextOccurrence(dayIndex, hour, minute, now);
+    }
+    if (!target) continue;
     if (!best || target.getTime() < best.target.getTime()) {
       best = { service, target };
     }
@@ -91,13 +107,18 @@ export function NextService({ className = "" }: { className?: string }) {
   const { content } = useSiteContent();
   const { t, language } = useLanguage();
 
-  const services = useMemo(() => {
+  const services = useMemo<ServiceLike[]>(() => {
     const section = content.sections.find(
       (item) => item.type === "services" && item.enabled,
     );
-    if (!section || section.type !== "services") return [];
-    return section.data.services;
-  }, [content.sections]);
+    const base: ServiceLike[] =
+      section && section.type === "services"
+        ? (section.data.services as unknown as ServiceLike[])
+        : [];
+    const upcoming = ((content.site as any).upcomingServices ?? []) as ServiceLike[];
+    // upcoming (date-specific) first so they win when sooner
+    return [...upcoming, ...base];
+  }, [content.sections, content.site]);
 
   const [now, setNow] = useState<Date | null>(null);
 
@@ -110,8 +131,8 @@ export function NextService({ className = "" }: { className?: string }) {
 
   const next = useMemo(() => (now ? pickNextService(services, now) : null), [services, now]);
 
-  const fallback = services.find((s) => parseDayIndex(s.day) === 0) ?? services[0];
-  const labelDay = next?.service.day ?? fallback?.day ?? t("next.sunday", "Sunday");
+  const fallback = services.find((s) => !s.date && parseDayIndex(s.day) === 0) ?? services.find((s) => !s.date) ?? services[0];
+  const labelDay = next?.service.label ?? next?.service.day ?? fallback?.label ?? fallback?.day ?? t("next.sunday", "Sunday");
   const labelTime = next?.service.time ?? fallback?.time ?? "11:00 am";
   const countdown = next ? formatCountdown(next.target, language) : "";
 
