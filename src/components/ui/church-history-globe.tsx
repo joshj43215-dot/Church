@@ -261,19 +261,6 @@ export function ChurchHistoryGlobe() {
     }
     window.addEventListener("resize", onResize);
 
-    function quatFor(id: string) {
-      const n = nodes.find((x) => x.id === id) || christianityHistory.find((x) => x.id === id);
-      if (!n) return globeGroup.quaternion.clone();
-      const p = latLonToVec3(n.lat, n.lon, 1.06);
-      const from = p.clone().normalize();
-      const to = new THREE.Vector3(0, 0, 1);
-      const q = new THREE.Quaternion().setFromUnitVectors(from, to);
-      const e = new THREE.Euler().setFromQuaternion(q);
-      e.y += 0.28;
-      e.x += 0.08;
-      return new THREE.Quaternion().setFromEuler(e);
-    }
-
     function onScrollProgress() {
       const track = trackRef.current;
       if (!track) return;
@@ -281,36 +268,15 @@ export function ChurchHistoryGlobe() {
       const vh = window.innerHeight;
       const total = Math.max(rect.height - vh, 1);
       const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      const p = Math.min(Math.max(scrolled / total, 0), 1);
+      const p = scrolled / total;
       scrollProgressRef.current = p;
 
       const list = nodes.length ? nodes : christianityHistory;
-      const segments = Math.max(list.length - 1, 1);
-      const segFloat = p * segments;
-      const i0 = Math.min(segments, Math.floor(segFloat));
-      const i1 = Math.min(list.length - 1, i0 + 1);
-      const local = Math.min(Math.max(segFloat - i0, 0), 1);
-      const eased = local < 0.5 ? 2 * local * local : 1 - Math.pow(-2 * local + 2, 2) / 2;
-
-      // smooth scrub between stops (pinned scroll-driven animation)
-      const id0 = list[i0]?.id;
-      const id1 = list[i1]?.id;
-      if (id0 && id1) {
-        const q0 = quatFor(id0);
-        const q1 = quatFor(id1);
-        targetQuat.copy(q0.slerp(q1, eased));
-        autoFocus = true;
-        targetCamZ = 3.0 - Math.sin(local * Math.PI) * 0.12;
-      }
-
-      const idx = Math.min(list.length - 1, Math.round(segFloat));
+      const idx = Math.min(list.length - 1, Math.floor(p * list.length + 0.0001));
       const id = list[idx]?.id;
       if (id && id !== lastScrollNodeRef.current) {
         lastScrollNodeRef.current = id;
-        // update UI state without snapping camera (camera is scrubbed above)
-        activeRef.current = id;
-        setActiveId(id);
-        hoveredIdRef.current = null;
+        focus(id, true);
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
@@ -389,7 +355,7 @@ export function ChurchHistoryGlobe() {
 
   return (
     <section className="bg-[#f6f2ea] text-[#1f2a2a]">
-      <div ref={trackRef} className="relative h-[260vh] sm:h-[340vh] lg:h-[420vh]">
+      <div ref={trackRef} className="relative h-[220vh] sm:h-[300vh] lg:h-[360vh]">
         <div className="sticky top-0">
           <div
             ref={globeCardRef}
