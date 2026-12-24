@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Accessibility, Minus, Moon, Plus, RotateCcw, Sun, X } from "lucide-react";
+import { LiquidGlass } from "@/components/ui/liquid-glass";
 
 const SIZES = ["base", "lg", "xl"] as const;
 type SizeKey = (typeof SIZES)[number];
@@ -102,7 +103,8 @@ export function AccessibilityToolbar() {
   return (
     <div data-a11y-toolbar className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 print:hidden sm:bottom-5 sm:left-5">
       {open ? (
-        <div role="dialog" aria-modal="false" aria-labelledby="a11y-toolbar-title" className="mb-3 w-[min(84vw,19rem)] rounded-[1.5rem] border border-line bg-paper p-5 text-ink shadow-[0_24px_60px_rgba(2, 40, 22, 0.5)]">
+        <LiquidGlass variant="regular" blur={14} refraction={20} bezelWidth={28} radius={24} className="mb-3 w-[min(84vw,19rem)] text-ink shadow-[0_24px_60px_rgba(2,40,22,0.18)]">
+        <div role="dialog" aria-modal="false" aria-labelledby="a11y-toolbar-title" className="p-5">
           <div className="flex items-center justify-between">
             <p id="a11y-toolbar-title" className="eyebrow text-accent-dark">Accessibility</p>
             <button
@@ -225,14 +227,16 @@ export function AccessibilityToolbar() {
             </button>
           </div>
         </div>
+        </LiquidGlass>
       ) : null}
 
+      <LiquidGlass variant="regular" blur={12} refraction={16} bezelWidth={16} radius={999} className="inline-block">
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
         aria-label="Accessibility options"
-        className="liquid-glass-dark flex h-11 w-11 items-center justify-center rounded-full text-gold opacity-85 shadow-[0_10px_24px_rgba(2, 40, 22, 0.45)] transition-all duration-300 hover:scale-105 hover:opacity-100 focus-visible:opacity-100 active:opacity-100 sm:h-12 sm:w-12 sm:shadow-[0_14px_34px_rgba(2, 40, 22, 0.5)]"
+        className="flex h-11 w-11 items-center justify-center rounded-full text-[#1f2a2a] transition-all duration-300 hover:bg-white/20 sm:h-12 sm:w-12"
       >
         {open ? (
           <X className="h-5 w-5" strokeWidth={1.8} />
@@ -240,6 +244,7 @@ export function AccessibilityToolbar() {
           <Accessibility className="h-5 w-5" strokeWidth={1.7} />
         )}
       </button>
+      </LiquidGlass>
     </div>
   );
 }

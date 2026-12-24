@@ -214,7 +214,7 @@ export function SiteHeader() {
                 <div key={item.href} className="group relative">
                   {link}
                   <div className="pointer-events-none absolute left-1/2 top-full z-50 w-[32rem] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    <div className="liquid-glass rounded-[1.5rem] p-4 shadow-[0_24px_60px_rgba(2, 40, 22, 0.45)]">
+                    <div className="rounded-[1.5rem] border border-white/50 bg-[rgba(255,255,255,0.88)] p-4 shadow-[0_24px_60px_rgba(2,40,22,0.18)] backdrop-blur-md">
                       <div className="grid grid-cols-2 gap-1">
                         {content.pages.groups.groups.map((group) => (
                           <Link
