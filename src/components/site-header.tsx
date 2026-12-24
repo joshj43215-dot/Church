@@ -214,7 +214,7 @@ export function SiteHeader() {
                 <div key={item.href} className="group relative">
                   {link}
                   <div className="pointer-events-none absolute left-1/2 top-full z-50 w-[32rem] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    <div className="rounded-[1.5rem] border border-white/50 bg-[rgba(255,255,255,0.88)] p-4 shadow-[0_24px_60px_rgba(2,40,22,0.18)] backdrop-blur-md">
+                    <div className="liquid-glass rounded-[1.5rem] p-4 shadow-[0_24px_60px_rgba(2, 40, 22, 0.45)]">
                       <div className="grid grid-cols-2 gap-1">
                         {content.pages.groups.groups.map((group) => (
                           <Link
@@ -306,7 +306,7 @@ export function SiteHeader() {
         {showDrawer ? (
           <aside
             data-mobile-drawer
-            className={`liquid-glass absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain [overscroll-behavior:contain] [-webkit-overflow-scrolling:touch] touch-pan-y rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
+            className={`absolute left-3 top-[4.6rem] z-10 block w-[calc(100dvw-1.5rem)] max-h-[calc(100dvh-5.6rem)] sm:left-6 sm:w-[calc(100dvw-3rem)] lg:left-auto lg:right-6 lg:w-[400px] origin-top overflow-y-auto overscroll-contain [overscroll-behavior:contain] [-webkit-overflow-scrolling:touch] touch-pan-y border border-line bg-paper shadow-[0_20px_50px_rgba(24,32,44,0.18)] rounded-[2rem] px-5 py-6 pb-[calc(env(safe-area-inset-bottom)+1.5rem)] text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-[transform,opacity] sm:top-[5.4rem] sm:px-8 lg:top-[6.2rem] ${
               open
                 ? "pointer-events-auto translate-y-0 opacity-100 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 : "pointer-events-none -translate-y-[110%] opacity-0 duration-300 ease-[cubic-bezier(0.55,0,1,0.45)]"

@@ -149,7 +149,7 @@ export function NewsletterPageContent() {
           onClick={() => setSelectedIssue(null)}
         >
           <div
-            className="liquid-glass flex h-full max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.25rem] shadow-2xl"
+            className="flex h-full max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.25rem] bg-paper shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3 sm:px-5">

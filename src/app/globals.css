@@ -297,68 +297,27 @@ html[lang="ml"] .uppercase {
 .liquid-glass-surface {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0.22)) !important;
-  border: 1px solid rgba(255,255,255,0.45);
-  box-shadow:
-    0 10px 30px rgba(20,24,28,0.10),
-    0 1px 2px rgba(20,24,28,0.06),
-    inset 0 1px 0 rgba(255,255,255,0.85),
-    inset 0 -10px 24px rgba(0,0,0,0.04);
+  background: var(--cream) !important;
+  border: 1px solid var(--line);
+  box-shadow: var(--glass-shadow);
   color: var(--ink);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
 }
 
 .liquid-glass-dark {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(24,32,44,0.72), rgba(24,32,44,0.52)) !important;
-  border: 1px solid rgba(255,255,255,0.16);
+  background: #18202C !important;
+  border: 1px solid rgba(216, 209, 197, 0.18);
   color: #F7F4EE;
-  box-shadow:
-    0 12px 30px -10px rgba(24, 32, 44, 0.28),
-    inset 0 1px 0 rgba(255,255,255,0.18),
-    inset 0 -10px 24px rgba(0,0,0,0.12);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 12px 30px -10px rgba(24, 32, 44, 0.28);
 }
 
 .liquid-glass::before,
-.liquid-glass-surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,0.55), rgba(255,255,255,0) 55%);
-  pointer-events: none;
-}
 .liquid-glass::after,
-.liquid-glass-surface::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255,140,140,0.18), rgba(255,255,255,0) 35%, rgba(140,210,255,0.18));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
 .liquid-glass-dark::before,
-.liquid-glass-dark::after { content: none; }
-
-html.reduce-transparency .liquid-glass,
-html.reduce-transparency .liquid-glass-surface {
-  background: var(--cream) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-html.reduce-transparency .liquid-glass-dark {
-  background: #18202C !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
+.liquid-glass-dark::after,
+.liquid-glass-surface::before,
+.liquid-glass-surface::after { content: none; }
 .glass-lift {
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
