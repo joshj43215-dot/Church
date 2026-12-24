@@ -300,7 +300,7 @@ export function ChurchHistoryGlobe() {
         const q1 = quatFor(id1);
         targetQuat.copy(q0.slerp(q1, eased));
         autoFocus = true;
-        targetCamZ = 3.9 + Math.sin(local * Math.PI) * 0.18;
+        targetCamZ = 3.0 - Math.sin(local * Math.PI) * 0.12;
       }
 
       const idx = Math.min(list.length - 1, Math.round(segFloat));
