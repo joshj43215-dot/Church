@@ -6,10 +6,8 @@ import { AccessibilityToolbar } from "@/components/ui/accessibility-toolbar";
 import { SeasonTheme } from "@/components/ui/season-theme";
 import { SeasonThemeSync } from "@/components/ui/season-theme-sync";
 import { RouteWash } from "@/components/ui/route-wash";
-import { GlassPointer } from "@/components/ui/glass-pointer";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { FirstLoadIntro } from "@/components/ui/first-load-intro";
+import { ClientEffects } from "@/components/ui/client-effects";
 import { LanguageProvider } from "@/lib/i18n";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -117,9 +115,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <LanguageProvider>
           <SmoothScroll />
           <SeasonThemeSync />
-          <FirstLoadIntro />
-          <GlassPointer />
-          <ScrollProgress />
+          <ClientEffects />
           <RouteWash />
           <div className="grain-overlay" aria-hidden />
           <AccessibilityToolbar />
