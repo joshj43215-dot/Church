@@ -362,74 +362,45 @@ export function ChurchHistoryGlobe() {
             style={{ transformStyle: "preserve-3d", willChange: "transform" }}
             className="relative min-h-[100svh] overflow-visible"
           >
-            <div className="absolute left-3 top-3 z-10 rounded-full border border-line/70 bg-paper/80 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted sm:left-8 sm:top-8 sm:text-[10px] backdrop-blur-sm">
+            <div className={`absolute top-3 z-10 rounded-full border border-line/70 bg-paper/80 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted sm:top-8 sm:text-[10px] backdrop-blur-sm ${activeIndex % 2 === 0 ? "right-3 sm:right-8" : "left-3 sm:left-8"}`}>
               Tap a place · Scroll for timeline
             </div>
 
             <div ref={mountRef} className="h-[52svh] w-full sm:h-[68svh] lg:h-[100svh]" />
 
-            {/* Desktop overlay info card */}
-            <div className={`absolute top-24 z-10 hidden max-w-xl lg:block xl:max-w-2xl ${activeIndex % 2 === 0 ? "left-8 md:left-12 xl:left-16" : "right-8 md:right-12 xl:right-16"}`}>
-              <div className="rounded-[24px] border border-white/40 bg-paper/55 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.06)] backdrop-blur-md">
-                <div className="flex flex-wrap items-center gap-3">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
+            {/* Info card - alternates left/right on all screen sizes */}
+            <div className={`absolute top-16 z-10 max-w-[78vw] sm:top-20 sm:max-w-sm lg:top-24 lg:max-w-xl xl:max-w-2xl ${activeIndex % 2 === 0 ? "left-3 sm:left-6 lg:left-12 xl:left-16" : "right-3 sm:right-6 lg:right-12 xl:right-16"}`}>
+              <div className="rounded-[20px] border border-white/40 bg-paper/62 p-4 shadow-[0_12px_40px_rgba(31,42,42,0.08)] backdrop-blur-md sm:p-5 lg:p-6">
+                <div className="flex flex-wrap items-center gap-2 lg:gap-3">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#7a6438] lg:text-[11px]">Church history</p>
                   <span
-                    className="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a332f]"
+                    className="rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2a332f] lg:text-[10px]"
                     style={{ backgroundColor: `${traditionColors[active.tradition]}33`, border: `1px solid ${traditionColors[active.tradition]}66` }}
                   >
                     {traditionLabels[active.tradition]}
                   </span>
+                  <span className="ml-auto text-[0.68rem] text-[#6b726d] lg:hidden">{activeIndex + 1}/{visibleNodes.length}</span>
                 </div>
-                <p className="mt-4 text-sm tracking-[0.02em] text-[#6b726d]">{active.era}</p>
-                <h2 className="mt-2 font-serif text-5xl leading-[0.95] text-[#1f2a2a]">{active.title}</h2>
-                <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-[#4f5855]">{active.summary}</p>
-                <div className="mt-5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Related churches / traditions</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {active.churches.map((church) => (
-                      <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-3 py-1.5 text-[0.74rem] text-[#4f5855]">
-                        {church}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Mobile/tablet info panel */}
-            <div className="border-t border-line/40 bg-paper/90 px-4 py-3 sm:px-6 lg:hidden backdrop-blur-sm">
-              <div className="mx-auto max-w-3xl">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7a6438]">Church history</p>
-                    <span
-                      className="rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2a332f]"
-                      style={{ backgroundColor: `${traditionColors[active.tradition]}33`, border: `1px solid ${traditionColors[active.tradition]}66` }}
-                    >
-                      {traditionLabels[active.tradition]}
-                    </span>
-                  </div>
-                  <p className="shrink-0 text-[0.72rem] text-[#6b726d]">{activeIndex + 1}/{visibleNodes.length}</p>
-                </div>
-                <p className="mt-2 text-[0.76rem] tracking-[0.02em] text-[#6b726d]">{active.era}</p>
-                <h2 className="mt-1 font-serif text-[1.75rem] leading-[0.95] text-[#1f2a2a] sm:text-4xl">{active.title}</h2>
-                <p className={`mt-2 text-[0.88rem] leading-7 text-[#4f5855] ${showDetails ? "" : "line-clamp-2 sm:line-clamp-none"}`}>{active.summary}</p>
+                <p className="mt-2 text-[0.72rem] tracking-[0.02em] text-[#6b726d] sm:mt-3 sm:text-sm">{active.era}</p>
+                <h2 className="mt-1 font-serif text-[1.7rem] leading-[0.95] text-[#1f2a2a] sm:text-3xl lg:mt-2 lg:text-5xl">{active.title}</h2>
+                <p className={`mt-2 max-w-xl text-[0.8rem] leading-6 text-[#4f5855] sm:text-[0.9rem] sm:leading-7 lg:mt-4 lg:text-[0.98rem] lg:leading-8 ${showDetails ? "" : "line-clamp-3 sm:line-clamp-none"}`}>{active.summary}</p>
                 <button
                   type="button"
                   onClick={() => setShowDetails((v) => !v)}
-                  className="mt-2 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#7a6438] underline underline-offset-4"
+                  className="mt-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#7a6438] underline underline-offset-4 sm:hidden"
                 >
                   {showDetails ? "Show less" : "Read more"}
                 </button>
-                {showDetails && (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className={`mt-3 ${showDetails ? "block" : "hidden sm:block"} lg:mt-5`}>
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#7a6438] lg:text-[10px]">Related churches / traditions</p>
+                  <div className="mt-2 flex flex-wrap gap-1.5 lg:mt-3 lg:gap-2">
                     {active.churches.map((church) => (
-                      <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-2.5 py-1 text-[0.67rem] text-[#4f5855]">
+                      <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-2.5 py-1 text-[0.65rem] text-[#4f5855] lg:px-3 lg:py-1.5 lg:text-[0.74rem]">
                         {church}
                       </span>
                     ))}
                   </div>
-                )}
+                </div>
               </div>
             </div>
 
