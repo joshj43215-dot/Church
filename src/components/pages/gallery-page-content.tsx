@@ -252,7 +252,7 @@ export function GalleryPageContent() {
                 >
                   <div className="gallery-photo-bg relative aspect-[4/3] overflow-hidden rounded-[1.55rem]">
                     <Image
-                      src={album.image.src}
+                      src={`/api/private-media?src=${encodeURIComponent(album.image.src)}`}
                       alt={album.image.alt}
                       fill
                       unoptimized
