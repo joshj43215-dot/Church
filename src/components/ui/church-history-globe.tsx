@@ -27,7 +27,7 @@ function colorFor(tradition: HistoryNode["tradition"]) {
 }
 
 const EXTENDED_PATH = ["jerusalem", "antioch", "alexandria", "rome", "kerala", ...EXTRA_PATH, "birmingham"];
-const STEP_SVH = 140; // scroll distance between two places
+const STEP_SVH = 220; // scroll distance between two places
 const DESKTOP = 1024;
 const DEG = Math.PI / 180;
 const X_AXIS = new THREE.Vector3(1, 0, 0);

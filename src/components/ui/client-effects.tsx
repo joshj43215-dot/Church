@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { MotionEffects } from "@/components/ui/motion-effects";
 
 const GlassPointer = dynamic(() => import("@/components/ui/glass-pointer").then((m) => m.GlassPointer), { ssr: false });
 const ScrollProgress = dynamic(() => import("@/components/ui/scroll-progress").then((m) => m.ScrollProgress), { ssr: false });
@@ -11,6 +12,7 @@ export function ClientEffects() {
     <>
       <FirstLoadIntro />
       <ScrollProgress />
+      <MotionEffects />
       <GlassPointer />
     </>
   );

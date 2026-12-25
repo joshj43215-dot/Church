@@ -11,6 +11,7 @@ import { ClientEffects } from "@/components/ui/client-effects";
 import { LanguageProvider } from "@/lib/i18n";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./motion.css";
 
 const ebGaramond = EB_Garamond({
   variable: "--font-eb-garamond",
