@@ -355,18 +355,18 @@ export function ChurchHistoryGlobe() {
 
   return (
     <section className="bg-[#f6f2ea] text-[#1f2a2a]">
-      <div ref={trackRef} className="relative h-[220vh] sm:h-[300vh] lg:h-[420vh]">
+      <div ref={trackRef} className="relative h-[220vh] sm:h-[320vh] lg:h-[460vh]">
         <div className="sticky top-0 h-[100svh]">
           <div
             ref={globeCardRef}
             style={{ transformStyle: "preserve-3d", willChange: "transform" }}
-            className="relative min-h-[100svh] overflow-hidden bg-[radial-gradient(circle_at_30%_20%,#efe6d2_0%,#ddd3bf_28%,#b9c2b8_58%,#8f9a93_100%)]"
+            className="relative min-h-[100svh] overflow-visible"
           >
             <div className="absolute left-3 top-3 z-10 rounded-full border border-[#d8ccb0] bg-[#fbf8f2]/92 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#6a5a3a] sm:left-8 sm:top-8 sm:text-[10px]">
               Tap a place · Scroll for timeline
             </div>
 
-            <div ref={mountRef} className="h-[42svh] w-full sm:h-[58svh] lg:h-[100svh]" />
+            <div ref={mountRef} className="h-[52svh] w-full sm:h-[68svh] lg:h-[100svh]" />
 
             {/* Desktop overlay info card */}
             <div className="absolute left-8 top-24 z-10 hidden max-w-xl md:left-12 lg:block xl:left-16 xl:max-w-2xl">
