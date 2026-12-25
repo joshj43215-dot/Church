@@ -30,6 +30,7 @@ export function ChurchHistoryGlobe() {
   const mountRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const globeCardRef = useRef<HTMLDivElement>(null);
+  const globeWrapRef = useRef<HTMLDivElement>(null);
   const apiRef = useRef<{ focus: (id: string, zoom?: boolean) => void } | null>(null);
   const activeRef = useRef<string>("jerusalem");
   const scrollProgressRef = useRef(0);
@@ -272,11 +273,29 @@ export function ChurchHistoryGlobe() {
       scrollProgressRef.current = p;
 
       const list = nodes.length ? nodes : christianityHistory;
-      const idx = Math.min(list.length - 1, Math.floor(p * list.length + 0.0001));
+      const segments = Math.max(list.length - 1, 1);
+      const segFloat = p * segments;
+      const segIndex = Math.min(segments - 1, Math.floor(segFloat));
+      const local = Math.min(Math.max(segFloat - segIndex, 0), 1);
+      const idx = Math.min(list.length - 1, Math.round(segFloat));
       const id = list[idx]?.id;
       if (id && id !== lastScrollNodeRef.current) {
         lastScrollNodeRef.current = id;
         focus(id, true);
+      }
+
+      // Smooth scroll-driven movement: globe drifts down and alternates left/right
+      const wrap = globeWrapRef.current;
+      if (wrap) {
+        const isMobile = window.innerWidth < 1024;
+        const eased = local < 0.5 ? 2 * local * local : 1 - Math.pow(-2 * local + 2, 2) / 2;
+        const dir = segIndex % 2 === 0 ? 1 : -1; // current side
+        const nextDir = (segIndex + 1) % 2 === 0 ? 1 : -1;
+        const blendDir = dir + (nextDir - dir) * eased;
+        const x = isMobile ? blendDir * 4 : blendDir * 2; // vw-ish feel via percent translation kept small
+        const y = p * (isMobile ? 18 : 28) + Math.sin(local * Math.PI) * (isMobile ? 2 : 4);
+        wrap.style.transition = "transform 120ms linear";
+        wrap.style.transform = `translate3d(${x}%, ${y}%, 0)`;
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
@@ -369,7 +388,8 @@ export function ChurchHistoryGlobe() {
             {/* Globe + info layout: globe moves left/right, info on opposite side */}
             <div className="relative flex min-h-[100svh] w-full items-center">
               <div
-                className={`absolute inset-x-0 top-6 z-0 transition-all duration-700 ease-out sm:top-8 lg:top-1/2 lg:-translate-y-1/2 ${
+                ref={globeWrapRef}
+                className={`absolute inset-x-0 top-6 z-0 transition-transform duration-300 ease-out sm:top-8 lg:top-[10%] ${
                   activeIndex % 2 === 0
                     ? "lg:left-[-8vw] lg:right-auto lg:w-[72vw]"
                     : "lg:right-[-8vw] lg:left-auto lg:w-[72vw]"
