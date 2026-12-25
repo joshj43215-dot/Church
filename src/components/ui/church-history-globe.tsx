@@ -1,7 +1,7 @@
-// @ts-nocheck
+// @ts-nocheck -- "three" ships without type declarations
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import {
   christianityHistory,
@@ -26,59 +26,111 @@ function colorFor(tradition: HistoryNode["tradition"]) {
   return new THREE.Color(traditionColors[tradition]);
 }
 
+const EXTENDED_PATH = ["jerusalem", "antioch", "alexandria", "rome", "kerala", ...EXTRA_PATH, "birmingham"];
+const STEP_SVH = 140; // scroll distance between two places
+const DESKTOP = 1024;
+const DEG = Math.PI / 180;
+const X_AXIS = new THREE.Vector3(1, 0, 0);
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
+const Z_AXIS = new THREE.Vector3(0, 0, 1);
+
+const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
+const smooth = (v: number) => v * v * (3 - 2 * v);
+/** 0..1 position between two places -> 0..1 movement, resting at both ends. */
+const travelFor = (local: number) => smooth(clamp((local - 0.2) / 0.6, 0, 1));
+/** -1 = globe on the left (text on the right), 1 = globe on the right. */
+const sideFor = (index: number) => (index % 2 === 0 ? -1 : 1);
+
+/** Rotation that puts a place at the front of the globe with north upwards. */
+function facing(n: HistoryNode) {
+  const tilt = new THREE.Quaternion().setFromAxisAngle(X_AXIS, n.lat * DEG);
+  const turn = new THREE.Quaternion().setFromAxisAngle(Y_AXIS, -(n.lng + 90) * DEG);
+  return tilt.multiply(turn);
+}
+
+function PlaceDetails({ node }: { node: HistoryNode }) {
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-2">
+        <span
+          className="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a332f]"
+          style={{ backgroundColor: `${traditionColors[node.tradition]}33`, border: `1px solid ${traditionColors[node.tradition]}66` }}
+        >
+          {traditionLabels[node.tradition]}
+        </span>
+        <span className="text-sm text-[#6b726d]">{node.era}</span>
+      </div>
+      <h2 className="mt-3 font-serif text-3xl leading-[0.95] text-[#1f2a2a] lg:text-5xl">{node.title}</h2>
+      <p className="mt-3 text-[0.9rem] leading-7 text-[#4f5855] lg:text-[0.98rem] lg:leading-8">{node.summary}</p>
+      <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Related churches / traditions</p>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {node.churches.map((church) => (
+          <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-3 py-1 text-[0.72rem] text-[#4f5855]">
+            {church}
+          </span>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export function ChurchHistoryGlobe() {
   const mountRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const globeCardRef = useRef<HTMLDivElement>(null);
-  const globeWrapRef = useRef<HTMLDivElement>(null);
-  const apiRef = useRef<{ focus: (id: string, zoom?: boolean) => void } | null>(null);
-  const activeRef = useRef<string>("jerusalem");
-  const scrollProgressRef = useRef(0);
-  const lastScrollNodeRef = useRef<string>("");
+  const titleRef = useRef<HTMLDivElement>(null);
 
   const [showExtra, setShowExtra] = useState(false);
-  const [activeId, setActiveId] = useState("jerusalem");
-  const [showDetails, setShowDetails] = useState(false);
-  const hoveredIdRef = useRef<string | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [arrived, setArrived] = useState(true);
+  const [pinned, setPinned] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
-  const nodeMap = useMemo(() => {
-    const m = new Map<string, HistoryNode>();
-    christianityHistory.forEach((n) => m.set(n.id, n));
-    return m;
-  }, []);
-
-  const nodes = useMemo(() => {
-    const ids = showExtra
-      ? ["jerusalem", "antioch", "alexandria", "rome", "kerala", ...EXTRA_PATH, "birmingham"]
-      : MAIN_PATH;
-    return ids.map((id) => nodeMap.get(id)!).filter(Boolean);
-  }, [showExtra, nodeMap]);
-
-  const active = nodeMap.get(activeId) ?? christianityHistory[0];
-  const activeIndex = Math.max(0, nodes.findIndex((n) => n.id === activeId));
-
-  useEffect(() => { activeRef.current = activeId; setShowDetails(false); }, [activeId]);
-
+  const nodes = useMemo(
+    () => (showExtra ? EXTENDED_PATH : MAIN_PATH).map((id) => christianityHistory.find((n) => n.id === id)!),
+    [showExtra],
+  );
+  const nodesRef = useRef(nodes);
   useEffect(() => {
-    if (!nodes.some((n) => n.id === activeId)) {
-      const next = nodes[0]?.id ?? "jerusalem";
-      setActiveId(next);
-      apiRef.current?.focus(next, true);
-    }
-  }, [nodes, activeId]);
+    nodesRef.current = nodes;
+    window.dispatchEvent(new Event("scroll"));
+  }, [nodes]);
+
+  const active = nodes[Math.min(activeIndex, nodes.length - 1)];
+
+  // A closed pop-up stays closed until the visitor moves to another place.
+  const [seenId, setSeenId] = useState(active.id);
+  if (seenId !== active.id) {
+    setSeenId(active.id);
+    setDismissed(false);
+  }
+
+  const goTo = useCallback((index: number) => {
+    const track = trackRef.current;
+    const stage = track?.firstElementChild as HTMLElement | null | undefined;
+    if (!track || !stage) return;
+    const count = nodesRef.current.length;
+    const range = track.offsetHeight - stage.offsetHeight;
+    const top = window.scrollY + track.getBoundingClientRect().top + (range * clamp(index, 0, count - 1)) / (count - 1);
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(top);
+    else window.scrollTo({ top, behavior: "smooth" });
+  }, []);
 
   useEffect(() => {
     const mount = mountRef.current;
-    if (!mount) return;
+    const track = trackRef.current;
+    if (!mount || !track) return;
+    const stage = track.firstElementChild as HTMLElement;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, mount.clientWidth / mount.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 3.1);
-
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(mount.clientWidth, mount.clientHeight);
     mount.appendChild(renderer.domElement);
+    const canvas = renderer.domElement;
+    canvas.style.touchAction = "pan-y";
+    canvas.style.cursor = "grab";
 
     scene.add(new THREE.AmbientLight(0xfff6e8, 0.95));
     const dir = new THREE.DirectionalLight(0xf2d9a6, 1.1);
@@ -175,357 +227,271 @@ export function ChurchHistoryGlobe() {
       });
     });
 
+    let width = 1;
+    let height = 1;
+    let target = 0; // scroll position measured in places
+    let current = -1; // eased position that drives the animation
+    let dragX = 0;
+    let dragY = 0;
+
+    function readScroll() {
+      const rect = track!.getBoundingClientRect();
+      const count = nodesRef.current.length;
+      const range = Math.max(rect.height - stage.offsetHeight, 1);
+      target = clamp(-rect.top / range, 0, 1) * (count - 1);
+      setPinned(rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.75);
+    }
+
+    function onResize() {
+      width = mount!.clientWidth;
+      height = mount!.clientHeight;
+      camera.aspect = width / height;
+      renderer.setSize(width, height);
+      readScroll();
+    }
+
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let targetQuat = new THREE.Quaternion();
-    let targetCamZ = 2.8;
-    let currentCamZ = 3.1;
-    let autoFocus = true;
-
-    function focus(id: string, zoom = true) {
-      const n = christianityHistory.find((x) => x.id === id);
-      if (!n) return;
-      const p = latLonToVec3(n.lat, n.lng, 1).normalize();
-      const from = p.clone();
-      const to = new THREE.Vector3(0, 0, 1);
-      const q = new THREE.Quaternion().setFromUnitVectors(from, to);
-      targetQuat.copy(q);
-      targetCamZ = zoom ? 2.1 : 2.8;
-      autoFocus = true;
-      setActiveId(id);
-    }
-    apiRef.current = { focus };
-
-    function setPointerFromEvent(e: PointerEvent | MouseEvent) {
-      const rect = renderer.domElement.getBoundingClientRect();
+    function markerAt(e: MouseEvent) {
+      const rect = canvas.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    }
-
-    function onClick(e: MouseEvent) {
-      setPointerFromEvent(e);
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(markers.map((m) => m.mesh));
-      if (hits[0]) {
-        const id = hits[0].object.userData.id as string;
-        focus(id, true);
-      }
+      const hit = raycaster.intersectObjects([globe, ...markers.map((m) => m.mesh)])[0];
+      return hit?.object.userData.id as string | undefined;
     }
 
-    function onPointerMove(e: PointerEvent) {
-      setPointerFromEvent(e);
-      raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(markers.map((m) => m.mesh));
-      const id = hits[0]?.object?.userData?.id as string | undefined;
-      hoveredIdRef.current = id ?? null;
-      renderer.domElement.style.cursor = id ? "pointer" : (dragging ? "grabbing" : "grab");
-    }
-
-    renderer.domElement.addEventListener("click", onClick);
-    renderer.domElement.addEventListener("pointermove", onPointerMove);
-
-    // drag to rotate with inertia
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let velocityX = 0;
-    let velocityY = 0;
+    const onClick = (e: MouseEvent) => {
+      const index = nodesRef.current.findIndex((n) => n.id === markerAt(e));
+      if (index >= 0) goTo(index);
+    };
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return; // allow touch scroll
-      dragging = true; autoFocus = false; lastX = e.clientX; lastY = e.clientY; velocityX = 0; velocityY = 0;
-      renderer.domElement.style.cursor = "grabbing";
-      (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+      if (e.pointerType !== "mouse") return; // leave touch for scrolling
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
     };
-    const onUp = () => { dragging = false; renderer.domElement.style.cursor = "grab"; };
+    const onUp = () => { dragging = false; };
     const onMove = (e: PointerEvent) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      const dy = e.clientY - lastY;
-      lastX = e.clientX; lastY = e.clientY;
-      velocityY = dx * 0.005;
-      velocityX = dy * 0.003;
-      globeGroup.rotation.y += velocityY;
-      globeGroup.rotation.x += velocityX;
-      globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
+      if (dragging) {
+        dragX = clamp(dragX + (e.clientY - lastY) * 0.003, -1.2, 1.2);
+        dragY += (e.clientX - lastX) * 0.005;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }
+      canvas.style.cursor = dragging ? "grabbing" : markerAt(e) ? "pointer" : "grab";
     };
-    renderer.domElement.style.cursor = "grab";
-    renderer.domElement.style.touchAction = "pan-y";
-    renderer.domElement.addEventListener("pointerdown", onDown);
+    const onScroll = () => {
+      dragX = 0;
+      dragY = 0;
+      readScroll();
+    };
+
+    canvas.addEventListener("click", onClick);
+    canvas.addEventListener("pointerdown", onDown);
+    canvas.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointermove", onMove);
-
-    function onResize() {
-      if (!mount) return;
-      camera.aspect = mount.clientWidth / mount.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(mount.clientWidth, mount.clientHeight);
-    }
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
+    onResize();
 
-    function onScrollProgress() {
-      const track = trackRef.current;
-      if (!track) return;
-      const rect = track.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const total = Math.max(rect.height - vh, 1);
-      const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      const p = Math.min(Math.max(scrolled / total, 0), 1);
-      scrollProgressRef.current = p;
-
-      const list = nodes.length ? nodes : christianityHistory;
-      const segments = Math.max(list.length - 1, 1);
-      const segFloat = p * segments;
-      const segIndex = Math.min(segments - 1, Math.floor(segFloat));
-      const local = Math.min(Math.max(segFloat - segIndex, 0), 1);
-      const idx = Math.min(list.length - 1, Math.round(segFloat));
-      const id = list[idx]?.id;
-      if (id && id !== lastScrollNodeRef.current) {
-        lastScrollNodeRef.current = id;
-        focus(id, true);
-      }
-
-      // Smooth scroll-driven movement: globe travels down the page and zigzags left/right
-      const wrap = globeWrapRef.current;
-      if (wrap) {
-        const isMobile = window.innerWidth < 1024;
-        const eased = local < 0.5 ? 2 * local * local : 1 - Math.pow(-2 * local + 2, 2) / 2;
-        const dir = segIndex % 2 === 0 ? -1 : 1; // even: left, odd: right
-        const nextDir = (segIndex + 1) % 2 === 0 ? -1 : 1;
-        const blendDir = dir + (nextDir - dir) * eased;
-        const xVw = blendDir * (isMobile ? 18 : 28);
-        const trackH = track ? track.offsetHeight : window.innerHeight * 6;
-        const yPx = p * Math.max(trackH - window.innerHeight * 0.9, 0);
-        const scale = 1 - Math.sin(local * Math.PI) * 0.03;
-        wrap.style.transition = "transform 90ms linear";
-        wrap.style.transform = `translate(-50%, 0) translate3d(${xVw}vw, ${yPx}px, 0) scale(${scale.toFixed(3)})`;
-      }
-    }
-    window.addEventListener("scroll", onScrollProgress, { passive: true });
-    window.addEventListener("resize", onScrollProgress);
-
-    // initial
-    onScrollProgress();
-    focus("jerusalem", true);
-
-    let raf = 0;
+    const orientation = new THREE.Quaternion();
+    const extra = new THREE.Quaternion();
+    const highlight = new THREE.Color("#fff2cf");
     const clock = new THREE.Clock();
-    const animate = () => {
-      const t = clock.getElapsedTime();
+    let previous = 0;
+    let raf = 0;
 
-      // animate arcs (draw in/out gently)
+    const animate = () => {
+      raf = requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const delta = Math.min(t - previous, 0.1);
+      previous = t;
+
+      const list = nodesRef.current;
+      current = current < 0 || reduceMotion ? target : current + (target - current) * (1 - Math.exp(-delta * 7));
+      current = clamp(current, 0, list.length - 1);
+      const from = Math.min(Math.floor(current), list.length - 2);
+      const travel = travelFor(current - from);
+      const nearest = Math.round(current);
+      const swing = reduceMotion ? 0 : Math.sin(travel * Math.PI);
+
+      // Orientation: move to the next place with one full turn and a bottle-like tilt.
+      orientation.slerpQuaternions(facing(list[from]), facing(list[from + 1]), travel);
+      if (!reduceMotion) orientation.multiply(extra.setFromAxisAngle(Y_AXIS, travel * Math.PI * 2));
+      orientation.premultiply(extra.setFromAxisAngle(Z_AXIS, -sideFor(from + 1) * swing * 18 * DEG));
+      orientation.premultiply(extra.setFromAxisAngle(Y_AXIS, dragY));
+      orientation.premultiply(extra.setFromAxisAngle(X_AXIS, dragX));
+      globeGroup.quaternion.copy(orientation);
+
+      // Position and size on screen. The view is shifted, so the globe never looks skewed.
+      const desktop = window.innerWidth >= DESKTOP;
+      const side = sideFor(from) + (sideFor(from + 1) - sideFor(from)) * travel;
+      const radius = desktop
+        ? Math.min(height * 0.33, width * 0.22)
+        : Math.min(width * 0.38, height * 0.18);
+      const centreX = width * (0.5 + side * (desktop ? 0.24 : 0.07));
+      const centreY = height * (desktop ? 0.5 : 0.31) - swing * height * 0.04;
+      const halfFov = Math.tan((camera.fov * DEG) / 2);
+      camera.position.z = Math.hypot(1, height / (2 * halfFov * radius * (1 - swing * 0.08)));
+      camera.setViewOffset(width, height, width / 2 - centreX, height / 2 - centreY, width, height);
+
+      // Giant place name scrolling up behind the globe.
+      const title = titleRef.current;
+      if (title) {
+        const offset = current - nearest; // -0.5..0.5
+        title.style.transform = `translate3d(0, ${-offset * height * 0.7}px, 0)`;
+        title.style.opacity = String(clamp(1 - Math.abs(offset) * 1.8, 0, 1));
+      }
+
+      setActiveIndex(nearest);
+      setArrived(Math.abs(current - nearest) < 0.22);
+
       arcs.forEach((a, i) => {
-        const geo = a.line.geometry as THREE.BufferGeometry;
         const total = (a.line.userData.total as number) || 1;
-        // progress loops subtly so arcs feel alive
         const p = (t * 0.08 + i * 0.07) % 1;
-        const count = Math.max(12, Math.floor(p * total));
-        geo.setDrawRange(0, count);
+        a.line.geometry.setDrawRange(0, Math.max(12, Math.floor(p * total)));
         a.mat.opacity = 0.18 + 0.35 * (1 - Math.abs(p - 0.5) * 1.4);
       });
 
-      if (!dragging) {
-        globeGroup.rotation.y += velocityY;
-        globeGroup.rotation.x += velocityX;
-        globeGroup.rotation.x = Math.max(-1.2, Math.min(1.2, globeGroup.rotation.x));
-        velocityX *= 0.95;
-        velocityY *= 0.95;
-        if (Math.abs(velocityX) < 0.0001) velocityX = 0;
-        if (Math.abs(velocityY) < 0.0001) velocityY = 0;
-      }
-      if (!dragging && autoFocus && Math.abs(velocityY) < 0.001 && Math.abs(velocityX) < 0.001) {
-        globeGroup.quaternion.slerp(targetQuat, 0.085);
-      }
-      currentCamZ += (targetCamZ - currentCamZ) * 0.08;
-      camera.position.z = currentCamZ;
-
       markers.forEach((m) => {
-        const isActive = m.id === activeRef.current;
-        const isHovered = m.id === hoveredIdRef.current;
-        const s = isActive ? 1.7 + Math.sin(t * 2.2) * 0.08 : isHovered ? 1.35 : 1;
-        m.mesh.scale.setScalar(s);
-        (m.mesh.material as THREE.MeshBasicMaterial).color.copy(m.base).lerp(new THREE.Color("#fff2cf"), isActive ? 0.45 : isHovered ? 0.2 : 0);
-        m.halo.scale.setScalar(isActive ? 1.45 + Math.sin(t * 1.8) * 0.06 : isHovered ? 1.2 : 1);
-        (m.halo.material as THREE.MeshBasicMaterial).opacity = isActive ? 0.8 : isHovered ? 0.6 : 0.35;
+        const isActive = m.id === list[nearest].id;
+        m.mesh.scale.setScalar(isActive ? 1.7 + Math.sin(t * 2.2) * 0.08 : 1);
+        (m.mesh.material as THREE.MeshBasicMaterial).color.copy(m.base).lerp(highlight, isActive ? 0.45 : 0);
+        m.halo.scale.setScalar(isActive ? 1.45 + Math.sin(t * 1.8) * 0.06 : 1);
+        (m.halo.material as THREE.MeshBasicMaterial).opacity = isActive ? 0.8 : 0.35;
       });
 
       renderer.render(scene, camera);
-      raf = requestAnimationFrame(animate);
     };
     animate();
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", onScrollProgress);
+      canvas.removeEventListener("click", onClick);
+      canvas.removeEventListener("pointerdown", onDown);
+      canvas.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointermove", onMove);
-      renderer.domElement.removeEventListener("pointerdown", onDown);
-      renderer.domElement.removeEventListener("click", onClick);
-      renderer.domElement.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      scene.traverse((obj) => {
+        const o = obj as THREE.Mesh;
+        o.geometry?.dispose();
+        if (o.material) ([] as THREE.Material[]).concat(o.material).forEach((m) => m.dispose());
+      });
+      texture.dispose();
       renderer.dispose();
-      if (renderer.domElement.parentNode === mount) {
-        mount.removeChild(renderer.domElement);
-      } else {
-        renderer.domElement.remove();
-      }
+      canvas.remove();
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nodes]);
+  }, [goTo]);
 
-  const visibleNodes = nodes;
+  const textOnRight = sideFor(activeIndex) === -1;
+  const popupOpen = pinned && arrived && !dismissed;
+  const choices = (
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => { setShowExtra(false); nodesRef.current = MAIN_PATH.map((id) => christianityHistory.find((n) => n.id === id)!); setTimeout(() => goTo(MAIN_PATH.indexOf("birmingham")), 80); }}
+                    className="rounded-full border border-[#b89a5b] bg-[#efe3c8] px-3 py-2 text-[0.76rem] font-medium text-[#2a332f]"
+                  >
+                    Our church in the UK
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setShowExtra(true); nodesRef.current = EXTENDED_PATH.map((id) => christianityHistory.find((n) => n.id === id)!); setTimeout(() => goTo(EXTENDED_PATH.indexOf("armenia")), 80); }}
+                    className="rounded-full border border-[#d8d0bf] bg-[#fbf8f2] px-3 py-2 text-[0.76rem] text-[#5f6864]"
+                  >
+                    Explore other roots
+                  </button>
+                </div>
+  );
 
   return (
     <section className="bg-paper text-[#1f2a2a]">
-      <div ref={trackRef} className="relative" style={{ height: `${Math.max(3, visibleNodes.length) * 160}svh` }}>
-        <div className="relative h-full">
+      <div ref={trackRef} className="relative" style={{ height: `calc(${(nodes.length - 1) * STEP_SVH}svh + 100svh)` }}>
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          <div ref={titleRef} aria-hidden className="pointer-events-none absolute inset-x-0 top-[24%] text-center lg:top-[34%]">
+            <span className="font-serif text-[17vw] uppercase leading-none text-[#b89a5b]/20 lg:text-[11vw]">
+              {active.title.split(/[,/]/)[0]}
+            </span>
+          </div>
+
+          <div ref={mountRef} className="absolute inset-0" />
+
+          <div className="pointer-events-none absolute left-3 top-28 rounded-full border border-[#ddd4c2] bg-[#fbf8f2]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#5f6864] sm:left-8 sm:text-[10px]">
+            Scroll to travel · {activeIndex + 1}/{nodes.length}
+          </div>
+
+          {/* Computer: text beside the globe */}
           <div
-            ref={globeCardRef}
-            style={{ transformStyle: "preserve-3d", willChange: "transform" }}
-            className="relative min-h-[100svh] overflow-visible"
+            className={`absolute top-[46%] hidden w-[42%] max-w-xl -translate-y-1/2 lg:block ${textOnRight ? "right-[4%]" : "left-[4%]"}`}
           >
-            <div className="absolute left-3 top-3 z-10 rounded-full border border-line/70 bg-paper/80 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted sm:left-8 sm:top-8 sm:text-[10px] backdrop-blur-sm">
-              Tap a place · Scroll for timeline
+            <div
+              aria-live="polite"
+              className={`max-h-[64svh] overflow-y-auto rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.08)] backdrop-blur-md transition duration-500 ${
+                arrived ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-12 opacity-0"
+              }`}
+            >
+              <PlaceDetails node={active} />
             </div>
+          </div>
 
-            {/* Globe + info layout: globe moves left/right, info on opposite side */}
-            <div className="relative flex min-h-[100svh] w-full items-center">
-              <div
-                ref={globeWrapRef}
-                className="absolute left-1/2 top-0 z-0 w-[min(92vw,980px)] -translate-x-1/2 lg:w-[min(70vw,1100px)]"
-                style={{ willChange: "transform" }}
-              >
-                <div ref={mountRef} className="h-[56svh] w-full sm:h-[70svh] lg:h-[92svh]" />
-              </div>
-
-              {/* Desktop info card */}
-              <div className={`sticky top-24 z-10 hidden max-w-xl lg:block xl:max-w-2xl ${activeIndex % 2 === 0 ? "ml-auto mr-10 xl:mr-16" : "mr-auto ml-10 xl:ml-16"}`}>
-                <div className="rounded-[24px] border border-white/40 bg-paper/55 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.06)] backdrop-blur-md">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
-                    <span
-                      className="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a332f]"
-                      style={{ backgroundColor: `${traditionColors[active.tradition]}33`, border: `1px solid ${traditionColors[active.tradition]}66` }}
-                    >
-                      {traditionLabels[active.tradition]}
-                    </span>
-                  </div>
-                  <p className="mt-4 text-sm tracking-[0.02em] text-[#6b726d]">{active.era}</p>
-                  <h2 className="mt-2 font-serif text-5xl leading-[0.95] text-[#1f2a2a]">{active.title}</h2>
-                  <p className="mt-4 max-w-xl text-[0.98rem] leading-8 text-[#4f5855]">{active.summary}</p>
-                  <div className="mt-5">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Related churches / traditions</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {active.churches.map((church) => (
-                        <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-3 py-1.5 text-[0.74rem] text-[#4f5855]">
-                          {church}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+          {/* Phone and tablet: pop-up */}
+          <div
+            role="dialog"
+            aria-label={active.title}
+            inert={!popupOpen}
+            className={`absolute inset-x-3 bottom-[5.5rem] z-20 mx-auto max-w-lg rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 shadow-[0_16px_50px_rgba(31,42,42,0.22)] backdrop-blur-md transition duration-300 lg:hidden ${
+              popupOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => setDismissed(true)}
+              aria-label="Close"
+              className="absolute right-2 top-2 z-10 h-11 w-11 rounded-full text-2xl leading-none text-[#5f6864]"
+            >
+              ×
+            </button>
+            <div data-lenis-prevent className="max-h-[38svh] overflow-y-auto p-4 pr-12">
+              <PlaceDetails node={active} />
             </div>
+            {active.id === "kerala" && <div className="border-t border-[#ddd4c2] p-3">{choices}</div>}
+          </div>
 
-            {/* Mobile/tablet info panel */}
-            <div className="border-t border-line/40 bg-paper/90 px-4 py-3 sm:px-6 lg:hidden backdrop-blur-sm">
-              <div className={`max-w-3xl ${activeIndex % 2 === 0 ? "mr-auto text-left" : "ml-auto text-right"}`}>
-                <div className={`flex items-center justify-between gap-3 ${activeIndex % 2 === 0 ? "" : "flex-row-reverse"}`}>
-                  <div className={`flex flex-wrap items-center gap-2 ${activeIndex % 2 === 0 ? "" : "justify-end"}`}>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7a6438]">Church history</p>
-                    <span
-                      className="rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#2a332f]"
-                      style={{ backgroundColor: `${traditionColors[active.tradition]}33`, border: `1px solid ${traditionColors[active.tradition]}66` }}
-                    >
-                      {traditionLabels[active.tradition]}
-                    </span>
-                  </div>
-                  <p className="shrink-0 text-[0.72rem] text-[#6b726d]">{activeIndex + 1}/{visibleNodes.length}</p>
-                </div>
-                <p className="mt-2 text-[0.76rem] tracking-[0.02em] text-[#6b726d]">{active.era}</p>
-                <h2 className="mt-1 font-serif text-[1.75rem] leading-[0.95] text-[#1f2a2a] sm:text-4xl">{active.title}</h2>
-                <p className={`mt-2 text-[0.88rem] leading-7 text-[#4f5855] ${showDetails ? "" : "line-clamp-2 sm:line-clamp-none"}`}>{active.summary}</p>
+          <div className="absolute inset-x-0 bottom-0 z-10 px-3 pb-4 sm:px-6">
+            <div className="mx-auto max-w-[1440px]">
+              {active.id === "kerala" && arrived && (
+                <div className={`mb-2 sm:mx-auto sm:max-w-md ${popupOpen ? "hidden lg:block" : ""}`}>{choices}</div>
+              )}
+              <div className="flex items-center justify-center gap-2 pl-12 sm:pl-0">
                 <button
                   type="button"
-                  onClick={() => setShowDetails((v) => !v)}
-                  className="mt-2 text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#7a6438] underline underline-offset-4"
+                  onClick={() => goTo(activeIndex - 1)}
+                  className="min-h-[44px] rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/90 px-4 text-sm text-[#3f4a46]"
                 >
-                  {showDetails ? "Show less" : "Read more"}
+                  Previous
                 </button>
-                {showDetails && (
-                  <div className={`mt-3 flex flex-wrap gap-1.5 ${activeIndex % 2 === 0 ? "" : "justify-end"}`}>
-                    {active.churches.map((church) => (
-                      <span key={church} className="rounded-full border border-[#d8d0bf] bg-white/60 px-2.5 py-1 text-[0.67rem] text-[#4f5855]">
-                        {church}
-                      </span>
-                    ))}
-                  </div>
+                {dismissed && (
+                  <button
+                    type="button"
+                    onClick={() => setDismissed(false)}
+                    className="min-h-[44px] rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/90 px-4 text-sm text-[#7a6438] underline underline-offset-4 lg:hidden"
+                  >
+                    Read more
+                  </button>
                 )}
-              </div>
-            </div>
-
-            {/* Bottom timeline controls */}
-            <div className="border-t border-[#ddd4c2]/60 bg-[#f6f2ea] px-3 pb-4 pt-3 sm:px-6 sm:pb-5 lg:absolute lg:inset-x-0 lg:bottom-0 lg:border-t-0 lg:bg-gradient-to-t lg:from-[#f6f2ea] lg:via-[#f6f2ea]/90 lg:to-transparent lg:px-10 lg:pt-16">
-              <div className="mx-auto max-w-[1440px]">
-                {activeId === "kerala" && (
-                  <div className="mb-3 rounded-[16px] border border-[#ddd4c2] bg-[#fbf8f2]/90 p-3">
-                    <p className="mb-2 text-[0.8rem] text-[#5f6864]">Choose the next step:</p>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <button
-                        onClick={() => { lastScrollNodeRef.current = ""; setShowExtra(false); apiRef.current?.focus("birmingham", true); }}
-                        className="rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 py-3 text-[0.78rem] font-medium text-[#2a332f]"
-                      >
-                        Our church in the UK
-                      </button>
-                      <button
-                        onClick={() => { lastScrollNodeRef.current = ""; setShowExtra(true); apiRef.current?.focus("armenia", true); }}
-                        className="rounded-full border border-[#d8d0bf] bg-white/60 px-4 py-3 text-[0.78rem] text-[#5f6864] hover:border-[#b89a5b]"
-                      >
-                        Explore other roots
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex flex-col gap-3 sm:mt-1 lg:flex-row lg:items-end lg:justify-between">
-                  <div className="hidden gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex [&::-webkit-scrollbar]:hidden">
-                    {visibleNodes.map((n) => (
-                      <button
-                        key={n.id}
-                        onClick={() => apiRef.current?.focus(n.id, true)}
-                        className={`shrink-0 rounded-full border px-3 py-2 text-[0.74rem] transition-colors sm:text-[0.8rem] ${
-                          activeId === n.id
-                            ? "border-[#b89a5b] bg-[#efe3c8] text-[#2a332f]"
-                            : "border-[#d8d0bf] bg-[#fbf8f2]/75 text-[#5f6864] hover:border-[#b89a5b] hover:text-[#2a332f]"
-                        }`}
-                      >
-                        <span className="mr-2 inline-block h-2 w-2 rounded-full align-middle" style={{ backgroundColor: traditionColors[n.tradition] }} />
-                        {n.title}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => {
-                        const i = Math.max(0, activeIndex - 1);
-                        apiRef.current?.focus(visibleNodes[i].id, true);
-                      }}
-                      className="min-h-[44px] flex-1 rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/90 px-4 py-2 text-sm text-[#3f4a46] hover:border-[#b89a5b] sm:flex-none"
-                    >
-                      Previous
-                    </button>
-                    <button
-                      onClick={() => {
-                        const i = Math.min(visibleNodes.length - 1, activeIndex + 1);
-                        const next = visibleNodes[i]?.id;
-                        if (next) apiRef.current?.focus(next, true);
-                      }}
-                      className="min-h-[44px] flex-1 rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 py-2 text-sm font-medium text-[#2a332f] hover:bg-[#eadab6] sm:flex-none"
-                    >
-                      Next
-                    </button>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => goTo(activeIndex + 1)}
+                  className="min-h-[44px] rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 text-sm font-medium text-[#2a332f]"
+                >
+                  Next
+                </button>
               </div>
             </div>
           </div>
