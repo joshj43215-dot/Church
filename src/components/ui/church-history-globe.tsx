@@ -35,9 +35,9 @@ const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 
 const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
-const smooth = (v: number) => v * v * (3 - 2 * v);
+const smooth = (v: number) => v * v * v * (v * (v * 6 - 15) + 10);
 /** 0..1 position between two places -> 0..1 movement, resting at both ends. */
-const travelFor = (local: number) => smooth(clamp((local - 0.2) / 0.6, 0, 1));
+const travelFor = (local: number) => smooth(clamp((local - 0.1) / 0.8, 0, 1));
 /** -1 = globe on the left (text on the right), 1 = globe on the right. */
 const sideFor = (index: number) => (index % 2 === 0 ? -1 : 1);
 
@@ -48,10 +48,18 @@ function facing(n: HistoryNode) {
   return tilt.multiply(turn);
 }
 
-function PlaceDetails({ node }: { node: HistoryNode }) {
+function PlaceDetails({ node, show }: { node: HistoryNode; show: boolean }) {
+  // Each line follows the one before it on the way in; all leave together.
+  const line = (step: number) => ({
+    className: `transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+      show ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+    }`,
+    style: { transitionDelay: show ? `${step * 90}ms` : "0ms" },
+  });
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
+      <div {...line(1)}>
+        <div className="flex flex-wrap items-center gap-2">
         <span
           className="rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a332f]"
           style={{ backgroundColor: `${traditionColors[node.tradition]}33`, border: `1px solid ${traditionColors[node.tradition]}66` }}
@@ -59,9 +67,15 @@ function PlaceDetails({ node }: { node: HistoryNode }) {
           {traditionLabels[node.tradition]}
         </span>
         <span className="text-sm text-[#6b726d]">{node.era}</span>
+        </div>
       </div>
+      <div {...line(2)}>
       <h2 className="mt-3 font-serif text-3xl leading-[0.95] text-[#1f2a2a] lg:text-5xl">{node.title}</h2>
+      </div>
+      <div {...line(3)}>
       <p className="mt-3 text-[0.9rem] leading-7 text-[#4f5855] lg:text-[0.98rem] lg:leading-8">{node.summary}</p>
+      </div>
+      <div {...line(4)}>
       <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a6438]">Related churches / traditions</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {node.churches.map((church) => (
@@ -69,6 +83,7 @@ function PlaceDetails({ node }: { node: HistoryNode }) {
             {church}
           </span>
         ))}
+      </div>
       </div>
     </>
   );
@@ -131,6 +146,10 @@ export function ChurchHistoryGlobe() {
     const canvas = renderer.domElement;
     canvas.style.touchAction = "pan-y";
     canvas.style.cursor = "grab";
+    canvas.style.opacity = "0";
+    canvas.style.transition = "opacity 1.2s ease";
+    const reveal = () => { canvas.style.opacity = "1"; };
+    const revealTimer = window.setTimeout(reveal, 2500);
 
     scene.add(new THREE.AmbientLight(0xfff6e8, 0.95));
     const dir = new THREE.DirectionalLight(0xf2d9a6, 1.1);
@@ -158,7 +177,7 @@ export function ChurchHistoryGlobe() {
     const globeGroup = new THREE.Group();
     scene.add(globeGroup);
 
-    const texture = new THREE.TextureLoader().load("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg");
+    const texture = new THREE.TextureLoader().load("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg", reveal);
     texture.colorSpace = THREE.SRGBColorSpace;
     const globe = new THREE.Mesh(
       new THREE.SphereGeometry(1, 64, 64),
@@ -313,7 +332,7 @@ export function ChurchHistoryGlobe() {
       previous = t;
 
       const list = nodesRef.current;
-      current = current < 0 || reduceMotion ? target : current + (target - current) * (1 - Math.exp(-delta * 7));
+      current = current < 0 || reduceMotion ? target : current + (target - current) * (1 - Math.exp(-delta * 4.5));
       current = clamp(current, 0, list.length - 1);
       const from = Math.min(Math.floor(current), list.length - 2);
       const travel = travelFor(current - from);
@@ -324,6 +343,7 @@ export function ChurchHistoryGlobe() {
       orientation.slerpQuaternions(facing(list[from]), facing(list[from + 1]), travel);
       if (!reduceMotion) orientation.multiply(extra.setFromAxisAngle(Y_AXIS, travel * Math.PI * 2));
       orientation.premultiply(extra.setFromAxisAngle(Z_AXIS, -sideFor(from + 1) * swing * 18 * DEG));
+      if (!reduceMotion) orientation.premultiply(extra.setFromAxisAngle(Y_AXIS, Math.sin(t * 0.45) * 0.025));
       orientation.premultiply(extra.setFromAxisAngle(Y_AXIS, dragY));
       orientation.premultiply(extra.setFromAxisAngle(X_AXIS, dragX));
       globeGroup.quaternion.copy(orientation);
@@ -335,7 +355,8 @@ export function ChurchHistoryGlobe() {
         ? Math.min(height * 0.33, width * 0.22)
         : Math.min(width * 0.38, height * 0.18);
       const centreX = width * (0.5 + side * (desktop ? 0.24 : 0.07));
-      const centreY = height * (desktop ? 0.5 : 0.31) - swing * height * 0.04;
+      const float = reduceMotion ? 0 : Math.sin(t * 0.9) * 6;
+      const centreY = height * (desktop ? 0.5 : 0.31) - swing * height * 0.04 + float;
       const halfFov = Math.tan((camera.fov * DEG) / 2);
       camera.position.z = Math.hypot(1, height / (2 * halfFov * radius * (1 - swing * 0.08)));
       camera.setViewOffset(width, height, width / 2 - centreX, height / 2 - centreY, width, height);
@@ -360,9 +381,10 @@ export function ChurchHistoryGlobe() {
 
       markers.forEach((m) => {
         const isActive = m.id === list[nearest].id;
-        m.mesh.scale.setScalar(isActive ? 1.7 + Math.sin(t * 2.2) * 0.08 : 1);
+        const ease = 1 - Math.exp(-delta * 8);
+        m.mesh.scale.setScalar(THREE.MathUtils.lerp(m.mesh.scale.x, isActive ? 1.7 + Math.sin(t * 2.2) * 0.08 : 1, ease));
         (m.mesh.material as THREE.MeshBasicMaterial).color.copy(m.base).lerp(highlight, isActive ? 0.45 : 0);
-        m.halo.scale.setScalar(isActive ? 1.45 + Math.sin(t * 1.8) * 0.06 : 1);
+        m.halo.scale.setScalar(THREE.MathUtils.lerp(m.halo.scale.x, isActive ? 1.45 + Math.sin(t * 1.8) * 0.06 : 1, ease));
         (m.halo.material as THREE.MeshBasicMaterial).opacity = isActive ? 0.8 : 0.35;
       });
 
@@ -372,6 +394,7 @@ export function ChurchHistoryGlobe() {
 
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(revealTimer);
       canvas.removeEventListener("click", onClick);
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
@@ -432,11 +455,11 @@ export function ChurchHistoryGlobe() {
           >
             <div
               aria-live="polite"
-              className={`max-h-[64svh] overflow-y-auto rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.08)] backdrop-blur-md transition duration-500 ${
+              className={`max-h-[64svh] overflow-y-auto rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.08)] backdrop-blur-md transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 arrived ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-12 opacity-0"
               }`}
             >
-              <PlaceDetails node={active} />
+              <PlaceDetails node={active} show={arrived} />
             </div>
           </div>
 
@@ -445,7 +468,7 @@ export function ChurchHistoryGlobe() {
             role="dialog"
             aria-label={active.title}
             inert={!popupOpen}
-            className={`absolute inset-x-3 bottom-[5.5rem] z-20 mx-auto max-w-lg rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 shadow-[0_16px_50px_rgba(31,42,42,0.22)] backdrop-blur-md transition duration-300 lg:hidden ${
+            className={`absolute inset-x-3 bottom-[5.5rem] z-20 mx-auto max-w-lg rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 shadow-[0_16px_50px_rgba(31,42,42,0.22)] backdrop-blur-md transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
               popupOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"
             }`}
           >
@@ -458,7 +481,7 @@ export function ChurchHistoryGlobe() {
               ×
             </button>
             <div data-lenis-prevent className="max-h-[38svh] overflow-y-auto p-4 pr-12">
-              <PlaceDetails node={active} />
+              <PlaceDetails node={active} show={popupOpen} />
             </div>
             {active.id === "kerala" && <div className="border-t border-[#ddd4c2] p-3">{choices}</div>}
           </div>
