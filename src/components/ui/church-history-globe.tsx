@@ -354,7 +354,7 @@ export function ChurchHistoryGlobe() {
   const visibleNodes = nodes;
 
   return (
-    <section className="bg-[#f6f2ea] text-[#1f2a2a]">
+    <section className="bg-paper text-[#1f2a2a]">
       <div ref={trackRef} className="relative h-[220vh] sm:h-[320vh] lg:h-[460vh]">
         <div className="sticky top-0 h-[100svh]">
           <div
@@ -362,7 +362,7 @@ export function ChurchHistoryGlobe() {
             style={{ transformStyle: "preserve-3d", willChange: "transform" }}
             className="relative min-h-[100svh] overflow-visible"
           >
-            <div className="absolute left-3 top-3 z-10 rounded-full border border-[#d8ccb0] bg-[#fbf8f2]/92 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#6a5a3a] sm:left-8 sm:top-8 sm:text-[10px]">
+            <div className="absolute left-3 top-3 z-10 rounded-full border border-line/70 bg-paper/80 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-muted sm:left-8 sm:top-8 sm:text-[10px] backdrop-blur-sm">
               Tap a place · Scroll for timeline
             </div>
 
@@ -370,7 +370,7 @@ export function ChurchHistoryGlobe() {
 
             {/* Desktop overlay info card */}
             <div className="absolute left-8 top-24 z-10 hidden max-w-xl md:left-12 lg:block xl:left-16 xl:max-w-2xl">
-              <div className="rounded-[24px] border border-[#ddd4c2]/80 bg-[#fbf8f2]/86 p-6 shadow-[0_20px_60px_rgba(31,42,42,0.10)] backdrop-blur">
+              <div className="rounded-[24px] border border-white/40 bg-paper/55 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.06)] backdrop-blur-md">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
                   <span
@@ -397,7 +397,7 @@ export function ChurchHistoryGlobe() {
             </div>
 
             {/* Mobile/tablet info panel */}
-            <div className="border-t border-[#ddd4c2]/70 bg-[#fbf8f2]/96 px-4 py-3 sm:px-6 lg:hidden">
+            <div className="border-t border-line/40 bg-paper/90 px-4 py-3 sm:px-6 lg:hidden backdrop-blur-sm">
               <div className="mx-auto max-w-3xl">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
