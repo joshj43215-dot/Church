@@ -23,6 +23,26 @@ export function isAllowedEmail(email: string) {
   return allowed.includes(email.trim().toLowerCase());
 }
 
+export async function isAllowedEmailAsync(email: string) {
+  const normalized = normalizeEmail(email);
+  if (!normalized) return false;
+
+  // Env allowlist (simple fallback)
+  const envAllowed = getAllowedEmails();
+  if (envAllowed.includes(normalized)) return true;
+
+  // Supabase table allowlist (easy to edit in dashboard, no redeploy)
+  try {
+    const e = encodeURIComponent(normalized);
+    const res = await supabaseFetch(`/rest/v1/allowed_gallery_emails?email=eq.${e}&select=email&limit=1`);
+    if (!res.ok) return false;
+    const rows = (await res.json()) as Array<{ email: string }>;
+    return rows.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 export function normalizeEmail(email: string) {
   return email.trim().toLowerCase();
 }
@@ -62,7 +82,6 @@ export function verifySession(token: string | undefined | null) {
   } catch {
     return null;
   }
-  if (!isAllowedEmail(email)) return null;
   return { email: normalizeEmail(email), exp };
 }
 

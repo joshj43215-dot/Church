@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getOtpRecord, isAllowedEmail, makeOtpCode, normalizeEmail, sendOtpEmail, storeOtp } from "@/lib/otp";
+import { getOtpRecord, isAllowedEmailAsync, makeOtpCode, normalizeEmail, sendOtpEmail, storeOtp } from "@/lib/otp";
 
 export async function POST(request: Request) {
   try {
@@ -10,7 +10,7 @@ export async function POST(request: Request) {
     }
 
     // Generic response for non-allowlisted emails to avoid leaking the list.
-    if (!isAllowedEmail(email)) {
+    if (!(await isAllowedEmailAsync(email))) {
       return NextResponse.json({ ok: true, message: "If this email is approved, a code has been sent." });
     }
 

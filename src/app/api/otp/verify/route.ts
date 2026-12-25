@@ -4,7 +4,7 @@ import {
   clearOtp,
   getOtpRecord,
   hashOtp,
-  isAllowedEmail,
+  isAllowedEmailAsync,
   normalizeEmail,
   sessionCookieOptions,
   signSession,
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     if (!email || !code) {
       return NextResponse.json({ error: "Enter your email and code." }, { status: 400 });
     }
-    if (!isAllowedEmail(email)) {
+    if (!(await isAllowedEmailAsync(email))) {
       return NextResponse.json({ error: "Invalid or expired code." }, { status: 401 });
     }
 
