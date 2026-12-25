@@ -42,6 +42,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    google: "RNcylxtYj_4Bm9arlbMcwV3Eq8Rw1FM3QMEW1tkdPsU",
+  },
   appleWebApp: {
     capable: true,
     title: "St. Benedict",
