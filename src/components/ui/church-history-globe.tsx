@@ -293,7 +293,7 @@ export function ChurchHistoryGlobe() {
         const nextDir = (segIndex + 1) % 2 === 0 ? 1 : -1;
         const blendDir = dir + (nextDir - dir) * eased;
         const x = isMobile ? blendDir * 4 : blendDir * 2; // vw-ish feel via percent translation kept small
-        const y = p * (isMobile ? 18 : 28) + Math.sin(local * Math.PI) * (isMobile ? 2 : 4);
+        const y = p * (isMobile ? 45 : 55) + Math.sin(local * Math.PI) * (isMobile ? 3 : 5);
         wrap.style.transition = "transform 120ms linear";
         wrap.style.transform = `translate3d(${x}%, ${y}%, 0)`;
       }
@@ -374,7 +374,7 @@ export function ChurchHistoryGlobe() {
 
   return (
     <section className="bg-paper text-[#1f2a2a]">
-      <div ref={trackRef} className="relative" style={{ height: `${Math.max(3, visibleNodes.length) * 100}svh` }}>
+      <div ref={trackRef} className="relative" style={{ height: `${Math.max(3, visibleNodes.length) * 160}svh` }}>
         <div className="sticky top-0 h-[100svh]">
           <div
             ref={globeCardRef}
