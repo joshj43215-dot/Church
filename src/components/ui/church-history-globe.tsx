@@ -292,10 +292,11 @@ export function ChurchHistoryGlobe() {
         const dir = segIndex % 2 === 0 ? 1 : -1; // current side
         const nextDir = (segIndex + 1) % 2 === 0 ? 1 : -1;
         const blendDir = dir + (nextDir - dir) * eased;
-        const x = isMobile ? blendDir * 4 : blendDir * 2; // vw-ish feel via percent translation kept small
-        const y = p * (isMobile ? 45 : 55) + Math.sin(local * Math.PI) * (isMobile ? 3 : 5);
-        wrap.style.transition = "transform 120ms linear";
-        wrap.style.transform = `translate3d(${x}%, ${y}%, 0)`;
+        const x = isMobile ? blendDir * 10 : blendDir * 18;
+        const y = -10 + p * (isMobile ? 55 : 70);
+        const scale = 1 - Math.sin(local * Math.PI) * 0.04;
+        wrap.style.transition = "transform 80ms linear";
+        wrap.style.transform = `translate3d(${x}%, ${y}%, 0) scale(${scale.toFixed(3)})`;
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
