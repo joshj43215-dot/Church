@@ -7,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const routes = [
     "",
+    "/quick-access",
+    "/history",
     "/events",
     "/gallery",
     "/administration",
