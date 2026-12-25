@@ -259,7 +259,7 @@ export function HeroSection({
             }
             className={`mt-5 max-w-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-white sm:mt-7 ${
               language === "ml"
-                ? "text-[clamp(2rem,8vw,4.8rem)]"
+                ? "text-[clamp(1.8rem,7vw,4.2rem)]"
                 : "text-[clamp(2.2rem,8vw,5.2rem)]"
             }`}
           >
