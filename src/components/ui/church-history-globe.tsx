@@ -367,16 +367,15 @@ export function ChurchHistoryGlobe() {
             </div>
 
             {/* Globe + info layout: globe moves left/right, info on opposite side */}
-            <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1600px] items-center px-4 sm:px-6 lg:px-10">
+            <div className="relative flex min-h-[100svh] w-full items-center">
               <div
-                className={`absolute top-8 z-0 w-[92vw] max-w-[900px] transition-all duration-700 ease-out sm:top-10 lg:top-1/2 lg:w-[58vw] lg:-translate-y-1/2 ${
+                className={`absolute inset-x-0 top-6 z-0 transition-all duration-700 ease-out sm:top-8 lg:top-1/2 lg:-translate-y-1/2 ${
                   activeIndex % 2 === 0
-                    ? "left-1/2 -translate-x-1/2 lg:left-[-4vw] lg:translate-x-0"
-                    : "left-1/2 -translate-x-1/2 lg:left-auto lg:right-[-4vw] lg:translate-x-0"
+                    ? "lg:left-[-8vw] lg:right-auto lg:w-[72vw]"
+                    : "lg:right-[-8vw] lg:left-auto lg:w-[72vw]"
                 }`}
-                style={{ transform: undefined }}
               >
-                <div ref={mountRef} className="h-[52svh] w-full sm:h-[64svh] lg:h-[88svh]" />
+                <div ref={mountRef} className="h-[56svh] w-full sm:h-[70svh] lg:h-[100svh]" />
               </div>
 
               {/* Desktop info card */}
