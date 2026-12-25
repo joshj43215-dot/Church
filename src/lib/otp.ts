@@ -68,12 +68,19 @@ export function signSession(email: string) {
 
 export function verifySession(token: string | undefined | null) {
   if (!token) return null;
-  const parts = token.split(".");
-  if (parts.length !== 3) return null;
-  const [email, expStr, sig] = parts;
+  const lastDot = token.lastIndexOf(".");
+  if (lastDot === -1) return null;
+  const sig = token.slice(lastDot + 1);
+  const payload = token.slice(0, lastDot);
+
+  const secondLastDot = payload.lastIndexOf(".");
+  if (secondLastDot === -1) return null;
+  const email = payload.slice(0, secondLastDot);
+  const expStr = payload.slice(secondLastDot + 1);
+
   const exp = Number(expStr);
   if (!email || !Number.isFinite(exp) || exp < Date.now()) return null;
-  const payload = `${email}.${expStr}`;
+
   const expected = createHmac("sha256", secret()).update(payload).digest("base64url");
   try {
     const a = Buffer.from(sig);
@@ -184,7 +191,7 @@ export async function bumpOtpAttempts(email: string, attempts: number) {
 export async function sendOtpEmail(email: string, code: string) {
   const apiKey = requiredEnv("RESEND_API_KEY");
   const from = process.env.OTP_FROM || "St. Benedict Mission <onboarding@resend.dev>";
-  const res = await fetch("https://api.resend.com/emails", {
+    const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
