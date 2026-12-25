@@ -272,30 +272,11 @@ export function ChurchHistoryGlobe() {
       scrollProgressRef.current = p;
 
       const list = nodes.length ? nodes : christianityHistory;
-      const segments = Math.max(list.length - 1, 1);
-      const segFloat = p * segments;
-      const segIndex = Math.min(segments - 1, Math.floor(segFloat));
-      const local = Math.min(Math.max(segFloat - segIndex, 0), 1);
-      const idx = Math.min(list.length - 1, Math.round(segFloat));
+      const idx = Math.min(list.length - 1, Math.floor(p * list.length + 0.0001));
       const id = list[idx]?.id;
       if (id && id !== lastScrollNodeRef.current) {
         lastScrollNodeRef.current = id;
         focus(id, true);
-      }
-
-      // 3D product-flip feel while scrolling between stops
-      const mountEl = mountRef.current;
-      if (mountEl) {
-        const t = Math.sin(local * Math.PI); // 0 at rest, 1 mid-transition
-        const dir = segIndex % 2 === 0 ? 1 : -1;
-        const isMobile = window.innerWidth < 1024;
-        const rotY = t * (isMobile ? 55 : 28) * dir;
-        const rotX = t * (isMobile ? -10 : -6);
-        const scale = 1 - t * (isMobile ? 0.06 : 0.03);
-        const shiftX = t * (isMobile ? 18 : 8) * dir;
-        mountEl.style.transform = `perspective(${isMobile ? 900 : 1200}px) translateX(${shiftX.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        mountEl.style.transformOrigin = "50% 50%";
-        mountEl.style.transition = "transform 0s";
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
@@ -331,9 +312,9 @@ export function ChurchHistoryGlobe() {
         if (Math.abs(velocityY) < 0.0001) velocityY = 0;
       }
       if (!dragging && autoFocus && Math.abs(velocityY) < 0.001 && Math.abs(velocityX) < 0.001) {
-        globeGroup.quaternion.slerp(targetQuat, 0.05);
+        globeGroup.quaternion.slerp(targetQuat, 0.085);
       }
-      currentCamZ += (targetCamZ - currentCamZ) * 0.06;
+      currentCamZ += (targetCamZ - currentCamZ) * 0.08;
       camera.position.z = currentCamZ;
 
       markers.forEach((m) => {
