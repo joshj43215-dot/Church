@@ -284,7 +284,7 @@ export function ChurchHistoryGlobe() {
         focus(id, true);
       }
 
-      // Smooth scroll-driven movement: globe travels down the page and zigzags left/right
+      // Smooth scroll-driven movement: globe moves down and zigzags left/right
       const wrap = globeWrapRef.current;
       if (wrap) {
         const isMobile = window.innerWidth < 1024;
@@ -292,12 +292,11 @@ export function ChurchHistoryGlobe() {
         const dir = segIndex % 2 === 0 ? -1 : 1; // even: left, odd: right
         const nextDir = (segIndex + 1) % 2 === 0 ? -1 : 1;
         const blendDir = dir + (nextDir - dir) * eased;
-        const xVw = blendDir * (isMobile ? 18 : 28);
-        const trackH = track ? track.offsetHeight : window.innerHeight * 6;
-        const yPx = p * Math.max(trackH - window.innerHeight * 0.9, 0);
+        const xVw = blendDir * (isMobile ? 16 : 24);
+        const yVh = -2 + p * (isMobile ? 28 : 34);
         const scale = 1 - Math.sin(local * Math.PI) * 0.03;
-        wrap.style.transition = "transform 90ms linear";
-        wrap.style.transform = `translate(-50%, 0) translate3d(${xVw}vw, ${yPx}px, 0) scale(${scale.toFixed(3)})`;
+        wrap.style.transition = "transform 120ms ease-out";
+        wrap.style.transform = `translate(-50%, 0) translate3d(${xVw}vw, ${yVh}vh, 0) scale(${scale.toFixed(3)})`;
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
@@ -376,8 +375,8 @@ export function ChurchHistoryGlobe() {
 
   return (
     <section className="bg-paper text-[#1f2a2a]">
-      <div ref={trackRef} className="relative" style={{ height: `${Math.max(3, visibleNodes.length) * 160}svh` }}>
-        <div className="relative h-full">
+      <div ref={trackRef} className="relative" style={{ height: `${Math.max(3, visibleNodes.length) * 140}svh` }}>
+        <div className="sticky top-0 h-[100svh] overflow-visible">
           <div
             ref={globeCardRef}
             style={{ transformStyle: "preserve-3d", willChange: "transform" }}
@@ -398,7 +397,7 @@ export function ChurchHistoryGlobe() {
               </div>
 
               {/* Desktop info card */}
-              <div className={`sticky top-24 z-10 hidden max-w-xl lg:block xl:max-w-2xl ${activeIndex % 2 === 0 ? "ml-auto mr-10 xl:mr-16" : "mr-auto ml-10 xl:ml-16"}`}>
+              <div className={`relative z-10 hidden max-w-xl pt-28 lg:block xl:max-w-2xl ${activeIndex % 2 === 0 ? "ml-auto mr-10 xl:mr-16" : "mr-auto ml-10 xl:ml-16"}`}>
                 <div className="rounded-[24px] border border-white/40 bg-paper/55 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.06)] backdrop-blur-md">
                   <div className="flex flex-wrap items-center gap-3">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
