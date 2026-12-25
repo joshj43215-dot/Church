@@ -284,19 +284,19 @@ export function ChurchHistoryGlobe() {
         focus(id, true);
       }
 
-      // Smooth scroll-driven movement: globe drifts down and alternates left/right
+      // Smooth scroll-driven movement: globe travels down the page and zigzags left/right
       const wrap = globeWrapRef.current;
       if (wrap) {
         const isMobile = window.innerWidth < 1024;
         const eased = local < 0.5 ? 2 * local * local : 1 - Math.pow(-2 * local + 2, 2) / 2;
-        const dir = segIndex % 2 === 0 ? 1 : -1; // current side
-        const nextDir = (segIndex + 1) % 2 === 0 ? 1 : -1;
+        const dir = segIndex % 2 === 0 ? -1 : 1; // even: left, odd: right
+        const nextDir = (segIndex + 1) % 2 === 0 ? -1 : 1;
         const blendDir = dir + (nextDir - dir) * eased;
-        const x = isMobile ? blendDir * 10 : blendDir * 18;
-        const y = -10 + p * (isMobile ? 55 : 70);
-        const scale = 1 - Math.sin(local * Math.PI) * 0.04;
-        wrap.style.transition = "transform 80ms linear";
-        wrap.style.transform = `translate3d(${x}%, ${y}%, 0) scale(${scale.toFixed(3)})`;
+        const xVw = blendDir * (isMobile ? 18 : 28);
+        const yVh = 2 + p * (isMobile ? 55 : 62);
+        const scale = 1 - Math.sin(local * Math.PI) * 0.03;
+        wrap.style.transition = "transform 90ms linear";
+        wrap.style.transform = `translate(-50%, 0) translate3d(${xVw}vw, ${yVh}vh, 0) scale(${scale.toFixed(3)})`;
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
@@ -390,13 +390,10 @@ export function ChurchHistoryGlobe() {
             <div className="relative flex min-h-[100svh] w-full items-center">
               <div
                 ref={globeWrapRef}
-                className={`absolute inset-x-0 top-6 z-0 transition-transform duration-300 ease-out sm:top-8 lg:top-[10%] ${
-                  activeIndex % 2 === 0
-                    ? "lg:left-[-8vw] lg:right-auto lg:w-[72vw]"
-                    : "lg:right-[-8vw] lg:left-auto lg:w-[72vw]"
-                }`}
+                className="absolute left-1/2 top-0 z-0 w-[min(92vw,980px)] -translate-x-1/2 lg:w-[min(70vw,1100px)]"
+                style={{ willChange: "transform" }}
               >
-                <div ref={mountRef} className="h-[56svh] w-full sm:h-[70svh] lg:h-[100svh]" />
+                <div ref={mountRef} className="h-[56svh] w-full sm:h-[70svh] lg:h-[92svh]" />
               </div>
 
               {/* Desktop info card */}
