@@ -268,15 +268,31 @@ export function ChurchHistoryGlobe() {
       const vh = window.innerHeight;
       const total = Math.max(rect.height - vh, 1);
       const scrolled = Math.min(Math.max(-rect.top, 0), total);
-      const p = scrolled / total;
+      const p = Math.min(Math.max(scrolled / total, 0), 1);
       scrollProgressRef.current = p;
 
       const list = nodes.length ? nodes : christianityHistory;
-      const idx = Math.min(list.length - 1, Math.floor(p * list.length + 0.0001));
+      const segments = Math.max(list.length - 1, 1);
+      const segFloat = p * segments;
+      const segIndex = Math.min(segments - 1, Math.floor(segFloat));
+      const local = Math.min(Math.max(segFloat - segIndex, 0), 1);
+      const idx = Math.min(list.length - 1, Math.round(segFloat));
       const id = list[idx]?.id;
       if (id && id !== lastScrollNodeRef.current) {
         lastScrollNodeRef.current = id;
         focus(id, true);
+      }
+
+      // 3D product-flip feel while scrolling between stops
+      const mountEl = mountRef.current;
+      if (mountEl) {
+        const t = Math.sin(local * Math.PI); // 0 at rest, 1 mid-transition
+        const dir = segIndex % 2 === 0 ? 1 : -1;
+        const rotY = t * 18 * dir;
+        const rotX = t * -6;
+        const scale = 1 - t * 0.03;
+        mountEl.style.transform = `perspective(1200px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        mountEl.style.transition = "transform 0s";
       }
     }
     window.addEventListener("scroll", onScrollProgress, { passive: true });
