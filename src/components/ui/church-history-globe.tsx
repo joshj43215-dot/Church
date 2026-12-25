@@ -369,7 +369,7 @@ export function ChurchHistoryGlobe() {
             <div ref={mountRef} className="h-[52svh] w-full sm:h-[68svh] lg:h-[100svh]" />
 
             {/* Desktop overlay info card */}
-            <div className="absolute left-8 top-24 z-10 hidden max-w-xl md:left-12 lg:block xl:left-16 xl:max-w-2xl">
+            <div className={`absolute top-24 z-10 hidden max-w-xl lg:block xl:max-w-2xl ${activeIndex % 2 === 0 ? "right-8 md:right-12 xl:right-16" : "left-8 md:left-12 xl:left-16"}`}>
               <div className="rounded-[24px] border border-white/40 bg-paper/55 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.06)] backdrop-blur-md">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7a6438]">Church history</p>
