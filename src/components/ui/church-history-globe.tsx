@@ -288,10 +288,13 @@ export function ChurchHistoryGlobe() {
       if (mountEl) {
         const t = Math.sin(local * Math.PI); // 0 at rest, 1 mid-transition
         const dir = segIndex % 2 === 0 ? 1 : -1;
-        const rotY = t * 18 * dir;
-        const rotX = t * -6;
-        const scale = 1 - t * 0.03;
-        mountEl.style.transform = `perspective(1200px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        const isMobile = window.innerWidth < 1024;
+        const rotY = t * (isMobile ? 55 : 28) * dir;
+        const rotX = t * (isMobile ? -10 : -6);
+        const scale = 1 - t * (isMobile ? 0.06 : 0.03);
+        const shiftX = t * (isMobile ? 18 : 8) * dir;
+        mountEl.style.transform = `perspective(${isMobile ? 900 : 1200}px) translateX(${shiftX.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        mountEl.style.transformOrigin = "50% 50%";
         mountEl.style.transition = "transform 0s";
       }
     }
