@@ -63,7 +63,62 @@ const PLACES: Record<string, { name: string; query: string; zoom: number; lat: n
   birmingham: { name: "Our church, Saltley", query: "Our Lady of the Rosary and St Therese of Lisieux Church, 141 Parkfield Road, Birmingham B8 3BB", zoom: 18, lat: 52.4845, lng: -1.8495 },
 };
 
-function PlaceMap({ id }: { id: string }) {
+/**
+ * Street View shown inside this site. With NEXT_PUBLIC_GOOGLE_MAPS_KEY set it uses Google's
+ * official (free) Maps Embed API; without it, Google's older keyless embed, which is unsupported.
+ */
+const MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY;
+const streetViewSrc = (place: { lat: number; lng: number }) =>
+  MAPS_KEY
+    ? `https://www.google.com/maps/embed/v1/streetview?key=${MAPS_KEY}&location=${place.lat},${place.lng}`
+    : `https://maps.google.com/maps?q=&layer=c&cbll=${place.lat},${place.lng}&cbp=11,0,0,0,0&output=svembed`;
+
+function StreetView({ id, onClose }: { id: string; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const place = PLACES[id];
+
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      opener?.focus();
+    };
+  }, [onClose]);
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label={`Street View: ${place.name}`} className="history-in fixed inset-0 z-[80] flex flex-col bg-[#132033]">
+      <div className="flex items-center justify-between gap-3 px-3 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6">
+        <p className="min-w-0 text-sm font-semibold text-white">
+          {place.name}
+          <span className="block text-xs font-normal text-white/70">If the screen stays blank, there is no Street View here.</span>
+        </p>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={onClose}
+          className="min-h-[44px] shrink-0 rounded-full bg-[#efe3c8] px-4 text-sm font-semibold text-[#2a332f]"
+        >
+          Close
+        </button>
+      </div>
+      <iframe
+        title={`Street View of ${place.name}`}
+        src={streetViewSrc(place)}
+        allow="accelerometer; gyroscope; fullscreen"
+        allowFullScreen
+        referrerPolicy="no-referrer-when-downgrade"
+        className="w-full flex-1 border-0"
+      />
+    </div>
+  );
+}
+
+function PlaceMap({ id, onStreet }: { id: string; onStreet: () => void }) {
   const [explore, setExplore] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const place = PLACES[id];
@@ -83,20 +138,27 @@ function PlaceMap({ id }: { id: string }) {
       <p className="pointer-events-none absolute left-3 top-3 max-w-[85%] rounded-full bg-[#fbf8f2] px-3 py-1.5 text-xs font-semibold text-[#1f2a2a]">
         {place.name}
       </p>
-      <div className="absolute inset-x-2 top-12 flex flex-wrap justify-center gap-2 lg:bottom-7 lg:top-auto">
+      <div className="absolute inset-x-1 top-12 flex flex-wrap justify-center gap-1 lg:inset-x-2 lg:gap-2 lg:bottom-7 lg:top-auto">
         <button
           type="button"
           aria-pressed={explore}
           onClick={() => setExplore((v) => !v)}
-          className="min-h-[44px] rounded-full bg-[#fbf8f2] px-3 text-xs font-medium lg:px-4 lg:text-sm text-[#1f2a2a] shadow"
+          className="min-h-[44px] rounded-full bg-[#fbf8f2] px-2.5 text-[11px] font-medium lg:px-4 lg:text-sm text-[#1f2a2a] shadow"
         >
           {explore ? "Done" : "Explore"}
+        </button>
+        <button
+          type="button"
+          onClick={onStreet}
+          className="min-h-[44px] whitespace-nowrap rounded-full bg-[#fbf8f2] px-2.5 text-[11px] font-medium lg:px-4 lg:text-sm text-[#1f2a2a] shadow"
+        >
+          Street View
         </button>
         <a
           href={`https://www.google.com/maps/search/?api=1&query=${query}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-[#efe3c8] px-3 text-xs font-semibold lg:px-4 lg:text-sm text-[#2a332f] shadow"
+          className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-[#efe3c8] px-2.5 text-[11px] font-semibold lg:px-4 lg:text-sm text-[#2a332f] shadow"
         >
           Open in Google Maps ↗
         </a>
@@ -153,6 +215,8 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
   const [showExtra, setShowExtra] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [dismissed, setDismissed] = useState(false);
+  const [street, setStreet] = useState<string | null>(null);
+  const closeStreet = useCallback(() => setStreet(null), []);
   const [settled, setSettled] = useState(false);
   const [mapReady, setMapReady] = useState(false);
   // null until known. true = reduced motion: still globe with a pop-up map. false = continuous zoom.
@@ -541,16 +605,27 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
                 {CREDIT}
               </p>
               {settled && PLACES[active.id] && (
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACES[active.id].query)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`absolute left-3 top-40 z-10 inline-flex min-h-[44px] items-center rounded-full bg-[#efe3c8] px-4 text-sm font-semibold text-[#2a332f] shadow-lg lg:bottom-24 lg:top-auto ${
+                <div
+                  className={`absolute left-3 top-[11.25rem] z-10 flex flex-wrap gap-2 lg:bottom-24 lg:top-auto ${
                     textOnRight ? "lg:left-[6%]" : "lg:left-auto lg:right-[6%]"
                   }`}
                 >
-                  Open in Google Maps ↗
-                </a>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACES[active.id].query)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center rounded-full bg-[#efe3c8] px-4 text-sm font-semibold text-[#2a332f] shadow-lg"
+                  >
+                    Open in Google Maps ↗
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setStreet(active.id)}
+                    className="min-h-[44px] rounded-full bg-[#fbf8f2] px-4 text-sm font-semibold text-[#2a332f] shadow-lg"
+                  >
+                    Street View
+                  </button>
+                </div>
               )}
             </>
           )}
@@ -578,7 +653,7 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
                 popupOpen ? "h-[calc(62svh-16rem)] min-h-[12rem]" : "h-[46svh]"
               } ${textOnRight ? "lg:left-[3%]" : "lg:right-[3%]"}`}
             >
-              <PlaceMap id={active.id} />
+              <PlaceMap id={active.id} onStreet={() => setStreet(active.id)} />
             </div>
           )}
 
@@ -651,6 +726,7 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
               </div>
             </div>
           </div>
+        {street && <StreetView id={street} onClose={closeStreet} />}
       </div>
     </section>
   );
