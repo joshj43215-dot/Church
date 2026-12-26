@@ -51,15 +51,15 @@ function facing(n: HistoryNode) {
 
 /** Where to look on Google Maps for each stop. Searching by name lets Google place the pin. */
 const PLACES: Record<string, { name: string; query: string; zoom: number; lat: number; lng: number }> = {
-  jerusalem: { name: "The Cenacle (Upper Room)", query: "Cenacle, Mount Zion, Jerusalem", zoom: 18, lat: 31.7718, lng: 35.229 },
-  antioch: { name: "Cave Church of St Peter", query: "St. Peter's Church, Antakya, Turkey", zoom: 18, lat: 36.2092, lng: 36.1786 },
-  alexandria: { name: "St Mark's Coptic Orthodox Cathedral", query: "Saint Mark's Coptic Orthodox Cathedral, Alexandria, Egypt", zoom: 18, lat: 31.1975, lng: 29.903 },
+  jerusalem: { name: "Church of the Holy Sepulchre", query: "Church of the Holy Sepulchre, Jerusalem", zoom: 18, lat: 31.77833, lng: 35.22972 },
+  antioch: { name: "Cave Church of St Peter", query: "St. Peter's Church, Antakya, Turkey", zoom: 18, lat: 36.2094, lng: 36.1783 },
+  alexandria: { name: "St Mark's Coptic Orthodox Cathedral", query: "Saint Mark's Coptic Orthodox Cathedral, Alexandria, Egypt", zoom: 18, lat: 31.19829, lng: 29.8994 },
   rome: { name: "St Peter's Basilica", query: "St. Peter's Basilica, Vatican City", zoom: 17, lat: 41.9022, lng: 12.4539 },
-  kerala: { name: "Mar Thoma Shrine, Kodungallur", query: "Mar Thoma Pontifical Shrine, Azhikode, Kodungallur, Kerala", zoom: 18, lat: 10.2378, lng: 76.1931 },
-  armenia: { name: "Etchmiadzin Cathedral", query: "Etchmiadzin Cathedral, Vagharshapat, Armenia", zoom: 18, lat: 40.162, lng: 44.2911 },
-  constantinople: { name: "Hagia Sophia", query: "Hagia Sophia, Istanbul", zoom: 17, lat: 41.0086, lng: 28.9802 },
-  mesopotamia: { name: "Ancient Ctesiphon, near Baghdad", query: "Taq Kasra, Ctesiphon, Iraq", zoom: 17, lat: 33.0936, lng: 44.5808 },
-  brest: { name: "Old Brest (now the fortress)", query: "Brest Fortress, Brest, Belarus", zoom: 16, lat: 52.0825, lng: 23.6582 },
+  kerala: { name: "Mar Thoma Shrine, Kodungallur", query: "Mar Thoma Pontifical Shrine, Azhikode, Kodungallur, Kerala", zoom: 18, lat: 10.23781, lng: 76.19306 },
+  armenia: { name: "Etchmiadzin Cathedral", query: "Etchmiadzin Cathedral, Vagharshapat, Armenia", zoom: 18, lat: 40.16186, lng: 44.291 },
+  constantinople: { name: "St George's Cathedral, Phanar", query: "Church of St. George, Ecumenical Patriarchate, Fener, Istanbul", zoom: 18, lat: 41.02913, lng: 28.95187 },
+  mesopotamia: { name: "Chaldean Cathedral of St Joseph, Baghdad", query: "Chaldean Cathedral of St. Joseph, Baghdad", zoom: 18, lat: 33.30156, lng: 44.42819 },
+  brest: { name: "St Nicholas Garrison Church, Brest", query: "St. Nicholas Garrison Church, Brest Fortress, Belarus", zoom: 18, lat: 52.08273, lng: 23.65511 },
   birmingham: { name: "Our church, Saltley", query: "Our Lady of the Rosary and St Therese of Lisieux Church, 141 Parkfield Road, Birmingham B8 3BB", zoom: 18, lat: 52.4845, lng: -1.8495 },
 };
 
@@ -185,6 +185,7 @@ function PlaceDetails({ node }: { node: HistoryNode }) {
       </div>
       <div {...line(2)}>
       <h2 className="mt-3 font-serif text-3xl leading-[0.95] text-[#1f2a2a] lg:text-5xl">{node.title}</h2>
+      <p className="mt-2 text-sm font-semibold text-[#7a6438]">On the map: {PLACES[node.id].name}</p>
       </div>
       <div {...line(3)}>
       <p className="mt-3 text-[0.9rem] leading-7 text-[#4f5855] lg:text-[0.98rem] lg:leading-8">{node.summary}</p>
