@@ -563,7 +563,7 @@ export function ChurchHistoryGlobe() {
   return (
     <section className="bg-paper text-[#1f2a2a]">
       <div ref={trackRef} className="relative" style={{ height: `calc(${(nodes.length - 1) * STEP_SVH}svh + 100svh)` }}>
-        <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <div className={`sticky top-0 h-[100svh] overflow-hidden ${calm === false ? "[&_*]:backdrop-blur-none" : ""}`}>
           {calm && (
           <div ref={titleRef} aria-hidden className="pointer-events-none absolute inset-x-0 top-[24%] text-center lg:top-[34%]">
             <span className="font-serif text-[17vw] uppercase leading-none text-[#b89a5b]/20 lg:text-[11vw]">

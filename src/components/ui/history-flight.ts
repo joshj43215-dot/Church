@@ -17,7 +17,7 @@ const IMAGERY = KEY
   : {
       tiles: "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
       maxzoom: 14,
-      closest: 14,
+      closest: 12.5,
     };
 
 export const CREDIT = KEY
@@ -27,33 +27,20 @@ export const CREDIT = KEY
 const STYLE: StyleSpecification = {
   version: 8,
   projection: { type: "globe" },
-  sources: { sat: { type: "raster", tiles: [IMAGERY.tiles], tileSize: 256, maxzoom: IMAGERY.maxzoom } },
+  sources: {
+    // Very coarse copy of the whole Earth: a handful of pictures that fill any gap during a flight.
+    base: { type: "raster", tiles: [IMAGERY.tiles], tileSize: 256, maxzoom: 3 },
+    sat: { type: "raster", tiles: [IMAGERY.tiles], tileSize: 256, maxzoom: IMAGERY.maxzoom },
+  },
   layers: [
     { id: "space", type: "background", paint: { "background-color": "#132033" } },
-    { id: "sat", type: "raster", source: "sat", paint: { "raster-fade-duration": 150 } },
+    { id: "base", type: "raster", source: "base" },
+    { id: "sat", type: "raster", source: "sat", paint: { "raster-fade-duration": 300 } },
   ],
   sky: { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] },
 };
 
 const clamp = (v: number, min = 0, max = 1) => Math.min(Math.max(v, min), max);
-const smooth = (v: number) => v * v * (3 - 2 * v);
-const RAD = Math.PI / 180;
-
-/** A point part of the way along the shortest route over the globe. */
-function between(a: FlightStop, b: FlightStop, t: number): [number, number] {
-  const vec = (p: FlightStop) => [
-    Math.cos(p.lat * RAD) * Math.cos(p.lng * RAD),
-    Math.cos(p.lat * RAD) * Math.sin(p.lng * RAD),
-    Math.sin(p.lat * RAD),
-  ];
-  const u = vec(a);
-  const v = vec(b);
-  const angle = Math.acos(clamp(u[0] * v[0] + u[1] * v[1] + u[2] * v[2], -1, 1));
-  if (angle < 1e-4) return [a.lng + (b.lng - a.lng) * t, a.lat + (b.lat - a.lat) * t];
-  const p = u.map((x, i) => (Math.sin((1 - t) * angle) * x + Math.sin(t * angle) * v[i]) / Math.sin(angle));
-  return [Math.atan2(p[1], p[0]) / RAD, Math.atan2(p[2], Math.hypot(p[0], p[1])) / RAD];
-}
-
 type Options = {
   mount: HTMLElement;
   track: HTMLElement;
@@ -78,7 +65,9 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
       zoom: 2,
       interactive: false, // the page scroll drives the camera
       attributionControl: false, // credit is shown by the page
-      maxPitch: 60,
+      pixelRatio: Math.min(window.devicePixelRatio, 1.5), // far less to draw on sharp phone screens
+      maxTileCacheSize: 400, // keep visited places ready for the way back
+      fadeDuration: 0,
     });
   } catch (error) {
     holder.remove();
@@ -102,72 +91,94 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
     });
   };
 
-  let current = -1;
-  let previous = performance.now();
+  let shown = -1; // the stop the camera is on, or flying to
+  let flying = false;
+  let pinned = false;
+  let timer = 0;
   let raf = 0;
-  let lastKey = "";
 
-  const frame = (now: number) => {
-    raf = requestAnimationFrame(frame);
-    const delta = Math.min((now - previous) / 1000, 0.1);
-    previous = now;
+  const report = () => onState({ index: Math.max(shown, 0), arrived: !flying, settled: !flying, pinned });
 
-    const list = stops();
-    if (list !== drawn) drawMarkers(list);
-    const rect = track.getBoundingClientRect();
-    const range = Math.max(rect.height - stage.offsetHeight, 1);
-    const target = clamp(-rect.top / range) * (list.length - 1);
-    current = current < 0 ? target : current + (target - current) * (1 - Math.exp(-delta * 3.5));
-    current = clamp(current, 0, list.length - 1);
-
-    const from = Math.min(Math.floor(current), list.length - 2);
-    const t = clamp((current - from - 0.06) / 0.88);
-    const nearest = Math.round(current);
-    const pinned = rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.75;
-
-    // Pull out to space, turn the globe, then dive back in.
-    const near = t < 0.5 ? 1 - smooth(clamp(t / 0.46)) : smooth(clamp((t - 0.54) / 0.46));
-    const move = smooth(clamp((t - 0.34) / 0.32));
-    const swing = Math.sin(t * Math.PI);
-
+  // Keep the place clear of the text: beside it on computers, above the pop-up on phones.
+  const view = (index: number) => {
     const width = mount.clientWidth;
     const height = mount.clientHeight;
     const desktop = window.innerWidth >= 1024;
-    const far = desktop ? 2.1 : 1.1;
-    // Keep the place clear of the text: beside it on computers, above the pop-up on phones.
-    const sideOf = (i: number) => (i % 2 === 0 ? -1 : 1);
-    const side = sideOf(from) + (sideOf(from + 1) - sideOf(from)) * move;
-    const shift = width * 0.46 * Math.abs(side);
-    const padding = desktop
-      ? { top: 80, bottom: 0, left: side > 0 ? shift : 0, right: side < 0 ? shift : 0 }
-      : { top: 90, bottom: height * 0.44, left: 0, right: 0 };
-
-    if (rect.bottom > 0 && rect.top < window.innerHeight) {
-      map.jumpTo({
-        center: between(list[from], list[from + 1], move),
-        zoom: far + (IMAGERY.closest - far) * near,
-        pitch: 45 * near * near,
-        bearing: -sideOf(from + 1) * swing * 18,
-        padding,
-      });
-    }
-
-    const state = {
-      index: nearest,
-      arrived: Math.abs(current - nearest) < 0.12,
-      settled: Math.abs(current - nearest) < 0.06 && Math.abs(target - nearest) < 0.06,
-      pinned,
+    const stop = drawn[index];
+    const textOnRight = index % 2 === 0;
+    return {
+      center: [stop.lng, stop.lat] as [number, number],
+      zoom: IMAGERY.closest,
+      padding: desktop
+        ? { top: 80, bottom: 0, left: textOnRight ? 0 : width * 0.46, right: textOnRight ? width * 0.46 : 0 }
+        : { top: 90, bottom: height * 0.44, left: 0, right: 0 },
     };
-    const key = Object.values(state).join();
-    if (key !== lastKey) {
-      lastKey = key;
-      onState(state);
+  };
+
+  // One steady flight per stop: out to the globe, across, and back down.
+  const flyTo = (index: number) => {
+    // Long journeys pull out to the whole globe; short hops stay closer and load far less.
+    const from = map.getCenter();
+    const distance = from.distanceTo(new maplibre.LngLat(drawn[index].lng, drawn[index].lat));
+    const desktop = window.innerWidth >= 1024;
+    shown = index;
+    flying = true;
+    report();
+    map.stop();
+    map.flyTo({
+      ...view(index),
+      minZoom: distance > 2_500_000 ? (desktop ? 2.1 : 1.1) : 5,
+      duration: 3200,
+      essential: true,
+    });
+  };
+  map.on("moveend", () => {
+    if (!flying || map.isMoving()) return;
+    flying = false;
+    report();
+  });
+
+  const read = () => {
+    raf = 0;
+    const list = stops();
+    const rect = track.getBoundingClientRect();
+    const range = Math.max(rect.height - stage.offsetHeight, 1);
+    const index = Math.round(clamp(-rect.top / range) * (list.length - 1));
+    const nowPinned = rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.75;
+    if (list !== drawn) {
+      drawMarkers(list);
+      shown = -1;
+    }
+    if (nowPinned !== pinned) {
+      pinned = nowPinned;
+      if (shown >= 0) report();
+    }
+    window.clearTimeout(timer);
+    if (shown < 0) {
+      shown = index;
+      map.jumpTo(view(index));
+      report();
+    } else if (index !== shown) {
+      // Wait for a short pause, so a fast scroll makes one flight rather than several.
+      timer = window.setTimeout(() => flyTo(index), 160);
     }
   };
-  raf = requestAnimationFrame(frame);
+  const onScroll = () => {
+    if (!raf) raf = requestAnimationFrame(read);
+  };
+  const onResize = () => {
+    map.resize();
+    if (shown >= 0) map.jumpTo(view(shown));
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onResize);
+  read();
 
   return () => {
     cancelAnimationFrame(raf);
+    window.clearTimeout(timer);
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onResize);
     markers.forEach((m) => m.remove());
     map.remove();
     holder.remove();
