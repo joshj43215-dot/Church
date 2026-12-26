@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { CREDIT, preloadImagery, startFlight, type Flight } from "@/components/ui/history-flight";
+import { CREDIT, startFlight, type Flight } from "@/components/ui/history-flight";
 import {
   christianityHistory,
   traditionColors,
@@ -206,15 +206,6 @@ function PlaceDetails({ node }: { node: HistoryNode }) {
 
 const toStops = (nodes: HistoryNode[]) =>
   nodes.map((n) => ({ id: n.id, name: PLACES[n.id].name, lat: PLACES[n.id].lat, lng: PLACES[n.id].lng }));
-
-/** Fetch every stop's map pictures early. Not needed for the still globe (reduced motion). */
-export function preloadHistory(): () => void {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-  if (document.documentElement.classList.contains("reduce-motion")) return () => {};
-  return preloadImagery(
-    [MAIN_PATH, EXTENDED_PATH].map((path) => toStops(path.map((id) => christianityHistory.find((n) => n.id === id)!))),
-  );
-}
 
 export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);

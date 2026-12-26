@@ -47,19 +47,15 @@ export function HistoryPageContent() {
 
   useEffect(() => {
     let on = true;
-    let stopPreload = () => {};
     import("@/components/ui/church-history-globe")
       .then((m) => {
-        if (!on) return;
-        setGlobe(() => m.ChurchHistoryGlobe);
-        stopPreload = m.preloadHistory(); // starts while the warning is still showing
+        if (on) setGlobe(() => m.ChurchHistoryGlobe);
       })
       .catch(() => {
         // keep fallback visible
       });
     return () => {
       on = false;
-      stopPreload();
     };
   }, []);
 
