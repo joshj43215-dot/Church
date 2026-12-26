@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { CREDIT, startFlight, type FlightStop } from "@/components/ui/history-flight";
+import { CREDIT, startFlight, type Flight } from "@/components/ui/history-flight";
 import {
   christianityHistory,
   traditionColors,
@@ -29,7 +29,6 @@ function colorFor(tradition: HistoryNode["tradition"]) {
 }
 
 const EXTENDED_PATH = ["jerusalem", "antioch", "alexandria", "rome", "kerala", ...EXTRA_PATH, "birmingham"];
-const STEP_SVH = 140; // scroll distance between two places
 const DESKTOP = 1024;
 const DEG = Math.PI / 180;
 const X_AXIS = new THREE.Vector3(1, 0, 0);
@@ -106,14 +105,9 @@ function PlaceMap({ id }: { id: string }) {
   );
 }
 
-function PlaceDetails({ node, show }: { node: HistoryNode; show: boolean }) {
-  // Each line follows the one before it on the way in; all leave together.
-  const line = (step: number) => ({
-    className: `transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-      show ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-    }`,
-    style: { transitionDelay: show ? `${step * 35}ms` : "0ms" },
-  });
+function PlaceDetails({ node }: { node: HistoryNode }) {
+  // Each line follows the one before it.
+  const line = (step: number) => ({ className: "history-in", style: { animationDelay: `${step * 70}ms` } });
   return (
     <>
       <div {...line(1)}>
@@ -147,15 +141,17 @@ function PlaceDetails({ node, show }: { node: HistoryNode; show: boolean }) {
   );
 }
 
-export function ChurchHistoryGlobe() {
+const toStops = (nodes: HistoryNode[]) =>
+  nodes.map((n) => ({ id: n.id, name: PLACES[n.id].name, lat: PLACES[n.id].lat, lng: PLACES[n.id].lng }));
+
+export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const flightRef = useRef<Flight | null>(null);
   const titleRef = useRef<HTMLDivElement>(null);
 
   const [showExtra, setShowExtra] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [arrived, setArrived] = useState(true);
-  const [pinned, setPinned] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [settled, setSettled] = useState(false);
   const [mapReady, setMapReady] = useState(false);
@@ -182,12 +178,20 @@ export function ChurchHistoryGlobe() {
     [showExtra],
   );
   const nodesRef = useRef(nodes);
+  const indexRef = useRef(activeIndex);
+
+  const index = Math.min(activeIndex, nodes.length - 1);
+  const active = nodes[index];
+
+  // The buttons changed the place: fly there.
+  const stops = useMemo(() => toStops(nodes), [nodes]);
+  const stopsRef = useRef(stops);
   useEffect(() => {
     nodesRef.current = nodes;
-    window.dispatchEvent(new Event("scroll"));
-  }, [nodes]);
-
-  const active = nodes[Math.min(activeIndex, nodes.length - 1)];
+    indexRef.current = index;
+    stopsRef.current = stops;
+    flightRef.current?.show(stops, index);
+  }, [nodes, stops, index]);
 
   // A closed pop-up stays closed until the visitor moves to another place.
   const [seenId, setSeenId] = useState(active.id);
@@ -196,60 +200,32 @@ export function ChurchHistoryGlobe() {
     setDismissed(false);
   }
 
-  const goTo = useCallback((index: number) => {
-    const track = trackRef.current;
-    const stage = track?.firstElementChild as HTMLElement | null | undefined;
-    if (!track || !stage) return;
-    const count = nodesRef.current.length;
-    const range = track.offsetHeight - stage.offsetHeight;
-    const top = window.scrollY + track.getBoundingClientRect().top + (range * clamp(index, 0, count - 1)) / (count - 1);
-    const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number) => void } }).__lenis;
-    if (lenis) lenis.scrollTo(top);
-    else window.scrollTo({ top, behavior: "smooth" });
+  const goTo = useCallback((next: number) => {
+    setActiveIndex(clamp(next, 0, nodesRef.current.length - 1));
   }, []);
 
   useEffect(() => {
     const mount = mountRef.current;
-    const track = trackRef.current;
-    if (calm !== false || !mount || !track) return;
-    let stop: (() => void) | undefined;
+    if (calm !== false || !mount) return;
     let cancelled = false;
-    let list = nodesRef.current;
-    let stops: FlightStop[] = [];
-    startFlight({
-      mount,
-      track,
-      stops: () => {
-        if (list !== nodesRef.current || !stops.length) {
-          list = nodesRef.current;
-          stops = list.map((n) => ({ id: n.id, name: PLACES[n.id].name, lat: PLACES[n.id].lat, lng: PLACES[n.id].lng }));
-        }
-        return stops;
-      },
-      onPick: goTo,
-      onState: (state) => {
-        setActiveIndex(state.index);
-        setArrived(state.arrived);
-        setSettled(state.settled);
-        setPinned(state.pinned);
-      },
-    })
-      .then((cleanup) => {
-        if (cancelled) cleanup();
-        else stop = cleanup;
+    startFlight({ mount, stops: stopsRef.current, index: indexRef.current, onPick: goTo })
+      .then((flight) => {
+        if (cancelled) return flight.destroy();
+        flightRef.current = flight;
+        flight.show(stopsRef.current, indexRef.current);
+        setSettled(true);
       })
       .catch(() => setCalm(true)); // no WebGL: use the still globe
     return () => {
       cancelled = true;
-      stop?.();
+      flightRef.current?.destroy();
+      flightRef.current = null;
     };
   }, [calm, goTo]);
 
   useEffect(() => {
     const mount = mountRef.current;
-    const track = trackRef.current;
-    if (calm !== true || !mount || !track) return;
-    const stage = track.firstElementChild as HTMLElement;
+    if (calm !== true || !mount) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const scene = new THREE.Scene();
@@ -258,7 +234,7 @@ export function ChurchHistoryGlobe() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(renderer.domElement);
     const canvas = renderer.domElement;
-    canvas.style.touchAction = "pan-y";
+    canvas.style.touchAction = "pinch-zoom";
     canvas.style.cursor = "grab";
     canvas.style.opacity = "0";
     canvas.style.transition = "opacity 1.2s ease";
@@ -362,25 +338,16 @@ export function ChurchHistoryGlobe() {
 
     let width = 1;
     let height = 1;
-    let target = 0; // scroll position measured in places
+    let target = indexRef.current; // the place chosen with the buttons
     let current = -1; // eased position that drives the animation
     let dragX = 0;
     let dragY = 0;
-
-    function readScroll() {
-      const rect = track!.getBoundingClientRect();
-      const count = nodesRef.current.length;
-      const range = Math.max(rect.height - stage.offsetHeight, 1);
-      target = clamp(-rect.top / range, 0, 1) * (count - 1);
-      setPinned(rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.75);
-    }
 
     function onResize() {
       width = mount!.clientWidth;
       height = mount!.clientHeight;
       camera.aspect = width / height;
       renderer.setSize(width, height);
-      readScroll();
     }
 
     const raycaster = new THREE.Raycaster();
@@ -402,7 +369,7 @@ export function ChurchHistoryGlobe() {
       if (index >= 0) goTo(index);
     };
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return; // leave touch for scrolling
+      if (e.pointerType !== "mouse") return;
       dragging = true;
       lastX = e.clientX;
       lastY = e.clientY;
@@ -418,17 +385,10 @@ export function ChurchHistoryGlobe() {
       }
       canvas.style.cursor = dragging ? "grabbing" : markerAt(e) ? "pointer" : "grab";
     };
-    const onScroll = () => {
-      dragX = 0;
-      dragY = 0;
-      readScroll();
-    };
-
     canvas.addEventListener("click", onClick);
     canvas.addEventListener("pointerdown", onDown);
     canvas.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     onResize();
 
@@ -447,7 +407,12 @@ export function ChurchHistoryGlobe() {
       previous = t;
 
       const list = nodesRef.current;
-      current = current < 0 || reduceMotion ? target : current + (target - current) * (1 - Math.exp(-delta * 10));
+      if (target !== indexRef.current) {
+        target = indexRef.current;
+        dragX = 0;
+        dragY = 0;
+      }
+      current = current < 0 || reduceMotion ? target : current + (target - current) * (1 - Math.exp(-delta * 4));
       current = clamp(current, 0, list.length - 1);
       const from = Math.min(Math.floor(current), list.length - 2);
       const travel = travelFor(current - from);
@@ -487,8 +452,6 @@ export function ChurchHistoryGlobe() {
         title.style.opacity = String(clamp(1 - Math.abs(offset) * 1.8, 0, 1));
       }
 
-      setActiveIndex(nearest);
-      setArrived(Math.abs(current - nearest) < 0.22);
 
       arcs.forEach((a, i) => {
         const total = (a.line.userData.total as number) || 1;
@@ -517,7 +480,6 @@ export function ChurchHistoryGlobe() {
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       scene.traverse((obj) => {
         const o = obj as THREE.Mesh;
@@ -531,28 +493,28 @@ export function ChurchHistoryGlobe() {
   }, [calm, goTo]);
 
   useEffect(() => {
-    if (!settled || !pinned) return;
+    if (!settled) return;
     const timer = window.setTimeout(() => setMapReady(true), 250);
     return () => {
       window.clearTimeout(timer);
       setMapReady(false);
     };
-  }, [settled, pinned, active.id]);
+  }, [settled, active.id]);
 
-  const textOnRight = sideFor(activeIndex) === -1;
-  const popupOpen = pinned && arrived && !dismissed;
+  const textOnRight = sideFor(index) === -1;
+  const popupOpen = !dismissed;
   const choices = (
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
-                    onClick={() => { setShowExtra(false); nodesRef.current = MAIN_PATH.map((id) => christianityHistory.find((n) => n.id === id)!); setTimeout(() => goTo(MAIN_PATH.indexOf("birmingham")), 80); }}
+                    onClick={() => { setShowExtra(false); setActiveIndex(MAIN_PATH.indexOf("birmingham")); }}
                     className="rounded-full border border-[#b89a5b] bg-[#efe3c8] px-3 py-2 text-[0.76rem] font-medium text-[#2a332f]"
                   >
                     Our church in the UK
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setShowExtra(true); nodesRef.current = EXTENDED_PATH.map((id) => christianityHistory.find((n) => n.id === id)!); setTimeout(() => goTo(EXTENDED_PATH.indexOf("armenia")), 80); }}
+                    onClick={() => { setShowExtra(true); setActiveIndex(EXTENDED_PATH.indexOf("armenia")); }}
                     className="rounded-full border border-[#d8d0bf] bg-[#fbf8f2] px-3 py-2 text-[0.76rem] text-[#5f6864]"
                   >
                     Explore other roots
@@ -562,8 +524,7 @@ export function ChurchHistoryGlobe() {
 
   return (
     <section className="bg-paper text-[#1f2a2a]">
-      <div ref={trackRef} className="relative" style={{ height: `calc(${(nodes.length - 1) * STEP_SVH}svh + 100svh)` }}>
-        <div className={`sticky top-0 h-[100svh] overflow-hidden ${calm === false ? "[&_*]:backdrop-blur-none" : ""}`}>
+      <div ref={stageRef} className={`relative h-[100dvh] touch-pinch-zoom overflow-hidden ${calm === false ? "[&_*]:backdrop-blur-none" : ""}`}>
           {calm && (
           <div ref={titleRef} aria-hidden className="pointer-events-none absolute inset-x-0 top-[24%] text-center lg:top-[34%]">
             <span className="font-serif text-[17vw] uppercase leading-none text-[#b89a5b]/20 lg:text-[11vw]">
@@ -594,8 +555,19 @@ export function ChurchHistoryGlobe() {
             </>
           )}
 
-          <div className="pointer-events-none absolute left-3 top-28 rounded-full border border-[#ddd4c2] bg-[#fbf8f2]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#5f6864] sm:left-8 sm:text-[10px]">
-            Scroll to travel · {activeIndex + 1}/{nodes.length}
+          <div className="absolute left-3 top-24 z-10 flex items-center gap-2 sm:left-8 lg:top-28">
+            <p className="rounded-full border border-[#ddd4c2] bg-[#fbf8f2]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5f6864]">
+              {index + 1} of {nodes.length}
+            </p>
+            {onStory && (
+              <button
+                type="button"
+                onClick={onStory}
+                className="min-h-[44px] rounded-full border border-[#d8d0bf] bg-[#fbf8f2] px-4 text-sm font-medium text-[#2a332f] shadow"
+              >
+                Our story
+              </button>
+            )}
           </div>
 
           {/* Satellite view: beside the text on computers, above the pop-up on phones */}
@@ -612,15 +584,13 @@ export function ChurchHistoryGlobe() {
 
           {/* Computer: text beside the globe */}
           <div
-            className={`absolute top-[46%] hidden w-[42%] max-w-xl -translate-y-1/2 lg:block ${textOnRight ? "right-[4%]" : "left-[4%]"}`}
+            className="absolute top-[54%] hidden w-[42%] max-w-xl -translate-y-1/2 transition-[left] duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none lg:block"
+            style={{ left: textOnRight ? "calc(96% - min(42%, 36rem))" : "4%" }}
           >
-            <div
-              aria-live="polite"
-              className={`max-h-[64svh] overflow-y-auto rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.08)] backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                arrived ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-12 opacity-0"
-              }`}
-            >
-              <PlaceDetails node={active} show={arrived} />
+            <div aria-live="polite" className="rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 shadow-[0_12px_40px_rgba(31,42,42,0.08)] backdrop-blur-md">
+              <div key={active.id} className="max-h-[calc(100svh-18rem)] overflow-y-auto overscroll-contain p-6">
+                <PlaceDetails node={active} />
+              </div>
             </div>
           </div>
 
@@ -641,22 +611,23 @@ export function ChurchHistoryGlobe() {
             >
               ×
             </button>
-            <div data-lenis-prevent className="max-h-[38svh] overflow-y-auto p-4 pr-12">
-              <PlaceDetails node={active} show={popupOpen} />
+            <div key={active.id} className="max-h-[38svh] touch-pan-y overflow-y-auto overscroll-contain p-4 pr-12">
+              <PlaceDetails node={active} />
             </div>
             {active.id === "kerala" && <div className="border-t border-[#ddd4c2] p-3">{choices}</div>}
           </div>
 
           <div className="absolute inset-x-0 bottom-0 z-10 px-3 pb-4 sm:px-6">
             <div className="mx-auto max-w-[1440px]">
-              {active.id === "kerala" && arrived && (
+              {active.id === "kerala" && (
                 <div className={`mb-2 sm:mx-auto sm:max-w-md ${popupOpen ? "hidden lg:block" : ""}`}>{choices}</div>
               )}
               <div className="flex items-center justify-center gap-2 pl-12 sm:pl-0">
                 <button
                   type="button"
-                  onClick={() => goTo(activeIndex - 1)}
-                  className="min-h-[44px] rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/90 px-4 text-sm text-[#3f4a46]"
+                  onClick={() => goTo(index - 1)}
+                  disabled={index === 0}
+                  className="disabled:opacity-40 min-w-[7rem] min-h-[44px] rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/90 px-4 text-sm text-[#3f4a46]"
                 >
                   Previous
                 </button>
@@ -671,15 +642,15 @@ export function ChurchHistoryGlobe() {
                 )}
                 <button
                   type="button"
-                  onClick={() => goTo(activeIndex + 1)}
-                  className="min-h-[44px] rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 text-sm font-medium text-[#2a332f]"
+                  onClick={() => goTo(index + 1)}
+                  disabled={index === nodes.length - 1}
+                  className="disabled:opacity-40 min-w-[7rem] min-h-[44px] rounded-full border border-[#b89a5b] bg-[#efe3c8] px-4 text-sm font-medium text-[#2a332f]"
                 >
                   Next
                 </button>
               </div>
             </div>
           </div>
-        </div>
       </div>
     </section>
   );

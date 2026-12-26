@@ -1,7 +1,6 @@
 import type { Map as MapLibreMap, Marker, StyleSpecification } from "maplibre-gl";
 
 export type FlightStop = { id: string; name: string; lat: number; lng: number };
-export type FlightState = { index: number; arrived: boolean; settled: boolean; pinned: boolean };
 
 /**
  * Sharp imagery needs a free ArcGIS Location Platform key (NEXT_PUBLIC_ARCGIS_KEY).
@@ -40,17 +39,17 @@ const STYLE: StyleSpecification = {
   sky: { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] },
 };
 
-const clamp = (v: number, min = 0, max = 1) => Math.min(Math.max(v, min), max);
 type Options = {
   mount: HTMLElement;
-  track: HTMLElement;
-  stops: () => FlightStop[];
-  onState: (state: FlightState) => void;
+  stops: FlightStop[];
+  index: number;
   onPick: (index: number) => void;
 };
 
-/** Scroll-driven dive from space down to each place. Returns a cleanup function. */
-export async function startFlight({ mount, track, stops, onState, onPick }: Options) {
+export type Flight = { show: (stops: FlightStop[], index: number) => void; destroy: () => void };
+
+/** Dive from space down to each place, one flight per button press. */
+export async function startFlight({ mount, stops, index: first, onPick }: Options): Promise<Flight> {
   const maplibre = (await import("maplibre-gl")).default;
   const holder = document.createElement("div");
   holder.style.cssText = "width:100%;height:100%";
@@ -61,9 +60,9 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
     map = new maplibre.Map({
       container: holder,
       style: STYLE,
-      center: [stops()[0].lng, stops()[0].lat],
+      center: [stops[first].lng, stops[first].lat],
       zoom: 2,
-      interactive: false, // the page scroll drives the camera
+      interactive: false, // only the buttons and pins move the camera
       attributionControl: false, // credit is shown by the page
       pixelRatio: Math.min(window.devicePixelRatio, window.innerWidth >= 1024 ? 1.5 : 1.25), // far less to draw on sharp phone screens
       maxTileCacheSize: 400, // keep visited places ready for the way back
@@ -74,7 +73,6 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
     throw error;
   }
 
-  const stage = track.firstElementChild as HTMLElement;
   let markers: Marker[] = [];
   let drawn: FlightStop[] = [];
   const drawMarkers = (list: FlightStop[]) => {
@@ -92,12 +90,6 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
   };
 
   let shown = -1; // the stop the camera is on, or flying to
-  let flying = false;
-  let pinned = false;
-  let timer = 0;
-  let raf = 0;
-
-  const report = () => onState({ index: Math.max(shown, 0), arrived: true, settled: true, pinned });
 
   // Keep the place clear of the text: beside it on computers, above the pop-up on phones.
   const view = (index: number) => {
@@ -122,65 +114,42 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
     const distance = from.distanceTo(new maplibre.LngLat(drawn[index].lng, drawn[index].lat));
     const desktop = window.innerWidth >= 1024;
     shown = index;
-    flying = true;
-    report();
     map.stop();
     map.flyTo({
       ...view(index),
       minZoom: distance > 2_500_000 ? (desktop ? 2.1 : 1.1) : 5,
-      duration: 1400,
+      duration: 2600,
+      curve: 1.25,
+      // Gentle start and gentle landing.
+      easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
       essential: true,
     });
   };
-  map.on("moveend", () => {
-    if (!flying || map.isMoving()) return;
-    flying = false;
-    report();
-  });
 
-  const read = () => {
-    raf = 0;
-    const list = stops();
-    const rect = track.getBoundingClientRect();
-    const range = Math.max(rect.height - stage.offsetHeight, 1);
-    const index = Math.round(clamp(-rect.top / range) * (list.length - 1));
-    const nowPinned = rect.top < window.innerHeight * 0.35 && rect.bottom > window.innerHeight * 0.75;
-    if (list !== drawn) {
-      drawMarkers(list);
-      shown = -1;
-    }
-    if (nowPinned !== pinned) {
-      pinned = nowPinned;
-      if (shown >= 0) report();
-    }
-    window.clearTimeout(timer);
+  const show = (list: FlightStop[], index: number) => {
+    const fresh = list !== drawn;
+    if (fresh) drawMarkers(list);
     if (shown < 0) {
       shown = index;
       map.jumpTo(view(index));
-      report();
-    } else if (index !== shown) {
-      // Wait for a short pause, so a fast scroll makes one flight rather than several.
-      timer = window.setTimeout(() => flyTo(index), 40);
+    } else if (fresh || index !== shown) {
+      flyTo(index);
     }
-  };
-  const onScroll = () => {
-    if (!raf) raf = requestAnimationFrame(read);
   };
   const onResize = () => {
     map.resize();
     if (shown >= 0) map.jumpTo(view(shown));
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize);
-  read();
+  show(stops, first);
 
-  return () => {
-    cancelAnimationFrame(raf);
-    window.clearTimeout(timer);
-    window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("resize", onResize);
-    markers.forEach((m) => m.remove());
-    map.remove();
-    holder.remove();
+  return {
+    show,
+    destroy: () => {
+      window.removeEventListener("resize", onResize);
+      markers.forEach((m) => m.remove());
+      map.remove();
+      holder.remove();
+    },
   };
 }

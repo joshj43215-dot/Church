@@ -1360,3 +1360,32 @@ html[data-theme="light"]:not(.high-contrast) .bg-forest .text-muted,
 html[data-theme="light"]:not(.high-contrast) .bg-forest .text-ink,
 html[data-theme="light"]:not(.high-contrast) .warm-card .text-muted,
 html[data-theme="light"]:not(.high-contrast) .liquid-glass-dark .text-muted { color: #E4DDD2 !important; }
+
+/* History page: one screen, moved with buttons only. */
+html.history-locked,
+html.history-locked body {
+  height: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.history-in {
+  animation: history-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* display:none wins over the overlay's other classes */
+.history-in[hidden] {
+  display: none;
+}
+
+@keyframes history-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-in { animation: none; }
+}
+
+html.reduce-motion .history-in {
+  animation: none;
+}

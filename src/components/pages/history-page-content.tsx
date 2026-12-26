@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PageHero } from "@/components/pages/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { useSiteContent } from "@/content";
@@ -23,6 +23,26 @@ export function HistoryPageContent() {
   const data = content.pages.history;
   const [Globe, setGlobe] = useState<typeof GlobeComponent | null>(null);
 
+  const [story, setStory] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // This page does not scroll: the globe fills the screen and the buttons move it.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.classList.add("history-locked");
+    return () => document.documentElement.classList.remove("history-locked");
+  }, []);
+
+  useEffect(() => {
+    if (!story) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setStory(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [story]);
+
   useEffect(() => {
     let on = true;
     import("@/components/ui/church-history-globe")
@@ -39,34 +59,54 @@ export function HistoryPageContent() {
 
   return (
     <main id="main-content" className="flex-1">
-      <PageHero
-        eyebrow={data.eyebrow}
-        title={data.title}
-        description={data.description}
-        eyebrowPath="pages.history.eyebrow"
-        titlePath="pages.history.title"
-        descriptionPath="pages.history.description"
-      />
+      {!story && <h1 className="sr-only">{data.title}</h1>}
 
-      {Globe ? <Globe /> : <div className="min-h-[60vh] bg-[#f6f2ea]" />}
+      <div inert={story}>
+        {Globe ? <Globe onStory={() => setStory(true)} /> : <div className="h-[100dvh] bg-[#132033]" />}
+      </div>
 
-      <section className="bg-paper px-4 py-14 sm:px-6 md:px-10 md:py-20">
-        <div className="mx-auto max-w-4xl">
-          <Reveal>
-            <p className="eyebrow text-accent-dark">Our story</p>
-            <h2 className="mt-5 font-serif text-[clamp(2rem,5vw,3.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-ink">
-              From Kerala to Saltley
-            </h2>
-          </Reveal>
-          <div className="mt-8 space-y-5">
-            {STORY_PARAGRAPHS.map((paragraph, index) => (
-              <Reveal key={index} delay={Math.min(index * 40, 240)}>
-                <p className="text-[1rem] leading-8 text-muted sm:text-[1.05rem]">{paragraph}</p>
-              </Reveal>
-            ))}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Our story"
+        hidden={!story}
+        className="history-in fixed inset-0 z-[35] overflow-y-auto overscroll-contain bg-paper"
+      >
+        <PageHero
+          eyebrow={data.eyebrow}
+          title={data.title}
+          description={data.description}
+          eyebrowPath="pages.history.eyebrow"
+          titlePath="pages.history.title"
+          descriptionPath="pages.history.description"
+        />
+
+        <section className="bg-paper px-4 py-14 sm:px-6 md:px-10 md:py-20">
+          <div className="mx-auto max-w-4xl">
+            <Reveal>
+              <p className="eyebrow text-accent-dark">Our story</p>
+              <h2 className="mt-5 font-serif text-[clamp(2rem,5vw,3.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-ink">
+                From Kerala to Saltley
+              </h2>
+            </Reveal>
+            <div className="mt-8 space-y-5">
+              {STORY_PARAGRAPHS.map((paragraph, index) => (
+                <Reveal key={index} delay={Math.min(index * 40, 240)}>
+                  <p className="text-[1rem] leading-8 text-muted sm:text-[1.05rem]">{paragraph}</p>
+                </Reveal>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={() => setStory(false)}
+          className="fixed bottom-4 right-4 z-10 min-h-[44px] rounded-full border border-[#b89a5b] bg-[#efe3c8] px-5 text-sm font-semibold text-[#2a332f] shadow-lg"
+        >
+          Back to the globe
+        </button>
+      </div>
     </main>
   );
 }
