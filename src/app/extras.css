@@ -213,7 +213,7 @@ html[data-motion] .badge-in.x-soon svg { animation: x-swing 1.6s ease-in-out inf
 @keyframes x-flame { from { scale: 0.92 1; rotate: -3deg; } to { scale: 1.06 1.1; rotate: 3deg; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-motion] *, html[data-motion] *::before, html[data-motion] *::after, .x-strip > div, .x-bar, .x-candle span::before { animation: none !important; }
+  html[data-motion] *, html[data-motion] *::before, html[data-motion] *::after, .x-strip > div, .x-bar, .x-candle span::before { animation: none !important; transition: none !important; }
   .x-strip { overflow-x: auto; }
 }
 html.reduce-motion .x-strip > div { animation: none !important; }
@@ -228,3 +228,106 @@ html.reduce-motion .x-strip > div { animation: none !important; }
 }
 /* Feast badge text was too faint to read. */
 html[data-motion][data-theme="light"] .badge-in.bg-cream { background-color: #fff !important; color: #18202c !important; }
+
+/* Extra animation pass: more motion across the site */
+html[data-motion] main p,
+html[data-motion] main li,
+html[data-motion] main .eyebrow,
+html[data-motion] main .site-button,
+html[data-motion] main .site-button-secondary {
+  animation: x-fade-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes x-fade-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html[data-motion] main img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+@media (hover: hover) {
+  html[data-motion] main a:hover img,
+  html[data-motion] main figure:hover img,
+  html[data-motion] main .group:hover img {
+    transform: scale(1.04);
+    filter: saturate(1.03) contrast(1.02);
+  }
+}
+
+html[data-motion] main a,
+html[data-motion] main button {
+  transition: transform 220ms ease, box-shadow 280ms ease, background-color 280ms ease, color 220ms ease, opacity 220ms ease;
+}
+@media (hover: hover) {
+  html[data-motion] main a:hover,
+  html[data-motion] main button:hover {
+    transform: translateY(-1px);
+  }
+  html[data-motion] main .site-button:hover,
+  html[data-motion] main .site-button-secondary:hover {
+    transform: translateY(-3px) scale(1.01);
+  }
+}
+
+html[data-motion] main section {
+  position: relative;
+}
+html[data-motion] main section::selection,
+html[data-motion] main section *::selection {
+  background: color-mix(in srgb, var(--gold) 28%, white);
+}
+
+@supports (animation-timeline: view()) {
+  html[data-motion] main img,
+  html[data-motion] main .rounded-\[1\.5rem\],
+  html[data-motion] main .rounded-\[2rem\],
+  html[data-motion] main .liquid-glass-surface {
+    animation: x-soft-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+@keyframes x-soft-in {
+  from { opacity: 0.72; transform: translateY(24px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+html[data-motion] footer {
+  animation: x-fade-rise 0.9s ease both;
+}
+
+html[data-motion] nav a {
+  position: relative;
+}
+
+html[data-motion] .gold-shimmer {
+  animation: x-shimmer 2.8s linear infinite;
+  background-size: 200% 100%;
+}
+@keyframes x-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+html[data-motion] [data-x="story"] p,
+html[data-motion] main ul > li,
+html[data-motion] main ol > li {
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+html[data-motion] main ul > li:hover,
+html[data-motion] main ol > li:hover {
+  transform: translateX(2px);
+}
+
+html[data-motion] .glass-lift,
+html[data-motion] .personality-card,
+html[data-motion] .warm-card {
+  transition: transform 350ms ease, box-shadow 350ms ease, background-image 350ms ease;
+}
+
+html[data-motion] .site-button-row > * {
+  animation: x-fade-rise 0.8s cubic-bezier(0.22,1,0.36,1) both;
+}
+html[data-motion] .site-button-row > :nth-child(2) { animation-delay: 0.08s; }
+html[data-motion] .site-button-row > :nth-child(3) { animation-delay: 0.16s; }

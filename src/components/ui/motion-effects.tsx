@@ -7,17 +7,28 @@ import { usePathname } from "next/navigation";
 const EXCLUDED = ["/history", "/admin", "/emulator"];
 
 const TARGETS = [
+  "main h1",
   "main h2",
   "main h3",
+  "main h4",
   "main .eyebrow",
   "main section p",
+  "main section a",
+  "main article",
+  "main blockquote",
   "main .grid > *",
   "main ul > li",
+  "main ol > li",
   "main img",
   "main iframe",
   "main form",
+  "main button",
   "main .site-button-row",
+  "main [class*='card']",
+  "main [class*='rounded-[2rem]']",
   "footer .grid > *",
+  "footer a",
+  "footer p",
 ].join(",");
 
 /** Never animate these, or anything inside them. */
