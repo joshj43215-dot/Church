@@ -3,6 +3,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { CREDIT, startFlight, type FlightStop } from "@/components/ui/history-flight";
 import {
   christianityHistory,
   traditionColors,
@@ -49,17 +51,17 @@ function facing(n: HistoryNode) {
 }
 
 /** Where to look on Google Maps for each stop. Searching by name lets Google place the pin. */
-const PLACES: Record<string, { name: string; query: string; zoom: number }> = {
-  jerusalem: { name: "The Cenacle (Upper Room)", query: "Cenacle, Mount Zion, Jerusalem", zoom: 18 },
-  antioch: { name: "Cave Church of St Peter", query: "St. Peter's Church, Antakya, Turkey", zoom: 18 },
-  alexandria: { name: "St Mark's Coptic Orthodox Cathedral", query: "Saint Mark's Coptic Orthodox Cathedral, Alexandria, Egypt", zoom: 18 },
-  rome: { name: "St Peter's Basilica", query: "St. Peter's Basilica, Vatican City", zoom: 17 },
-  kerala: { name: "Mar Thoma Shrine, Kodungallur", query: "Mar Thoma Pontifical Shrine, Azhikode, Kodungallur, Kerala", zoom: 18 },
-  armenia: { name: "Etchmiadzin Cathedral", query: "Etchmiadzin Cathedral, Vagharshapat, Armenia", zoom: 18 },
-  constantinople: { name: "Hagia Sophia", query: "Hagia Sophia, Istanbul", zoom: 17 },
-  mesopotamia: { name: "Ancient Ctesiphon, near Baghdad", query: "Taq Kasra, Ctesiphon, Iraq", zoom: 17 },
-  brest: { name: "Old Brest (now the fortress)", query: "Brest Fortress, Brest, Belarus", zoom: 16 },
-  birmingham: { name: "Our church, Saltley", query: "Our Lady of the Rosary and St Therese of Lisieux Church, 141 Parkfield Road, Birmingham B8 3BB", zoom: 18 },
+const PLACES: Record<string, { name: string; query: string; zoom: number; lat: number; lng: number }> = {
+  jerusalem: { name: "The Cenacle (Upper Room)", query: "Cenacle, Mount Zion, Jerusalem", zoom: 18, lat: 31.7718, lng: 35.229 },
+  antioch: { name: "Cave Church of St Peter", query: "St. Peter's Church, Antakya, Turkey", zoom: 18, lat: 36.2092, lng: 36.1786 },
+  alexandria: { name: "St Mark's Coptic Orthodox Cathedral", query: "Saint Mark's Coptic Orthodox Cathedral, Alexandria, Egypt", zoom: 18, lat: 31.1975, lng: 29.903 },
+  rome: { name: "St Peter's Basilica", query: "St. Peter's Basilica, Vatican City", zoom: 17, lat: 41.9022, lng: 12.4539 },
+  kerala: { name: "Mar Thoma Shrine, Kodungallur", query: "Mar Thoma Pontifical Shrine, Azhikode, Kodungallur, Kerala", zoom: 18, lat: 10.2378, lng: 76.1931 },
+  armenia: { name: "Etchmiadzin Cathedral", query: "Etchmiadzin Cathedral, Vagharshapat, Armenia", zoom: 18, lat: 40.162, lng: 44.2911 },
+  constantinople: { name: "Hagia Sophia", query: "Hagia Sophia, Istanbul", zoom: 17, lat: 41.0086, lng: 28.9802 },
+  mesopotamia: { name: "Ancient Ctesiphon, near Baghdad", query: "Taq Kasra, Ctesiphon, Iraq", zoom: 17, lat: 33.0936, lng: 44.5808 },
+  brest: { name: "Old Brest (now the fortress)", query: "Brest Fortress, Brest, Belarus", zoom: 16, lat: 52.0825, lng: 23.6582 },
+  birmingham: { name: "Our church, Saltley", query: "Our Lady of the Rosary and St Therese of Lisieux Church, 141 Parkfield Road, Birmingham B8 3BB", zoom: 18, lat: 52.4845, lng: -1.8495 },
 };
 
 function PlaceMap({ id }: { id: string }) {
@@ -157,6 +159,23 @@ export function ChurchHistoryGlobe() {
   const [dismissed, setDismissed] = useState(false);
   const [settled, setSettled] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+  // null until known. true = reduced motion: still globe with a pop-up map. false = continuous zoom.
+  const [calm, setCalm] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const root = document.documentElement;
+    const check = () => setCalm(query.matches || root.classList.contains("reduce-motion"));
+    check();
+    query.addEventListener("change", check);
+    // The site's own accessibility button toggles a class on <html>.
+    const watcher = new MutationObserver(check);
+    watcher.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => {
+      query.removeEventListener("change", check);
+      watcher.disconnect();
+    };
+  }, []);
 
   const nodes = useMemo(
     () => (showExtra ? EXTENDED_PATH : MAIN_PATH).map((id) => christianityHistory.find((n) => n.id === id)!),
@@ -192,7 +211,44 @@ export function ChurchHistoryGlobe() {
   useEffect(() => {
     const mount = mountRef.current;
     const track = trackRef.current;
-    if (!mount || !track) return;
+    if (calm !== false || !mount || !track) return;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    let list = nodesRef.current;
+    let stops: FlightStop[] = [];
+    startFlight({
+      mount,
+      track,
+      stops: () => {
+        if (list !== nodesRef.current || !stops.length) {
+          list = nodesRef.current;
+          stops = list.map((n) => ({ id: n.id, name: PLACES[n.id].name, lat: PLACES[n.id].lat, lng: PLACES[n.id].lng }));
+        }
+        return stops;
+      },
+      onPick: goTo,
+      onState: (state) => {
+        setActiveIndex(state.index);
+        setArrived(state.arrived);
+        setSettled(state.settled);
+        setPinned(state.pinned);
+      },
+    })
+      .then((cleanup) => {
+        if (cancelled) cleanup();
+        else stop = cleanup;
+      })
+      .catch(() => setCalm(true)); // no WebGL: use the still globe
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [calm, goTo]);
+
+  useEffect(() => {
+    const mount = mountRef.current;
+    const track = trackRef.current;
+    if (calm !== true || !mount || !track) return;
     const stage = track.firstElementChild as HTMLElement;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -472,7 +528,7 @@ export function ChurchHistoryGlobe() {
       renderer.dispose();
       canvas.remove();
     };
-  }, [goTo]);
+  }, [calm, goTo]);
 
   useEffect(() => {
     if (!settled || !pinned) return;
@@ -508,20 +564,42 @@ export function ChurchHistoryGlobe() {
     <section className="bg-paper text-[#1f2a2a]">
       <div ref={trackRef} className="relative" style={{ height: `calc(${(nodes.length - 1) * STEP_SVH}svh + 100svh)` }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
+          {calm && (
           <div ref={titleRef} aria-hidden className="pointer-events-none absolute inset-x-0 top-[24%] text-center lg:top-[34%]">
             <span className="font-serif text-[17vw] uppercase leading-none text-[#b89a5b]/20 lg:text-[11vw]">
               {active.title.split(/[,/]/)[0]}
             </span>
           </div>
+          )}
 
-          <div ref={mountRef} className="absolute inset-0" />
+          <div ref={mountRef} className={`absolute inset-0 ${calm === false ? "bg-[#132033]" : ""}`} />
+
+          {calm === false && (
+            <>
+              <p className="pointer-events-none absolute right-3 top-28 z-10 max-w-[45%] rounded-lg bg-black/55 px-2 py-1 text-right text-[9px] leading-tight text-white sm:right-8">
+                {CREDIT}
+              </p>
+              {settled && PLACES[active.id] && (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACES[active.id].query)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`absolute left-3 top-40 z-10 inline-flex min-h-[44px] items-center rounded-full bg-[#efe3c8] px-4 text-sm font-semibold text-[#2a332f] shadow-lg lg:bottom-24 lg:top-auto ${
+                    textOnRight ? "lg:left-[6%]" : "lg:left-auto lg:right-[6%]"
+                  }`}
+                >
+                  Open in Google Maps ↗
+                </a>
+              )}
+            </>
+          )}
 
           <div className="pointer-events-none absolute left-3 top-28 rounded-full border border-[#ddd4c2] bg-[#fbf8f2]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#5f6864] sm:left-8 sm:text-[10px]">
             Scroll to travel · {activeIndex + 1}/{nodes.length}
           </div>
 
           {/* Satellite view: beside the text on computers, above the pop-up on phones */}
-          {mapReady && (
+          {calm && mapReady && (
             <div
               key={active.id}
               className={`absolute inset-x-3 top-40 z-[15] mx-auto max-w-lg lg:inset-x-auto lg:top-[18%] lg:h-[62svh] lg:w-[46%] lg:max-w-none ${
