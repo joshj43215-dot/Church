@@ -29,7 +29,7 @@ function colorFor(tradition: HistoryNode["tradition"]) {
 }
 
 const EXTENDED_PATH = ["jerusalem", "antioch", "alexandria", "rome", "kerala", ...EXTRA_PATH, "birmingham"];
-const STEP_SVH = 220; // scroll distance between two places
+const STEP_SVH = 140; // scroll distance between two places
 const DESKTOP = 1024;
 const DEG = Math.PI / 180;
 const X_AXIS = new THREE.Vector3(1, 0, 0);
@@ -109,10 +109,10 @@ function PlaceMap({ id }: { id: string }) {
 function PlaceDetails({ node, show }: { node: HistoryNode; show: boolean }) {
   // Each line follows the one before it on the way in; all leave together.
   const line = (step: number) => ({
-    className: `transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+    className: `transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
       show ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
     }`,
-    style: { transitionDelay: show ? `${step * 90}ms` : "0ms" },
+    style: { transitionDelay: show ? `${step * 35}ms` : "0ms" },
   });
   return (
     <>
@@ -447,7 +447,7 @@ export function ChurchHistoryGlobe() {
       previous = t;
 
       const list = nodesRef.current;
-      current = current < 0 || reduceMotion ? target : current + (target - current) * (1 - Math.exp(-delta * 4.5));
+      current = current < 0 || reduceMotion ? target : current + (target - current) * (1 - Math.exp(-delta * 10));
       current = clamp(current, 0, list.length - 1);
       const from = Math.min(Math.floor(current), list.length - 2);
       const travel = travelFor(current - from);
@@ -532,7 +532,7 @@ export function ChurchHistoryGlobe() {
 
   useEffect(() => {
     if (!settled || !pinned) return;
-    const timer = window.setTimeout(() => setMapReady(true), 900);
+    const timer = window.setTimeout(() => setMapReady(true), 250);
     return () => {
       window.clearTimeout(timer);
       setMapReady(false);
@@ -616,7 +616,7 @@ export function ChurchHistoryGlobe() {
           >
             <div
               aria-live="polite"
-              className={`max-h-[64svh] overflow-y-auto rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.08)] backdrop-blur-md transition duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`max-h-[64svh] overflow-y-auto rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 p-6 shadow-[0_12px_40px_rgba(31,42,42,0.08)] backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 arrived ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-12 opacity-0"
               }`}
             >
@@ -629,7 +629,7 @@ export function ChurchHistoryGlobe() {
             role="dialog"
             aria-label={active.title}
             inert={!popupOpen}
-            className={`absolute inset-x-3 bottom-[5.5rem] z-20 mx-auto max-w-lg rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 shadow-[0_16px_50px_rgba(31,42,42,0.22)] backdrop-blur-md transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+            className={`absolute inset-x-3 bottom-[5.5rem] z-20 mx-auto max-w-lg rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 shadow-[0_16px_50px_rgba(31,42,42,0.22)] backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
               popupOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"
             }`}
           >

@@ -35,7 +35,7 @@ const STYLE: StyleSpecification = {
   layers: [
     { id: "space", type: "background", paint: { "background-color": "#132033" } },
     { id: "base", type: "raster", source: "base" },
-    { id: "sat", type: "raster", source: "sat", paint: { "raster-fade-duration": 300 } },
+    { id: "sat", type: "raster", source: "sat", paint: { "raster-fade-duration": 100 } },
   ],
   sky: { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] },
 };
@@ -65,7 +65,7 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
       zoom: 2,
       interactive: false, // the page scroll drives the camera
       attributionControl: false, // credit is shown by the page
-      pixelRatio: Math.min(window.devicePixelRatio, 1.5), // far less to draw on sharp phone screens
+      pixelRatio: Math.min(window.devicePixelRatio, window.innerWidth >= 1024 ? 1.5 : 1.25), // far less to draw on sharp phone screens
       maxTileCacheSize: 400, // keep visited places ready for the way back
       fadeDuration: 0,
     });
@@ -97,7 +97,7 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
   let timer = 0;
   let raf = 0;
 
-  const report = () => onState({ index: Math.max(shown, 0), arrived: !flying, settled: !flying, pinned });
+  const report = () => onState({ index: Math.max(shown, 0), arrived: true, settled: true, pinned });
 
   // Keep the place clear of the text: beside it on computers, above the pop-up on phones.
   const view = (index: number) => {
@@ -128,7 +128,7 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
     map.flyTo({
       ...view(index),
       minZoom: distance > 2_500_000 ? (desktop ? 2.1 : 1.1) : 5,
-      duration: 3200,
+      duration: 1400,
       essential: true,
     });
   };
@@ -160,7 +160,7 @@ export async function startFlight({ mount, track, stops, onState, onPick }: Opti
       report();
     } else if (index !== shown) {
       // Wait for a short pause, so a fast scroll makes one flight rather than several.
-      timer = window.setTimeout(() => flyTo(index), 160);
+      timer = window.setTimeout(() => flyTo(index), 40);
     }
   };
   const onScroll = () => {
