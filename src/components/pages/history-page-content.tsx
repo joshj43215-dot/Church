@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PageHero } from "@/components/pages/page-hero";
 import { Reveal } from "@/components/ui/reveal";
@@ -25,6 +26,7 @@ export function HistoryPageContent() {
 
   const [story, setStory] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [agreed, setAgreed] = useState(false);
 
   // This page does not scroll: the globe fills the screen and the buttons move it.
   useEffect(() => {
@@ -62,8 +64,44 @@ export function HistoryPageContent() {
       {!story && <h1 className="sr-only">{data.title}</h1>}
 
       <div inert={story}>
-        {Globe ? <Globe onStory={() => setStory(true)} /> : <div className="h-[100dvh] bg-[#132033]" />}
+        {agreed && Globe ? <Globe onStory={() => setStory(true)} /> : <div className="h-[100dvh] bg-[#132033]" />}
       </div>
+
+      {/* Shown first: the globe only starts loading after Continue. */}
+      {!agreed && (
+        <div className="history-in fixed inset-0 z-[35] flex flex-col items-center overflow-y-auto overscroll-contain bg-[#132033]/95 px-4 pb-20 pt-[5.5rem]">
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="history-warning-title"
+            aria-describedby="history-warning-text history-buttons-text history-motion-text"
+            className="my-auto w-full max-w-sm shrink-0 rounded-3xl bg-[#fbf8f2] p-5 text-center shadow-2xl"
+          >
+            <p aria-hidden="true" className="text-2xl">⚠️</p>
+            <h2 id="history-warning-title" className="font-serif text-xl text-[#1f2a2a]">Before you continue</h2>
+            <p id="history-warning-text" className="mt-2 text-sm leading-6 text-[#4f5855]">
+              This page uses a 3D globe and detailed maps. It is very demanding and might make your device lag or slow down.
+            </p>
+            <p id="history-buttons-text" className="mt-2 rounded-2xl border border-[#d8d0bf] bg-white/70 px-3 py-2 text-sm font-semibold leading-6 text-[#2a332f]">
+              This page does not scroll. Use the Next and Previous buttons to move.
+            </p>
+            <p id="history-motion-text" className="mt-2 text-sm leading-6 text-[#4f5855]">
+              Still want to view it? Tap the accessibility button in the bottom-left corner and turn on <strong>Reduce motion</strong>, then press Continue.
+            </p>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setAgreed(true)}
+              className="mt-3 min-h-[44px] w-full rounded-full border border-[#b89a5b] bg-[#efe3c8] px-5 text-sm font-semibold text-[#2a332f]"
+            >
+              Continue
+            </button>
+            <Link href="/" className="inline-flex min-h-[44px] items-center px-4 text-sm font-medium text-[#6b726d] underline">
+              Go back home
+            </Link>
+          </div>
+        </div>
+      )}
 
       <div
         role="dialog"
