@@ -118,7 +118,7 @@ export async function startFlight({ mount, stops, index: first, onPick }: Option
     map.flyTo({
       ...view(index),
       minZoom: distance > 2_500_000 ? (desktop ? 2.1 : 1.1) : 5,
-      duration: 2600,
+      duration: 4500,
       curve: 1.25,
       // Gentle start and gentle landing.
       easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
