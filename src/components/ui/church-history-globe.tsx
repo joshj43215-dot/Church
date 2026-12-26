@@ -48,6 +48,62 @@ function facing(n: HistoryNode) {
   return tilt.multiply(turn);
 }
 
+/** Where to look on Google Maps for each stop. Searching by name lets Google place the pin. */
+const PLACES: Record<string, { name: string; query: string; zoom: number }> = {
+  jerusalem: { name: "The Cenacle (Upper Room)", query: "Cenacle, Mount Zion, Jerusalem", zoom: 18 },
+  antioch: { name: "Cave Church of St Peter", query: "St. Peter's Church, Antakya, Turkey", zoom: 18 },
+  alexandria: { name: "St Mark's Coptic Orthodox Cathedral", query: "Saint Mark's Coptic Orthodox Cathedral, Alexandria, Egypt", zoom: 18 },
+  rome: { name: "St Peter's Basilica", query: "St. Peter's Basilica, Vatican City", zoom: 17 },
+  kerala: { name: "Mar Thoma Shrine, Kodungallur", query: "Mar Thoma Pontifical Shrine, Azhikode, Kodungallur, Kerala", zoom: 18 },
+  armenia: { name: "Etchmiadzin Cathedral", query: "Etchmiadzin Cathedral, Vagharshapat, Armenia", zoom: 18 },
+  constantinople: { name: "Hagia Sophia", query: "Hagia Sophia, Istanbul", zoom: 17 },
+  mesopotamia: { name: "Ancient Ctesiphon, near Baghdad", query: "Taq Kasra, Ctesiphon, Iraq", zoom: 17 },
+  brest: { name: "Old Brest (now the fortress)", query: "Brest Fortress, Brest, Belarus", zoom: 16 },
+  birmingham: { name: "Our church, Saltley", query: "Our Lady of the Rosary and St Therese of Lisieux Church, 141 Parkfield Road, Birmingham B8 3BB", zoom: 18 },
+};
+
+function PlaceMap({ id }: { id: string }) {
+  const [explore, setExplore] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const place = PLACES[id];
+  if (!place) return null;
+  const query = encodeURIComponent(place.query);
+  return (
+    <div className="relative h-full w-full overflow-hidden rounded-[24px] border-2 border-[#b89a5b] bg-[#18202c] shadow-[0_16px_50px_rgba(31,42,42,0.3)]">
+      <p className="absolute inset-0 grid place-items-center text-sm text-white/70">Loading map…</p>
+      <iframe
+        title={`Satellite map of ${place.name}`}
+        src={`https://maps.google.com/maps?q=${query}&t=k&z=${place.zoom}&output=embed`}
+        onLoad={() => setLoaded(true)}
+        tabIndex={explore ? 0 : -1}
+        referrerPolicy="no-referrer-when-downgrade"
+        className={`relative h-full w-full transition duration-1000 ${loaded ? "scale-100 opacity-100" : "scale-125 opacity-0"} ${explore ? "" : "pointer-events-none"}`}
+      />
+      <p className="pointer-events-none absolute left-3 top-3 max-w-[85%] rounded-full bg-[#fbf8f2] px-3 py-1.5 text-xs font-semibold text-[#1f2a2a]">
+        {place.name}
+      </p>
+      <div className="absolute inset-x-2 top-12 flex flex-wrap justify-center gap-2 lg:bottom-7 lg:top-auto">
+        <button
+          type="button"
+          aria-pressed={explore}
+          onClick={() => setExplore((v) => !v)}
+          className="min-h-[44px] rounded-full bg-[#fbf8f2] px-3 text-xs font-medium lg:px-4 lg:text-sm text-[#1f2a2a] shadow"
+        >
+          {explore ? "Done" : "Explore"}
+        </button>
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${query}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full bg-[#efe3c8] px-3 text-xs font-semibold lg:px-4 lg:text-sm text-[#2a332f] shadow"
+        >
+          Open in Google Maps ↗
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function PlaceDetails({ node, show }: { node: HistoryNode; show: boolean }) {
   // Each line follows the one before it on the way in; all leave together.
   const line = (step: number) => ({
@@ -99,6 +155,8 @@ export function ChurchHistoryGlobe() {
   const [arrived, setArrived] = useState(true);
   const [pinned, setPinned] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
 
   const nodes = useMemo(
     () => (showExtra ? EXTENDED_PATH : MAIN_PATH).map((id) => christianityHistory.find((n) => n.id === id)!),
@@ -323,6 +381,7 @@ export function ChurchHistoryGlobe() {
     const highlight = new THREE.Color("#fff2cf");
     const clock = new THREE.Clock();
     let previous = 0;
+    let zoom = 0;
     let raf = 0;
 
     const animate = () => {
@@ -358,7 +417,10 @@ export function ChurchHistoryGlobe() {
       const float = reduceMotion ? 0 : Math.sin(t * 0.9) * 6;
       const centreY = height * (desktop ? 0.5 : 0.31) - swing * height * 0.04 + float;
       const halfFov = Math.tan((camera.fov * DEG) / 2);
-      camera.position.z = Math.hypot(1, height / (2 * halfFov * radius * (1 - swing * 0.08)));
+      const still = Math.abs(current - nearest) < 0.06 && Math.abs(target - nearest) < 0.06;
+      zoom = reduceMotion ? Number(still) : zoom + (Number(still) - zoom) * (1 - Math.exp(-delta * (still ? 2.2 : 7)));
+      setSettled(still);
+      camera.position.z = Math.hypot(1, height / (2 * halfFov * radius * (1 - swing * 0.08) * (1 + zoom * 1.4)));
       camera.setViewOffset(width, height, width / 2 - centreX, height / 2 - centreY, width, height);
 
       // Giant place name scrolling up behind the globe.
@@ -412,6 +474,15 @@ export function ChurchHistoryGlobe() {
     };
   }, [goTo]);
 
+  useEffect(() => {
+    if (!settled || !pinned) return;
+    const timer = window.setTimeout(() => setMapReady(true), 900);
+    return () => {
+      window.clearTimeout(timer);
+      setMapReady(false);
+    };
+  }, [settled, pinned, active.id]);
+
   const textOnRight = sideFor(activeIndex) === -1;
   const popupOpen = pinned && arrived && !dismissed;
   const choices = (
@@ -448,6 +519,18 @@ export function ChurchHistoryGlobe() {
           <div className="pointer-events-none absolute left-3 top-28 rounded-full border border-[#ddd4c2] bg-[#fbf8f2]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#5f6864] sm:left-8 sm:text-[10px]">
             Scroll to travel · {activeIndex + 1}/{nodes.length}
           </div>
+
+          {/* Satellite view: beside the text on computers, above the pop-up on phones */}
+          {mapReady && (
+            <div
+              key={active.id}
+              className={`absolute inset-x-3 top-40 z-[15] mx-auto max-w-lg lg:inset-x-auto lg:top-[18%] lg:h-[62svh] lg:w-[46%] lg:max-w-none ${
+                popupOpen ? "h-[calc(62svh-16rem)] min-h-[12rem]" : "h-[46svh]"
+              } ${textOnRight ? "lg:left-[3%]" : "lg:right-[3%]"}`}
+            >
+              <PlaceMap id={active.id} />
+            </div>
+          )}
 
           {/* Computer: text beside the globe */}
           <div
