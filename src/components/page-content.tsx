@@ -1,9 +1,11 @@
 "use client";
 
 import { Fragment } from "react";
+import dynamic from "next/dynamic";
 import { useSiteContent } from "@/content";
 import { SectionRenderer } from "@/components/section-renderer";
-import { HomeExtras } from "@/components/ui/home-extras";
+
+const HomeExtras = dynamic(() => import("@/components/ui/home-extras").then((m) => m.HomeExtras), { ssr: false });
 
 export function PageContent() {
   const { content } = useSiteContent();
