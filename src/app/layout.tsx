@@ -12,6 +12,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./motion.css";
+import "./extras.css";
 
 const ebGaramond = EB_Garamond({
   variable: "--font-eb-garamond",

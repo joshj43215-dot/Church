@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { useSiteContent } from "@/content";
 import { SectionRenderer } from "@/components/section-renderer";
+import { HomeExtras } from "@/components/ui/home-extras";
 
 export function PageContent() {
   const { content } = useSiteContent();
@@ -20,6 +21,7 @@ export function PageContent() {
             />
           </Fragment>
         ))}
+      <HomeExtras />
     </main>
   );
 }

@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-26T01:20:35.725Z",
+  "downloadedPdfs": [],
+  "downloadedImages": [
+    "IMG_9183.JPG",
+    "20260628_124212.jpg",
+    "20260628_123824.jpg",
+    "IMG_BAFDCA0B9F78-1.jpeg",
+    "PHOTO-2026-06-21-14-27-18.jpg",
+    "5fd16033-3c84-4e42-a18d-8902c7ae352a.JPG",
+    "IMG_2270.jpg",
+    "7b64889a-daff-4e47-a71e-30453e6531f91.JPG",
+    "PHOTO-2026-05-30-20-31-27.jpg",
+    "IMG_1876.jpg",
+    "75904212-1bee-4804-a00c-5f92ebfc8bdc.JPG",
+    "57b57afd-b44c-4c39-aac5-79175d59c6e1.JPG",
+    "PHOTO-2026-05-18-13-38-51.jpg"
+  ],
+  "changedPages": [],
+  "warnings": [],
+  "notes": [
+    "Gallery images downloaded to public/images/synced/ (13 new). Added 0 new gallery item(s) (capped).",
+    "no new newsletter/issues to import; text not rewritten"
+  ],
+  "newslettersFound": 103,
+  "addedIssues": 0,
+  "addedImages": 0,
+  "supabaseStatus": null,
+  "rebuilt": false,
+  "downloadedGalleryImages": 13
+}

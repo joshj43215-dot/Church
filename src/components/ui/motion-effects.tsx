@@ -25,6 +25,7 @@ const SKIP = [
   ".hero-content-wrap",
   "#home",
   ".marquee",
+  ".x-strip",
   "[data-parallax]",
   "[role='dialog']",
   ".editor-section",
@@ -61,9 +62,9 @@ export function MotionEffects() {
       // `translate` and `scale` leave each element's own `transform` alone.
       el.animate(
         zoom
-          ? [{ opacity: 0, scale: "1.1" }, { opacity: 1, scale: "1" }]
-          : [{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }],
-        { duration: zoom ? 1100 : 750, delay, easing: EASE, fill: "backwards" },
+          ? [{ clipPath: "inset(0 100% 0 0)", filter: "blur(14px)", scale: "1.25" }, { clipPath: "inset(0 0 0 0)", filter: "blur(0px)", scale: "1" }]
+          : [{ opacity: 0, translate: "0 60px", scale: "0.95" }, { opacity: 1, translate: "0 0", scale: "1" }],
+        { duration: zoom ? 1500 : 1000, delay, easing: EASE, fill: "backwards" },
       );
     };
 
@@ -73,7 +74,7 @@ export function MotionEffects() {
           .filter((entry) => entry.isIntersecting)
           .forEach((entry, index) => {
             observer.unobserve(entry.target);
-            play(entry.target as HTMLElement, Math.min(index, 6) * 80);
+            play(entry.target as HTMLElement, Math.min(index, 6) * 130);
           });
       },
       { rootMargin: "0px 0px -6% 0px" },
@@ -86,8 +87,6 @@ export function MotionEffects() {
         if (el.closest(SKIP) || el.parentElement?.closest("[data-m]")) return;
         const position = getComputedStyle(el).position;
         if (position === "fixed" || position === "sticky" || (position === "absolute" && el.tagName !== "IMG")) return;
-        // Content already on screen stays put, so nothing flashes.
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.94) return;
         el.setAttribute("data-m", "wait");
         waiting.add(el);
         observer.observe(el);
