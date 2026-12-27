@@ -402,3 +402,35 @@ html[data-motion] .site-button-row > :nth-child(3) { animation-delay: 0.16s; }
 
 html.reduce-motion .x-bar, html.reduce-motion .x-lens { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .x-lens { transition: none !important; } }
+
+/* Language switcher: the same glass as the phone dock. */
+.x-switch {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.62) 45%, rgba(255, 255, 255, 0.74));
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  backdrop-filter: blur(14px) saturate(190%);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px rgba(255, 255, 255, 0.55),
+    inset 0 0 14px rgba(255, 255, 255, 0.3), 0 6px 18px rgba(15, 20, 30, 0.2), 0 0 0 1px rgba(15, 20, 30, 0.07);
+}
+.x-switch button { color: #1f2a2a; }
+.x-switch button[aria-pressed="true"] { color: #8a6a22; }
+.x-switch-lens {
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 2px rgba(255, 255, 255, 0.7), 0 2px 10px rgba(15, 20, 30, 0.16);
+}
+.x-switch.is-dragging .x-switch-lens {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 2px 2px #fff, inset 0 -2px 3px rgba(255, 255, 255, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.5),
+    0 8px 22px rgba(15, 20, 30, 0.28);
+}
+html.dark .x-switch {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(160deg, rgba(70, 80, 98, 0.7), rgba(22, 28, 40, 0.6) 45%, rgba(50, 58, 74, 0.66));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 2px rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+html.dark .x-switch button { color: #f7f4ee; }
+html.dark .x-switch button[aria-pressed="true"] { color: #e6c983; }
+html.dark .x-switch-lens { background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3); }
+html.dark .x-switch.is-dragging .x-switch-lens { background: rgba(255, 255, 255, 0.05); }
+html.reduce-transparency .x-switch, html.high-contrast .x-switch { background: #fbf8f2; backdrop-filter: none !important; -webkit-backdrop-filter: none; }
+html.dark.reduce-transparency .x-switch, html.dark.high-contrast .x-switch { background: #18202c; }

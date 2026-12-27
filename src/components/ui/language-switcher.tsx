@@ -12,7 +12,6 @@ import {
 const languages: Language[] = ["en", "ml"];
 
 export function LanguageSwitcher({
-  tone = "dark",
   full = false,
   tabIndex,
 }: {
@@ -26,7 +25,6 @@ export function LanguageSwitcher({
   const [pillX, setPillX] = useState(0);
   const movedRef = useRef(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const dark = tone === "dark";
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [stretch, setStretch] = useState(0);
   const lastX = useRef(0);
@@ -73,11 +71,7 @@ export function LanguageSwitcher({
       ref={containerRef}
       role="group"
       aria-label="Language"
-      className={`relative inline-flex h-[44px] lg:h-[48px] xl:h-[52px] 2xl:h-[56px] shrink-0 touch-none select-none items-center rounded-full p-[3px] backdrop-blur-[14px] backdrop-saturate-[190%] transition-colors duration-300 ${
-        dark
-          ? "border border-white/45 bg-gradient-to-br from-white/25 via-white/5 to-white/20 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.7),inset_0_-1.5px_2px_rgba(255,255,255,0.3),0_6px_18px_rgba(0,0,0,0.2)]"
-          : "border border-[#18202C]/15 bg-gradient-to-br from-white/80 via-white/45 to-white/70 shadow-[inset_0_1.5px_1px_#fff,inset_0_0_10px_rgba(255,255,255,0.6),0_6px_18px_rgba(15,20,30,0.16)]"
-      }`}
+      className={`x-switch relative inline-flex h-[44px] lg:h-[48px] xl:h-[52px] 2xl:h-[56px] shrink-0 touch-none select-none items-center rounded-full p-[3px] ${held ? "is-dragging" : ""}`}
       style={{ width: segW * 2 + 6, ...(glass && { backdropFilter: `url(#track-${id}) blur(3px) saturate(180%)` }) }}
       onPointerDown={(e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -121,13 +115,7 @@ export function LanguageSwitcher({
       )}
       <span
         aria-hidden
-        className={`pointer-events-none absolute left-[3px] top-[3px] bottom-[3px] ${held ? "z-40" : "z-20"} overflow-hidden rounded-full ${drag ? "transition-none" : "transition-[transform,background-color] duration-[420ms] [transition-timing-function:cubic-bezier(0.34,1.45,0.64,1)] motion-reduce:transition-none"} ${
-          held
-            ? "border border-white/80 bg-white/10 shadow-[inset_0_2px_2px_#fff,inset_0_-2px_3px_rgba(255,255,255,0.8),0_8px_18px_rgba(15,20,30,0.3)]"
-            : dark
-              ? "border border-white/40 bg-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_3px_10px_rgba(0,0,0,0.2)]"
-              : "border border-white bg-white/75 shadow-[inset_0_1px_1px_#fff,0_2px_10px_rgba(15,20,30,0.16)]"
-        }`}
+        className={`x-switch-lens pointer-events-none absolute left-[3px] top-[3px] bottom-[3px] rounded-full ${held ? "z-40" : "z-20"} ${drag ? "transition-none" : "transition-[transform,background-color] duration-[420ms] [transition-timing-function:cubic-bezier(0.34,1.45,0.64,1)] motion-reduce:transition-none"}`}
         style={{
           width: segW,
           transform: `translateX(${thumbX}px) scale(${held ? 1.08 + (stretch - 1) * 0.14 : 1}, ${held ? 1.1 - (stretch - 1) * 0.06 : 1})`,
@@ -145,11 +133,7 @@ export function LanguageSwitcher({
             onClick={(e) => { if (movedRef.current) { e.preventDefault(); e.stopPropagation(); movedRef.current=false; return; } apply(option); }}
             aria-pressed={active}
             aria-label={`Switch language to ${languageLabels[option]}`}
-            className={`relative z-30 grid h-[38px] lg:h-[42px] xl:h-[46px] 2xl:h-[50px] place-items-center cursor-pointer select-none whitespace-nowrap rounded-full px-2 text-center text-[0.76rem] font-semibold lg:text-[0.9rem] xl:text-[0.95rem] tracking-[0.01em] transition-all duration-200 active:scale-[0.96] ${
-              active
-                ? dark ? "text-white" : "text-ink"
-                : dark ? "text-white/75 hover:text-white" : "text-ink/70 hover:text-ink"
-            }`}
+            className="relative z-30 grid h-[38px] lg:h-[42px] xl:h-[46px] 2xl:h-[50px] place-items-center cursor-pointer select-none whitespace-nowrap rounded-full px-2 text-center text-[0.76rem] font-semibold lg:text-[0.9rem] xl:text-[0.95rem] tracking-[0.01em] transition-all duration-200 active:scale-[0.96]"
             style={{ width: segW }}
           >
             {full ? languageLabels[option] : languageShortLabels[option]}
