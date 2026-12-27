@@ -15,10 +15,10 @@ const TABS = [
 ];
 
 /** The more you pull past the edge, the harder it gets. */
-const rubber = (distance: number, limit: number) => (limit * distance) / (limit + Math.abs(distance));
+export const rubber = (distance: number, limit: number) => (limit * distance) / (limit + Math.abs(distance));
 
 /** A picture telling the glass which way to bend light: only the rounded rim moves it. */
-function bendMap(width: number, height: number, rim: number) {
+export function bendMap(width: number, height: number, rim: number) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -43,9 +43,9 @@ function bendMap(width: number, height: number, rim: number) {
   return canvas.toDataURL();
 }
 
-type Glass = { width: number; height: number; map: string };
+export type Glass = { width: number; height: number; map: string };
 
-function Filter({ id, glass, scale }: { id: string; glass: Glass; scale: number }) {
+export function Filter({ id, glass, scale }: { id: string; glass: Glass; scale: number }) {
   return (
     <filter id={id} x="0" y="0" width={glass.width} height={glass.height} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
       <feImage href={glass.map} x="0" y="0" width={glass.width} height={glass.height} result="map" />
@@ -88,20 +88,6 @@ export function GlassBar() {
     return () => watcher.disconnect();
   }, [hidden]);
 
-  // Smaller while reading down the page, full size on the way back up.
-  useEffect(() => {
-    if (hidden) return;
-    let before = window.scrollY;
-    const onScroll = () => {
-      const now = window.scrollY;
-      if (Math.abs(now - before) < 8) return;
-      bar.current?.classList.toggle("is-mini", now > before && now > 120);
-      before = now;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [hidden]);
-
   if (hidden) return null;
 
   const set = (name: string, value: string) => bar.current?.style.setProperty(name, value);
@@ -109,7 +95,6 @@ export function GlassBar() {
   const onPointerDown = (e: PointerEvent) => {
     if (!e.isPrimary || e.button !== 0) return;
     drag.current = { x: e.clientX, y: e.clientY, last: e.clientX, moved: false, at: 0 };
-    bar.current?.classList.remove("is-mini");
   };
 
   const onPointerMove = (e: PointerEvent) => {
@@ -126,16 +111,13 @@ export function GlassBar() {
     const item = (element.clientWidth - 10) / TABS.length;
     const wanted = e.clientX - box.left - 5 - item / 2;
     const kept = Math.min(Math.max(wanted, 0), item * (TABS.length - 1));
-    const past = rubber(wanted - kept, 36);
+    const past = rubber(wanted - kept, 5); // the bubble gives a little; the dock never moves
     const speed = Math.min(Math.abs(e.clientX - state.last) / 40, 0.3);
     state.last = e.clientX;
     state.at = Math.round(kept / item);
     set("--x", `${kept + past}px`);
     set("--sx", `${1.18 + speed}`);
     set("--sy", `${1.18 - speed * 0.5}`);
-    // Pulling further drags the whole bar along a little, like something elastic.
-    set("--pull-x", `${past * 0.4}px`);
-    set("--pull-y", `${rubber(e.clientY - state.y, 18)}px`);
   };
 
   const release = (go: boolean) => {
@@ -143,7 +125,7 @@ export function GlassBar() {
     drag.current = null;
     if (!state?.moved) return;
     bar.current?.classList.remove("is-dragging");
-    ["--x", "--sx", "--sy", "--pull-x", "--pull-y"].forEach((name) => bar.current?.style.removeProperty(name));
+    ["--x", "--sx", "--sy"].forEach((name) => bar.current?.style.removeProperty(name));
     if (!go) return;
     setChosen({ path: pathname, index: TABS[state.at].href === MAPS ? current : state.at });
     links.current[state.at]?.click();
