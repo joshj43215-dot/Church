@@ -498,10 +498,10 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
       const side = sideFor(from) + (sideFor(from + 1) - sideFor(from)) * travel;
       const radius = desktop
         ? Math.min(height * 0.33, width * 0.22)
-        : Math.min(width * 0.38, height * 0.18);
-      const centreX = width * (0.5 + side * (desktop ? 0.24 : 0.07));
+        : Math.min(width * 0.44, height * 0.24);
+      const centreX = width * (0.5 + side * (desktop ? 0.24 : 0.05));
       const float = reduceMotion ? 0 : Math.sin(t * 0.9) * 6;
-      const centreY = height * (desktop ? 0.5 : 0.31) - swing * height * 0.04 + float;
+      const centreY = height * (desktop ? 0.5 : 0.36) - swing * height * 0.04 + float;
       const halfFov = Math.tan((camera.fov * DEG) / 2);
       const still = Math.abs(current - nearest) < 0.06 && Math.abs(target - nearest) < 0.06;
       zoom = reduceMotion ? Number(still) : zoom + (Number(still) - zoom) * (1 - Math.exp(-delta * (still ? 2.2 : 7)));
@@ -650,8 +650,8 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
           {calm && mapReady && (
             <div
               key={active.id}
-              className={`absolute inset-x-3 top-40 z-[15] mx-auto max-w-lg lg:inset-x-auto lg:top-[18%] lg:h-[62svh] lg:w-[46%] lg:max-w-none ${
-                popupOpen ? "h-[calc(62svh-16rem)] min-h-[12rem]" : "h-[46svh]"
+              className={`absolute inset-x-3 top-[9.5rem] z-[15] mx-auto max-w-lg lg:inset-x-auto lg:top-[18%] lg:h-[62svh] lg:w-[46%] lg:max-w-none ${
+                popupOpen ? "h-[calc(56svh-16rem)] min-h-[10rem]" : "h-[40svh]"
               } ${textOnRight ? "lg:left-[3%]" : "lg:right-[3%]"}`}
             >
               <PlaceMap id={active.id} onStreet={() => setStreet(active.id)} />
