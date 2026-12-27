@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { EB_Garamond, Source_Sans_3 } from "next/font/google";
 import { SeasonTheme } from "@/components/ui/season-theme";
 import { SeasonThemeSync } from "@/components/ui/season-theme-sync";
-import { RouteWash } from "@/components/ui/route-wash";
 import { SmoothScroll } from "@/components/ui/smooth-scroll";
 import { ClientEffects } from "@/components/ui/client-effects";
 import { LanguageProvider } from "@/lib/i18n";
@@ -117,7 +116,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SmoothScroll />
           <SeasonThemeSync />
           <ClientEffects />
-          <RouteWash />
           <div className="grain-overlay" aria-hidden />
           <script
             type="application/ld+json"
