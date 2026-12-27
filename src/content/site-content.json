@@ -839,249 +839,9 @@
           "year": "2026",
           "issues": [
             {
-              "id": "nl-2026-001",
-              "href": "/newsletters/St Benedict Voice January 4 2026.pdf",
-              "label": "January 4, 2026"
-            },
-            {
-              "id": "nl-2026-002",
-              "href": "/newsletters/St Benedict Voice January 11 2026.pdf",
-              "label": "January 11, 2026"
-            },
-            {
-              "id": "nl-2026-003",
-              "href": "/newsletters/St Benedict Voice January 18 2026.pdf",
-              "label": "January 18, 2026"
-            },
-            {
-              "id": "nl-2026-004",
-              "href": "/newsletters/St Benedict Voice January 25 2026.pdf",
-              "label": "January 25, 2026"
-            },
-            {
-              "id": "nl-2026-005",
-              "href": "/newsletters/St Benedict Voice February 1 2026.pdf",
-              "label": "February 1, 2026"
-            },
-            {
-              "id": "nl-2026-006",
-              "href": "/newsletters/St Benedict Voice February 8 2026.pdf",
-              "label": "February 8, 2026"
-            },
-            {
-              "id": "nl-2026-007",
-              "href": "/newsletters/St Benedict Voice February 15 2026.pdf",
-              "label": "February 15, 2026"
-            },
-            {
-              "id": "nl-2026-008",
-              "href": "/newsletters/St Benedict Voice February 22 2026.pdf",
-              "label": "February 22, 2026"
-            },
-            {
-              "id": "nl-2026-009",
-              "href": "/newsletters/St Benedict Voice March 1 2026.pdf",
-              "label": "March 1, 2026"
-            },
-            {
-              "id": "nl-2026-010",
-              "href": "/newsletters/St Benedict Voice March 8 2026.pdf",
-              "label": "March 8, 2026"
-            },
-            {
-              "id": "nl-2026-011",
-              "href": "/newsletters/St Benedict Voice March 15 2026.pdf",
-              "label": "March 15, 2026"
-            },
-            {
-              "id": "nl-2026-012",
-              "href": "/newsletters/St Benedict Voice March 22 2026.pdf",
-              "label": "March 22, 2026"
-            },
-            {
-              "id": "nl-2026-013",
-              "href": "/newsletters/St Benedict Voice March 29 2026.pdf",
-              "label": "March 29, 2026"
-            },
-            {
-              "id": "nl-2026-014",
-              "href": "/newsletters/St Benedict Voice April 5 2026.pdf",
-              "label": "April 5, 2026"
-            },
-            {
-              "id": "nl-2026-015",
-              "href": "/newsletters/St Benedict Voice April 12 2026 1.pdf",
-              "label": "April 12, 2026"
-            },
-            {
-              "id": "nl-2026-016",
-              "href": "/newsletters/St Benedict Voice April 19 2026.pdf",
-              "label": "April 19, 2026"
-            },
-            {
-              "id": "nl-2026-017",
-              "href": "/newsletters/St Benedict Voice April 26 2026 1.pdf",
-              "label": "April 26, 2026"
-            },
-            {
-              "id": "nl-2026-018",
-              "href": "/newsletters/St Benedict Voice May 3 2026.pdf",
-              "label": "May 3, 2026"
-            },
-            {
-              "id": "nl-2026-019",
-              "href": "/newsletters/St Benedict Voice May 10 2026.pdf",
-              "label": "May 10, 2026"
-            },
-            {
-              "id": "nl-2026-020",
-              "href": "/newsletters/St Benedict Voice May 17 2026.pdf",
-              "label": "May 17, 2026"
-            },
-            {
-              "id": "nl-2026-021",
-              "href": "/newsletters/St Benedict Voice May 24 2026.pdf",
-              "label": "May 24, 2026"
-            },
-            {
-              "id": "nl-2026-022",
-              "href": "/newsletters/St Benedict Voice May 31 2026.pdf",
-              "label": "May 31, 2026"
-            },
-            {
-              "id": "nl-2026-023",
-              "href": "/newsletters/St Benedict Voice June 7 2026.pdf",
-              "label": "June 7, 2026"
-            },
-            {
-              "id": "nl-2026-024",
-              "href": "/newsletters/St Benedict Voice June 14 2026.pdf",
-              "label": "June 14, 2026"
-            },
-            {
-              "id": "nl-2026-025",
-              "href": "/newsletters/St Benedict Voice June 21 2026.pdf",
-              "label": "June 21, 2026"
-            },
-            {
-              "id": "nl-2026-026",
-              "href": "/newsletters/St Benedict Voice June 28 2026.pdf",
-              "label": "June 28, 2026"
-            },
-            {
-              "id": "nl-2026-027",
-              "href": "/newsletters/St Benedict Voice July 5 2026.pdf",
-              "label": "July 5, 2026"
-            },
-            {
-              "id": "nl-2026-028",
-              "href": "/newsletters/St Benedict Voice July 12 2026.pdf",
-              "label": "July 12, 2026"
-            },
-            {
-              "id": "nl-2026-029",
-              "href": "/newsletters/St Benedict Voice July 19 2026.pdf",
-              "label": "July 19, 2026"
-            },
-            {
-              "id": "nl-2026-030",
-              "href": "/newsletters/St Benedict Voice July 26 2026.pdf",
-              "label": "July 26, 2026"
-            },
-            {
-              "id": "nl-2026-031",
-              "href": "/newsletters/St Benedict Voice August 2 2026.pdf",
-              "label": "August 2, 2026"
-            },
-            {
-              "id": "nl-2026-032",
-              "href": "/newsletters/St Benedict Voice August 9 2026 1.pdf",
-              "label": "August 9, 2026"
-            },
-            {
-              "id": "nl-2026-033",
-              "href": "/newsletters/St Benedict Voice August 16 2026.pdf",
-              "label": "August 16, 2026"
-            },
-            {
-              "id": "nl-2026-034",
-              "href": "/newsletters/St Benedict Voice August 23 2026.pdf",
-              "label": "August 23, 2026"
-            },
-            {
-              "id": "nl-2026-035",
-              "href": "/newsletters/St Benedict Voice August 30 2026.pdf",
-              "label": "August 30, 2026"
-            },
-            {
-              "id": "nl-2026-036",
-              "href": "/newsletters/St Benedict Voice September 6 2026.pdf",
-              "label": "September 6, 2026"
-            },
-            {
-              "id": "nl-2026-037",
-              "href": "/newsletters/St Benedict Voice September 13 2026.pdf",
-              "label": "September 13, 2026"
-            },
-            {
-              "id": "nl-2026-038",
-              "href": "/newsletters/St Benedict Voice September 20 2026.pdf",
-              "label": "September 20, 2026"
-            },
-            {
-              "id": "nl-2026-039",
-              "href": "/newsletters/St Benedict Voice September 27 2026.pdf",
-              "label": "September 27, 2026"
-            },
-            {
-              "id": "nl-2026-040",
-              "href": "/newsletters/St Benedict Voice October 4 2026.pdf",
-              "label": "October 4, 2026"
-            },
-            {
-              "id": "nl-2026-041",
-              "href": "/newsletters/St Benedict Voice October 11 2026.pdf",
-              "label": "October 11, 2026"
-            },
-            {
-              "id": "nl-2026-042",
-              "href": "/newsletters/St Benedict Voice October 18 2026.pdf",
-              "label": "October 18, 2026"
-            },
-            {
-              "id": "nl-2026-043",
-              "href": "/newsletters/St Benedict Voice October 25 2026 1.pdf",
-              "label": "October 25, 2026"
-            },
-            {
-              "id": "nl-2026-044",
-              "href": "/newsletters/St Benedict Voice November 1 2026.pdf",
-              "label": "November 1, 2026"
-            },
-            {
-              "id": "nl-2026-045",
-              "href": "/newsletters/St Benedict Voice November 8 2026.pdf",
-              "label": "November 8, 2026"
-            },
-            {
-              "id": "nl-2026-046",
-              "href": "/newsletters/St Benedict Voice November 15 2026.pdf",
-              "label": "November 15, 2026"
-            },
-            {
-              "id": "nl-2026-047",
-              "href": "/newsletters/St Benedict Voice November 22 2026.pdf",
-              "label": "November 22, 2026"
-            },
-            {
-              "id": "nl-2026-048",
-              "href": "/newsletters/St Benedict Voice November 29 2026.pdf",
-              "label": "November 29, 2026"
-            },
-            {
-              "id": "nl-2026-049-446",
-              "href": "/newsletters/St Benedict Voice December 6 2026.pdf",
-              "label": "December 6, 2026"
+              "id": "nl-2026-051",
+              "href": "/newsletters/St Benedict Voice December 20 2026.pdf",
+              "label": "December 20, 2026"
             },
             {
               "id": "nl-2026-050",
@@ -1089,9 +849,249 @@
               "label": "December 13, 2026"
             },
             {
-              "id": "nl-2026-051",
-              "href": "/newsletters/St Benedict Voice December 20 2026.pdf",
-              "label": "December 20, 2026"
+              "id": "nl-2026-049-446",
+              "href": "/newsletters/St Benedict Voice December 6 2026.pdf",
+              "label": "December 6, 2026"
+            },
+            {
+              "id": "nl-2026-048",
+              "href": "/newsletters/St Benedict Voice November 29 2026.pdf",
+              "label": "November 29, 2026"
+            },
+            {
+              "id": "nl-2026-047",
+              "href": "/newsletters/St Benedict Voice November 22 2026.pdf",
+              "label": "November 22, 2026"
+            },
+            {
+              "id": "nl-2026-046",
+              "href": "/newsletters/St Benedict Voice November 15 2026.pdf",
+              "label": "November 15, 2026"
+            },
+            {
+              "id": "nl-2026-045",
+              "href": "/newsletters/St Benedict Voice November 8 2026.pdf",
+              "label": "November 8, 2026"
+            },
+            {
+              "id": "nl-2026-044",
+              "href": "/newsletters/St Benedict Voice November 1 2026.pdf",
+              "label": "November 1, 2026"
+            },
+            {
+              "id": "nl-2026-043",
+              "href": "/newsletters/St Benedict Voice October 25 2026 1.pdf",
+              "label": "October 25, 2026"
+            },
+            {
+              "id": "nl-2026-042",
+              "href": "/newsletters/St Benedict Voice October 18 2026.pdf",
+              "label": "October 18, 2026"
+            },
+            {
+              "id": "nl-2026-041",
+              "href": "/newsletters/St Benedict Voice October 11 2026.pdf",
+              "label": "October 11, 2026"
+            },
+            {
+              "id": "nl-2026-040",
+              "href": "/newsletters/St Benedict Voice October 4 2026.pdf",
+              "label": "October 4, 2026"
+            },
+            {
+              "id": "nl-2026-039",
+              "href": "/newsletters/St Benedict Voice September 27 2026.pdf",
+              "label": "September 27, 2026"
+            },
+            {
+              "id": "nl-2026-038",
+              "href": "/newsletters/St Benedict Voice September 20 2026.pdf",
+              "label": "September 20, 2026"
+            },
+            {
+              "id": "nl-2026-037",
+              "href": "/newsletters/St Benedict Voice September 13 2026.pdf",
+              "label": "September 13, 2026"
+            },
+            {
+              "id": "nl-2026-036",
+              "href": "/newsletters/St Benedict Voice September 6 2026.pdf",
+              "label": "September 6, 2026"
+            },
+            {
+              "id": "nl-2026-035",
+              "href": "/newsletters/St Benedict Voice August 30 2026.pdf",
+              "label": "August 30, 2026"
+            },
+            {
+              "id": "nl-2026-034",
+              "href": "/newsletters/St Benedict Voice August 23 2026.pdf",
+              "label": "August 23, 2026"
+            },
+            {
+              "id": "nl-2026-033",
+              "href": "/newsletters/St Benedict Voice August 16 2026.pdf",
+              "label": "August 16, 2026"
+            },
+            {
+              "id": "nl-2026-032",
+              "href": "/newsletters/St Benedict Voice August 9 2026 1.pdf",
+              "label": "August 9, 2026"
+            },
+            {
+              "id": "nl-2026-031",
+              "href": "/newsletters/St Benedict Voice August 2 2026.pdf",
+              "label": "August 2, 2026"
+            },
+            {
+              "id": "nl-2026-030",
+              "href": "/newsletters/St Benedict Voice July 26 2026.pdf",
+              "label": "July 26, 2026"
+            },
+            {
+              "id": "nl-2026-029",
+              "href": "/newsletters/St Benedict Voice July 19 2026.pdf",
+              "label": "July 19, 2026"
+            },
+            {
+              "id": "nl-2026-028",
+              "href": "/newsletters/St Benedict Voice July 12 2026.pdf",
+              "label": "July 12, 2026"
+            },
+            {
+              "id": "nl-2026-027",
+              "href": "/newsletters/St Benedict Voice July 5 2026.pdf",
+              "label": "July 5, 2026"
+            },
+            {
+              "id": "nl-2026-026",
+              "href": "/newsletters/St Benedict Voice June 28 2026.pdf",
+              "label": "June 28, 2026"
+            },
+            {
+              "id": "nl-2026-025",
+              "href": "/newsletters/St Benedict Voice June 21 2026.pdf",
+              "label": "June 21, 2026"
+            },
+            {
+              "id": "nl-2026-024",
+              "href": "/newsletters/St Benedict Voice June 14 2026.pdf",
+              "label": "June 14, 2026"
+            },
+            {
+              "id": "nl-2026-023",
+              "href": "/newsletters/St Benedict Voice June 7 2026.pdf",
+              "label": "June 7, 2026"
+            },
+            {
+              "id": "nl-2026-022",
+              "href": "/newsletters/St Benedict Voice May 31 2026.pdf",
+              "label": "May 31, 2026"
+            },
+            {
+              "id": "nl-2026-021",
+              "href": "/newsletters/St Benedict Voice May 24 2026.pdf",
+              "label": "May 24, 2026"
+            },
+            {
+              "id": "nl-2026-020",
+              "href": "/newsletters/St Benedict Voice May 17 2026.pdf",
+              "label": "May 17, 2026"
+            },
+            {
+              "id": "nl-2026-019",
+              "href": "/newsletters/St Benedict Voice May 10 2026.pdf",
+              "label": "May 10, 2026"
+            },
+            {
+              "id": "nl-2026-018",
+              "href": "/newsletters/St Benedict Voice May 3 2026.pdf",
+              "label": "May 3, 2026"
+            },
+            {
+              "id": "nl-2026-017",
+              "href": "/newsletters/St Benedict Voice April 26 2026 1.pdf",
+              "label": "April 26, 2026"
+            },
+            {
+              "id": "nl-2026-016",
+              "href": "/newsletters/St Benedict Voice April 19 2026.pdf",
+              "label": "April 19, 2026"
+            },
+            {
+              "id": "nl-2026-015",
+              "href": "/newsletters/St Benedict Voice April 12 2026 1.pdf",
+              "label": "April 12, 2026"
+            },
+            {
+              "id": "nl-2026-014",
+              "href": "/newsletters/St Benedict Voice April 5 2026.pdf",
+              "label": "April 5, 2026"
+            },
+            {
+              "id": "nl-2026-013",
+              "href": "/newsletters/St Benedict Voice March 29 2026.pdf",
+              "label": "March 29, 2026"
+            },
+            {
+              "id": "nl-2026-012",
+              "href": "/newsletters/St Benedict Voice March 22 2026.pdf",
+              "label": "March 22, 2026"
+            },
+            {
+              "id": "nl-2026-011",
+              "href": "/newsletters/St Benedict Voice March 15 2026.pdf",
+              "label": "March 15, 2026"
+            },
+            {
+              "id": "nl-2026-010",
+              "href": "/newsletters/St Benedict Voice March 8 2026.pdf",
+              "label": "March 8, 2026"
+            },
+            {
+              "id": "nl-2026-009",
+              "href": "/newsletters/St Benedict Voice March 1 2026.pdf",
+              "label": "March 1, 2026"
+            },
+            {
+              "id": "nl-2026-008",
+              "href": "/newsletters/St Benedict Voice February 22 2026.pdf",
+              "label": "February 22, 2026"
+            },
+            {
+              "id": "nl-2026-007",
+              "href": "/newsletters/St Benedict Voice February 15 2026.pdf",
+              "label": "February 15, 2026"
+            },
+            {
+              "id": "nl-2026-006",
+              "href": "/newsletters/St Benedict Voice February 8 2026.pdf",
+              "label": "February 8, 2026"
+            },
+            {
+              "id": "nl-2026-005",
+              "href": "/newsletters/St Benedict Voice February 1 2026.pdf",
+              "label": "February 1, 2026"
+            },
+            {
+              "id": "nl-2026-004",
+              "href": "/newsletters/St Benedict Voice January 25 2026.pdf",
+              "label": "January 25, 2026"
+            },
+            {
+              "id": "nl-2026-003",
+              "href": "/newsletters/St Benedict Voice January 18 2026.pdf",
+              "label": "January 18, 2026"
+            },
+            {
+              "id": "nl-2026-002",
+              "href": "/newsletters/St Benedict Voice January 11 2026.pdf",
+              "label": "January 11, 2026"
+            },
+            {
+              "id": "nl-2026-001",
+              "href": "/newsletters/St Benedict Voice January 4 2026.pdf",
+              "label": "January 4, 2026"
             }
           ]
         },
@@ -1100,254 +1100,9 @@
           "year": "2025",
           "issues": [
             {
-              "id": "nl-2025-001",
-              "href": "/newsletters/January 05-01-2025 05-01.pdf",
-              "label": "January 5, 2025"
-            },
-            {
-              "id": "nl-2025-002",
-              "href": "/newsletters/January 12-01-2025 05-02.pdf",
-              "label": "January 12, 2025"
-            },
-            {
-              "id": "nl-2025-003",
-              "href": "/newsletters/January 19-01-2025 05-03 1.pdf",
-              "label": "January 19, 2025"
-            },
-            {
-              "id": "nl-2025-004",
-              "href": "/newsletters/January 26-01-2025 05-04 1.pdf",
-              "label": "January 26, 2025"
-            },
-            {
-              "id": "nl-2025-005",
-              "href": "/newsletters/February 02-02-2025 05-05 1.pdf",
-              "label": "February 2, 2025"
-            },
-            {
-              "id": "nl-2025-006",
-              "href": "/newsletters/February 09-02-2025 05-06 1.pdf",
-              "label": "February 9, 2025"
-            },
-            {
-              "id": "nl-2025-007",
-              "href": "/newsletters/February 16-02-2025 05-07.pdf",
-              "label": "February 16, 2025"
-            },
-            {
-              "id": "nl-2025-008",
-              "href": "/newsletters/February 23-02-2025 05-08.pdf",
-              "label": "February 23, 2025"
-            },
-            {
-              "id": "nl-2025-009",
-              "href": "/newsletters/March 02-03-2025 05-09 2.pdf",
-              "label": "March 2, 2025"
-            },
-            {
-              "id": "nl-2025-010",
-              "href": "/newsletters/March 09-03-2025 05-10 1.pdf",
-              "label": "March 9, 2025"
-            },
-            {
-              "id": "nl-2025-011",
-              "href": "/newsletters/StBenedictVoice March 16-2025 1.pdf",
-              "label": "March 16, 2025"
-            },
-            {
-              "id": "nl-2025-012",
-              "href": "/newsletters/StBenedictVoice March 23-2025 1.pdf",
-              "label": "March 23, 2025"
-            },
-            {
-              "id": "nl-2025-013",
-              "href": "/newsletters/StBenedictVoice March 30-2025.pdf",
-              "label": "March 30, 2025"
-            },
-            {
-              "id": "nl-2025-014",
-              "href": "/newsletters/St BenedictVoice April 06-2025.pdf",
-              "label": "April 6, 2025"
-            },
-            {
-              "id": "nl-2025-015",
-              "href": "/newsletters/St BenedictVoice April 13-2025.pdf",
-              "label": "April 13, 2025"
-            },
-            {
-              "id": "nl-2025-016",
-              "href": "/newsletters/St BenedictVoice April_ 20_2025.pdf",
-              "label": "April 20, 2025"
-            },
-            {
-              "id": "nl-2025-017",
-              "href": "/newsletters/St BenedictVoice April_ 27_2025 2.pdf",
-              "label": "April 27, 2025"
-            },
-            {
-              "id": "nl-2025-018",
-              "href": "/newsletters/St BenedictVoice May_ 04_2025.pdf",
-              "label": "May 4, 2025"
-            },
-            {
-              "id": "nl-2025-019",
-              "href": "/newsletters/St BenedictVoice May_11_2025.pdf",
-              "label": "May 11, 2025"
-            },
-            {
-              "id": "nl-2025-020",
-              "href": "/newsletters/St BenedictVoice May_18_2025.pdf",
-              "label": "May 18, 2025"
-            },
-            {
-              "id": "nl-2025-021",
-              "href": "/newsletters/St BenedictVoice May_25_2025.pdf",
-              "label": "May 25, 2025"
-            },
-            {
-              "id": "nl-2025-022",
-              "href": "/newsletters/St BenedictVoice JUNE_01_2025.pdf",
-              "label": "June 1, 2025"
-            },
-            {
-              "id": "nl-2025-023",
-              "href": "/newsletters/St Benedict Voice June 8 2025.pdf",
-              "label": "June 8, 2025"
-            },
-            {
-              "id": "nl-2025-024",
-              "href": "/newsletters/St Benedict Voice June 15 2025.pdf",
-              "label": "June 15, 2025"
-            },
-            {
-              "id": "nl-2025-025",
-              "href": "/newsletters/St Benedict Voice June 22 2025.pdf",
-              "label": "June 22, 2025"
-            },
-            {
-              "id": "nl-2025-026",
-              "href": "/newsletters/St Benedict Voice June 29 2025.pdf",
-              "label": "June 29, 2025"
-            },
-            {
-              "id": "nl-2025-027",
-              "href": "/newsletters/St Benedict Voice July 6 2025.pdf",
-              "label": "July 6, 2025"
-            },
-            {
-              "id": "nl-2025-028",
-              "href": "/newsletters/St Benedict Voice July 13 2025.pdf",
-              "label": "July 13, 2025"
-            },
-            {
-              "id": "nl-2025-029",
-              "href": "/newsletters/St Benedict Voice July 20 2025.pdf",
-              "label": "July 20, 2025"
-            },
-            {
-              "id": "nl-2025-030",
-              "href": "/newsletters/St Benedict Voice July 27 2025 2.pdf",
-              "label": "July 27, 2025"
-            },
-            {
-              "id": "nl-2025-031",
-              "href": "/newsletters/St Benedict Voice August 3 2025.pdf",
-              "label": "August 3, 2025"
-            },
-            {
-              "id": "nl-2025-032",
-              "href": "/newsletters/St Benedict Voice August 10 2025.pdf",
-              "label": "August 10, 2025"
-            },
-            {
-              "id": "nl-2025-033",
-              "href": "/newsletters/St Benedict Voice August 17 2025.pdf",
-              "label": "August 17, 2025"
-            },
-            {
-              "id": "nl-2025-034",
-              "href": "/newsletters/St Benedict Voice August 24 2025.pdf",
-              "label": "August 24, 2025"
-            },
-            {
-              "id": "nl-2025-035",
-              "href": "/newsletters/St Benedict Voice August 31 2025 1.pdf",
-              "label": "August 31, 2025"
-            },
-            {
-              "id": "nl-2025-036",
-              "href": "/newsletters/St Benedict Voice September 7 2025.pdf",
-              "label": "September 7, 2025"
-            },
-            {
-              "id": "nl-2025-037",
-              "href": "/newsletters/St Benedict Voice September 14 2025.pdf",
-              "label": "September 14, 2025"
-            },
-            {
-              "id": "nl-2025-038",
-              "href": "/newsletters/St Benedict Voice September 21 2025.pdf",
-              "label": "September 21, 2025"
-            },
-            {
-              "id": "nl-2025-039",
-              "href": "/newsletters/St Benedict Voice September 28 2025.pdf",
-              "label": "September 28, 2025"
-            },
-            {
-              "id": "nl-2025-040",
-              "href": "/newsletters/St Benedict Voice October 5 2025.pdf",
-              "label": "October 5, 2025"
-            },
-            {
-              "id": "nl-2025-041",
-              "href": "/newsletters/St Benedict Voice October 12 2025.pdf",
-              "label": "October 12, 2025"
-            },
-            {
-              "id": "nl-2025-042",
-              "href": "/newsletters/St Benedict Voice October 19 2025.pdf",
-              "label": "October 19, 2025"
-            },
-            {
-              "id": "nl-2025-043",
-              "href": "/newsletters/St Benedict Voice October 26 2025.pdf",
-              "label": "October 26, 2025"
-            },
-            {
-              "id": "nl-2025-044",
-              "href": "/newsletters/St Benedict Voice November 2 2025 1.pdf",
-              "label": "November 2, 2025"
-            },
-            {
-              "id": "nl-2025-045",
-              "href": "/newsletters/St Benedict Voice November 9 2025.pdf",
-              "label": "November 9, 2025"
-            },
-            {
-              "id": "nl-2025-046",
-              "href": "/newsletters/St Benedict Voice November 16 2025.pdf",
-              "label": "November 16, 2025"
-            },
-            {
-              "id": "nl-2025-047",
-              "href": "/newsletters/St Benedict Voice November 23 2025.pdf",
-              "label": "November 23, 2025"
-            },
-            {
-              "id": "nl-2025-048",
-              "href": "/newsletters/St Benedict Voice November 30 2025.pdf",
-              "label": "November 30, 2025"
-            },
-            {
-              "id": "nl-2025-049",
-              "href": "/newsletters/St Benedict Voice December 7 2025.pdf",
-              "label": "December 7, 2025"
-            },
-            {
-              "id": "nl-2025-050",
-              "href": "/newsletters/St Benedict Voice December 14 2025.pdf",
-              "label": "December 14, 2025"
+              "id": "nl-2025-052",
+              "href": "/newsletters/St Benedict Voice December 28 2025.pdf",
+              "label": "December 28, 2025"
             },
             {
               "id": "nl-2025-051",
@@ -1355,9 +1110,254 @@
               "label": "December 21, 2025"
             },
             {
-              "id": "nl-2025-052",
-              "href": "/newsletters/St Benedict Voice December 28 2025.pdf",
-              "label": "December 28, 2025"
+              "id": "nl-2025-050",
+              "href": "/newsletters/St Benedict Voice December 14 2025.pdf",
+              "label": "December 14, 2025"
+            },
+            {
+              "id": "nl-2025-049",
+              "href": "/newsletters/St Benedict Voice December 7 2025.pdf",
+              "label": "December 7, 2025"
+            },
+            {
+              "id": "nl-2025-048",
+              "href": "/newsletters/St Benedict Voice November 30 2025.pdf",
+              "label": "November 30, 2025"
+            },
+            {
+              "id": "nl-2025-047",
+              "href": "/newsletters/St Benedict Voice November 23 2025.pdf",
+              "label": "November 23, 2025"
+            },
+            {
+              "id": "nl-2025-046",
+              "href": "/newsletters/St Benedict Voice November 16 2025.pdf",
+              "label": "November 16, 2025"
+            },
+            {
+              "id": "nl-2025-045",
+              "href": "/newsletters/St Benedict Voice November 9 2025.pdf",
+              "label": "November 9, 2025"
+            },
+            {
+              "id": "nl-2025-044",
+              "href": "/newsletters/St Benedict Voice November 2 2025 1.pdf",
+              "label": "November 2, 2025"
+            },
+            {
+              "id": "nl-2025-043",
+              "href": "/newsletters/St Benedict Voice October 26 2025.pdf",
+              "label": "October 26, 2025"
+            },
+            {
+              "id": "nl-2025-042",
+              "href": "/newsletters/St Benedict Voice October 19 2025.pdf",
+              "label": "October 19, 2025"
+            },
+            {
+              "id": "nl-2025-041",
+              "href": "/newsletters/St Benedict Voice October 12 2025.pdf",
+              "label": "October 12, 2025"
+            },
+            {
+              "id": "nl-2025-040",
+              "href": "/newsletters/St Benedict Voice October 5 2025.pdf",
+              "label": "October 5, 2025"
+            },
+            {
+              "id": "nl-2025-039",
+              "href": "/newsletters/St Benedict Voice September 28 2025.pdf",
+              "label": "September 28, 2025"
+            },
+            {
+              "id": "nl-2025-038",
+              "href": "/newsletters/St Benedict Voice September 21 2025.pdf",
+              "label": "September 21, 2025"
+            },
+            {
+              "id": "nl-2025-037",
+              "href": "/newsletters/St Benedict Voice September 14 2025.pdf",
+              "label": "September 14, 2025"
+            },
+            {
+              "id": "nl-2025-036",
+              "href": "/newsletters/St Benedict Voice September 7 2025.pdf",
+              "label": "September 7, 2025"
+            },
+            {
+              "id": "nl-2025-035",
+              "href": "/newsletters/St Benedict Voice August 31 2025 1.pdf",
+              "label": "August 31, 2025"
+            },
+            {
+              "id": "nl-2025-034",
+              "href": "/newsletters/St Benedict Voice August 24 2025.pdf",
+              "label": "August 24, 2025"
+            },
+            {
+              "id": "nl-2025-033",
+              "href": "/newsletters/St Benedict Voice August 17 2025.pdf",
+              "label": "August 17, 2025"
+            },
+            {
+              "id": "nl-2025-032",
+              "href": "/newsletters/St Benedict Voice August 10 2025.pdf",
+              "label": "August 10, 2025"
+            },
+            {
+              "id": "nl-2025-031",
+              "href": "/newsletters/St Benedict Voice August 3 2025.pdf",
+              "label": "August 3, 2025"
+            },
+            {
+              "id": "nl-2025-030",
+              "href": "/newsletters/St Benedict Voice July 27 2025 2.pdf",
+              "label": "July 27, 2025"
+            },
+            {
+              "id": "nl-2025-029",
+              "href": "/newsletters/St Benedict Voice July 20 2025.pdf",
+              "label": "July 20, 2025"
+            },
+            {
+              "id": "nl-2025-028",
+              "href": "/newsletters/St Benedict Voice July 13 2025.pdf",
+              "label": "July 13, 2025"
+            },
+            {
+              "id": "nl-2025-027",
+              "href": "/newsletters/St Benedict Voice July 6 2025.pdf",
+              "label": "July 6, 2025"
+            },
+            {
+              "id": "nl-2025-026",
+              "href": "/newsletters/St Benedict Voice June 29 2025.pdf",
+              "label": "June 29, 2025"
+            },
+            {
+              "id": "nl-2025-025",
+              "href": "/newsletters/St Benedict Voice June 22 2025.pdf",
+              "label": "June 22, 2025"
+            },
+            {
+              "id": "nl-2025-024",
+              "href": "/newsletters/St Benedict Voice June 15 2025.pdf",
+              "label": "June 15, 2025"
+            },
+            {
+              "id": "nl-2025-023",
+              "href": "/newsletters/St Benedict Voice June 8 2025.pdf",
+              "label": "June 8, 2025"
+            },
+            {
+              "id": "nl-2025-022",
+              "href": "/newsletters/St BenedictVoice JUNE_01_2025.pdf",
+              "label": "June 1, 2025"
+            },
+            {
+              "id": "nl-2025-021",
+              "href": "/newsletters/St BenedictVoice May_25_2025.pdf",
+              "label": "May 25, 2025"
+            },
+            {
+              "id": "nl-2025-020",
+              "href": "/newsletters/St BenedictVoice May_18_2025.pdf",
+              "label": "May 18, 2025"
+            },
+            {
+              "id": "nl-2025-019",
+              "href": "/newsletters/St BenedictVoice May_11_2025.pdf",
+              "label": "May 11, 2025"
+            },
+            {
+              "id": "nl-2025-018",
+              "href": "/newsletters/St BenedictVoice May_ 04_2025.pdf",
+              "label": "May 4, 2025"
+            },
+            {
+              "id": "nl-2025-017",
+              "href": "/newsletters/St BenedictVoice April_ 27_2025 2.pdf",
+              "label": "April 27, 2025"
+            },
+            {
+              "id": "nl-2025-016",
+              "href": "/newsletters/St BenedictVoice April_ 20_2025.pdf",
+              "label": "April 20, 2025"
+            },
+            {
+              "id": "nl-2025-015",
+              "href": "/newsletters/St BenedictVoice April 13-2025.pdf",
+              "label": "April 13, 2025"
+            },
+            {
+              "id": "nl-2025-014",
+              "href": "/newsletters/St BenedictVoice April 06-2025.pdf",
+              "label": "April 6, 2025"
+            },
+            {
+              "id": "nl-2025-013",
+              "href": "/newsletters/StBenedictVoice March 30-2025.pdf",
+              "label": "March 30, 2025"
+            },
+            {
+              "id": "nl-2025-012",
+              "href": "/newsletters/StBenedictVoice March 23-2025 1.pdf",
+              "label": "March 23, 2025"
+            },
+            {
+              "id": "nl-2025-011",
+              "href": "/newsletters/StBenedictVoice March 16-2025 1.pdf",
+              "label": "March 16, 2025"
+            },
+            {
+              "id": "nl-2025-010",
+              "href": "/newsletters/March 09-03-2025 05-10 1.pdf",
+              "label": "March 9, 2025"
+            },
+            {
+              "id": "nl-2025-009",
+              "href": "/newsletters/March 02-03-2025 05-09 2.pdf",
+              "label": "March 2, 2025"
+            },
+            {
+              "id": "nl-2025-008",
+              "href": "/newsletters/February 23-02-2025 05-08.pdf",
+              "label": "February 23, 2025"
+            },
+            {
+              "id": "nl-2025-007",
+              "href": "/newsletters/February 16-02-2025 05-07.pdf",
+              "label": "February 16, 2025"
+            },
+            {
+              "id": "nl-2025-006",
+              "href": "/newsletters/February 09-02-2025 05-06 1.pdf",
+              "label": "February 9, 2025"
+            },
+            {
+              "id": "nl-2025-005",
+              "href": "/newsletters/February 02-02-2025 05-05 1.pdf",
+              "label": "February 2, 2025"
+            },
+            {
+              "id": "nl-2025-004",
+              "href": "/newsletters/January 26-01-2025 05-04 1.pdf",
+              "label": "January 26, 2025"
+            },
+            {
+              "id": "nl-2025-003",
+              "href": "/newsletters/January 19-01-2025 05-03 1.pdf",
+              "label": "January 19, 2025"
+            },
+            {
+              "id": "nl-2025-002",
+              "href": "/newsletters/January 12-01-2025 05-02.pdf",
+              "label": "January 12, 2025"
+            },
+            {
+              "id": "nl-2025-001",
+              "href": "/newsletters/January 05-01-2025 05-01.pdf",
+              "label": "January 5, 2025"
             }
           ]
         }
