@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 import { EB_Garamond, Source_Sans_3 } from "next/font/google";
-import { AccessibilityToolbar } from "@/components/ui/accessibility-toolbar";
 import { SeasonTheme } from "@/components/ui/season-theme";
 import { SeasonThemeSync } from "@/components/ui/season-theme-sync";
 import { RouteWash } from "@/components/ui/route-wash";
@@ -120,7 +119,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <ClientEffects />
           <RouteWash />
           <div className="grain-overlay" aria-hidden />
-          <AccessibilityToolbar />
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
