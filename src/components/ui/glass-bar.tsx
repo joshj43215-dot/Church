@@ -54,7 +54,7 @@ export function Filter({ id, glass, scale }: { id: string; glass: Glass; scale: 
   );
 }
 
-/** Phone bar in the style of Apple's Liquid Glass. Press and slide to drag the bubble. */
+/** Bottom dock in the style of Apple's Liquid Glass. Press and slide to drag the bubble. */
 export function GlassBar() {
   const pathname = usePathname();
   const bar = useRef<HTMLElement>(null);
@@ -63,7 +63,14 @@ export function GlassBar() {
   const ignoreClick = useRef(false);
   const current = TABS.findIndex((tab) => tab.href === pathname);
   const [chosen, setChosen] = useState({ path: pathname, index: current });
-  if (chosen.path !== pathname) setChosen({ path: pathname, index: current });
+  const [mini, setMini] = useState(false);
+  // So the opening animation doesn't play when the page first loads.
+  const [folded, setFolded] = useState(false);
+  if (mini && !folded) setFolded(true);
+  if (chosen.path !== pathname) {
+    setChosen({ path: pathname, index: current });
+    setMini(false);
+  }
   const [glass, setGlass] = useState<{ bar: Glass; lens: Glass } | null>(null);
   const hidden = EXCLUDED.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
@@ -72,7 +79,8 @@ export function GlassBar() {
   useEffect(() => {
     const element = bar.current;
     if (hidden || !element || !/Chrome\//.test(navigator.userAgent)) return;
-    const measure = () => {
+    let timer = 0;
+    const draw = () => {
       const width = element.offsetWidth;
       const height = element.offsetHeight;
       if (!width) return;
@@ -83,9 +91,30 @@ export function GlassBar() {
         lens: { width: lensWidth, height: lensHeight, map: bendMap(lensWidth, lensHeight, 16) },
       });
     };
-    const watcher = new ResizeObserver(measure);
+    // Wait for the bar to finish changing shape before redrawing its bend.
+    const watcher = new ResizeObserver(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(draw, 120);
+    });
     watcher.observe(element);
-    return () => watcher.disconnect();
+    return () => {
+      window.clearTimeout(timer);
+      watcher.disconnect();
+    };
+  }, [hidden]);
+
+  // Scrolling down folds the dock into a circle; scrolling up opens it again.
+  useEffect(() => {
+    if (hidden) return;
+    let before = window.scrollY;
+    const onScroll = () => {
+      const now = window.scrollY;
+      if (Math.abs(now - before) < 8) return;
+      setMini(now > before && now > 80);
+      before = now;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [hidden]);
 
   if (hidden) return null;
@@ -95,6 +124,7 @@ export function GlassBar() {
   const onPointerDown = (e: PointerEvent) => {
     if (!e.isPrimary || e.button !== 0) return;
     drag.current = { x: e.clientX, y: e.clientY, last: e.clientX, moved: false, at: 0 };
+    if (mini) e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const onPointerMove = (e: PointerEvent) => {
@@ -106,6 +136,17 @@ export function GlassBar() {
       state.moved = true;
       element.setPointerCapture(e.pointerId);
       element.classList.add("is-dragging");
+    }
+    if (mini) {
+      // The circle follows the finger, stretching like a drop, but can't get far.
+      const dx = e.clientX - state.x;
+      const dy = e.clientY - state.y;
+      const distance = Math.hypot(dx, dy) || 1;
+      const reach = rubber(distance, 70);
+      const stretch = (reach / 70) * 0.18;
+      const angle = Math.atan2(dy, dx);
+      element.style.transform = `translate(${(dx / distance) * reach}px, ${(dy / distance) * reach}px) rotate(${angle}rad) scale(${1 + stretch}, ${1 - stretch / 2}) rotate(${-angle}rad)`;
+      return;
     }
     const box = element.getBoundingClientRect();
     const item = (element.clientWidth - 10) / TABS.length;
@@ -125,17 +166,24 @@ export function GlassBar() {
     drag.current = null;
     if (!state?.moved) return;
     bar.current?.classList.remove("is-dragging");
-    ["--x", "--sx", "--sy"].forEach((name) => bar.current?.style.removeProperty(name));
+    ["--x", "--sx", "--sy", "transform"].forEach((name) => bar.current?.style.removeProperty(name));
+    // Swallow the click the browser may add after a drag.
+    const swallow = () => {
+      ignoreClick.current = true;
+      window.setTimeout(() => (ignoreClick.current = false), 50);
+    };
+    // Letting go of the circle just springs it back.
+    if (mini) return swallow();
     if (!go) return;
     setChosen({ path: pathname, index: TABS[state.at].href === MAPS ? current : state.at });
     links.current[state.at]?.click();
-    // Swallow the click the browser may add after a drag.
-    ignoreClick.current = true;
-    window.setTimeout(() => (ignoreClick.current = false), 50);
+    swallow();
   };
 
   const onClickCapture = (e: MouseEvent) => {
-    if (!ignoreClick.current) return;
+    // Tapping the circle only opens the dock.
+    if (!ignoreClick.current && !mini) return;
+    if (!ignoreClick.current) setMini(false);
     e.preventDefault();
     e.stopPropagation();
   };
@@ -151,13 +199,17 @@ export function GlassBar() {
       <nav
         ref={bar}
         aria-label="Quick links"
-        className={`x-bar ${glass ? "x-refract" : ""}`}
+        className={`x-bar ${glass ? "x-refract" : ""} ${mini ? "is-mini" : folded ? "is-open" : ""}`}
         style={{ "--at": Math.max(chosen.index, 0) } as React.CSSProperties}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={() => release(true)}
         onPointerCancel={() => release(false)}
         onClickCapture={onClickCapture}
+        onFocus={(e) => {
+          // Keyboard users get the whole dock.
+          if (e.target.matches(":focus-visible")) setMini(false);
+        }}
       >
         <span aria-hidden="true" className={`x-lens ${chosen.index < 0 ? "is-off" : ""}`} />
         {TABS.map((tab, index) => {
@@ -174,6 +226,7 @@ export function GlassBar() {
               links.current[index] = node;
             },
             draggable: false,
+            className: index === Math.max(current, 0) ? "is-shown" : undefined,
             "aria-current": index === current ? ("page" as const) : undefined,
           };
           return tab.href === MAPS ? (
