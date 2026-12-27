@@ -125,6 +125,16 @@ export function GlassBar() {
 
   const onPointerDown = (e: PointerEvent) => {
     if (!e.isPrimary || e.button !== 0) return;
+    // Show that it's being held, until the finger or mouse lets go anywhere.
+    const element = e.currentTarget;
+    element.classList.add("is-held");
+    const letGo = () => {
+      element.classList.remove("is-held");
+      window.removeEventListener("pointerup", letGo);
+      window.removeEventListener("pointercancel", letGo);
+    };
+    window.addEventListener("pointerup", letGo);
+    window.addEventListener("pointercancel", letGo);
     drag.current = { x: e.clientX, y: e.clientY, last: e.clientX, moved: false, at: 0 };
     if (mini) e.currentTarget.setPointerCapture(e.pointerId);
   };
