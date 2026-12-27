@@ -108,7 +108,9 @@ export function GlassBar() {
     if (hidden) return;
     let before = window.scrollY;
     const onScroll = () => {
-      const now = window.scrollY;
+      // Safari bounces past the ends of the page; don't count that as scrolling.
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const now = Math.min(Math.max(window.scrollY, 0), max);
       if (Math.abs(now - before) < 8) return;
       setMini(now > before && now > 80);
       before = now;

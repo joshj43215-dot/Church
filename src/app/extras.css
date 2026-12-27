@@ -192,7 +192,9 @@ html[data-motion] .badge-in.x-soon svg { animation: x-swing 1.6s ease-in-out inf
 }
 .x-bar a svg { width: 1.4rem; height: 1.4rem; }
 .x-bar.is-dragging a { text-shadow: none; }
-.x-bar.is-mini.is-dragging { cursor: grabbing; transition: transform 60ms linear; }
+/* Stick to the finger: no easing, and no costly light bending while it moves. */
+.x-bar.is-mini.is-dragging { cursor: grabbing; transition: none; will-change: transform; }
+.x-bar.x-refract.is-mini.is-dragging { backdrop-filter: blur(8px) saturate(180%); }
 .x-bar a[aria-current] { color: #8a6a22; }
 .x-lens {
   position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 999px;
@@ -228,9 +230,9 @@ html[data-motion] .badge-in.x-soon svg { animation: x-swing 1.6s ease-in-out inf
   z-index: 2; opacity: 1; background: rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 2px 2px #fff, inset 0 -2px 3px rgba(255, 255, 255, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.5),
     0 8px 22px rgba(15, 20, 30, 0.28);
-  transition: translate 70ms linear, scale 150ms ease-out, background 200ms;
+  transition: scale 150ms ease-out, background 200ms;
 }
-.x-bar.x-refract.is-dragging .x-lens { backdrop-filter: url(#x-glass-lens) blur(0.3px) brightness(1.06); }
+.x-bar.is-dragging .x-lens { will-change: translate; }
 
 html.dark .x-bar {
   --ink: #f7f4ee;
@@ -463,3 +465,16 @@ html.dark .x-switch.is-dragging .x-switch-lens { background: rgba(255, 255, 255,
 html.reduce-transparency .x-switch, html.high-contrast .x-switch { background: #fbf8f2; backdrop-filter: none !important; -webkit-backdrop-filter: none; }
 html.dark.reduce-transparency .x-switch, html.dark.high-contrast .x-switch { background: #18202c; }
 @media (prefers-reduced-motion: reduce) { .x-bar, .x-bar a { transition: none !important; } }
+
+/* Safari can't bend light, so give the rim a thick glass edge instead. */
+.x-bar:not(.x-refract)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 5px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1) 30%, rgba(170, 210, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.1) 70%, rgba(255, 225, 170, 0.85));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.8;
+}
+html.dark .x-bar:not(.x-refract)::after { opacity: 0.35; }
+html.reduce-transparency .x-bar::after, html.high-contrast .x-bar::after { display: none; }
