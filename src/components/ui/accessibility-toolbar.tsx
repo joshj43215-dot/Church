@@ -100,9 +100,9 @@ export function AccessibilityToolbar() {
   if (pathname?.startsWith("/emulator")) return null;
 
   return (
-    <div data-a11y-toolbar className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-40 print:hidden sm:bottom-5 sm:left-5">
+    <div data-a11y-toolbar className="fixed bottom-[max(5.25rem,calc(env(safe-area-inset-bottom)+4.75rem))] left-3 z-40 print:hidden sm:bottom-5 sm:left-5">
       {open ? (
-        <div role="dialog" aria-modal="false" aria-labelledby="a11y-toolbar-title" className="mb-3 w-[min(84vw,19rem)] rounded-[1.5rem] border border-line bg-paper p-5 text-ink shadow-[0_24px_60px_rgba(2, 40, 22, 0.5)]">
+        <div role="dialog" aria-modal="false" aria-labelledby="a11y-toolbar-title" className="mb-3 max-h-[calc(100dvh-10rem)] w-[min(86vw,19rem)] overflow-y-auto overscroll-contain rounded-[1.5rem] border border-line bg-paper p-4 text-ink shadow-[0_24px_60px_rgba(2, 40, 22, 0.5)] sm:p-5">
           <div className="flex items-center justify-between">
             <p id="a11y-toolbar-title" className="eyebrow text-accent-dark">Accessibility</p>
             <button
