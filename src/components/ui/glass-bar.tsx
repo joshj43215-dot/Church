@@ -169,8 +169,8 @@ export function GlassBar() {
     state.last = e.clientX;
     state.at = Math.round(kept / item);
     set("--x", `${kept + past}px`);
-    set("--sx", `${1.18 + speed}`);
-    set("--sy", `${1.18 - speed * 0.5}`);
+    set("--sx", `${1.16 + speed}`);
+    set("--sy", `${1.3 - speed * 0.5}`);
   };
 
   const release = (go: boolean) => {
