@@ -505,3 +505,12 @@ html.dark .x-bar.is-held:not(.is-mini) .x-lens:not(.is-off) { background: rgba(2
   }
 }
 @keyframes x-glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* Held bubble: it rides over the labels, magnifying them; Chrome-type browsers also bend them at the rim. */
+.x-lens { pointer-events: none; }
+.x-bar a > * { transition: scale 200ms ease; }
+.x-bar.is-held:not(.is-mini) .x-lens:not(.is-off) { z-index: 2; background: rgba(255, 255, 255, 0.08); }
+html.dark .x-bar.is-held:not(.is-mini) .x-lens:not(.is-off) { background: rgba(255, 255, 255, 0.05); }
+.x-bar.x-refract.is-held:not(.is-mini) .x-lens:not(.is-off) { backdrop-filter: url(#x-glass-lens) blur(0.4px) brightness(1.05); }
+.x-bar.is-held:not(.is-mini):not(.is-dragging) a[aria-current] > *,
+.x-bar.is-held.is-dragging:not(.is-mini) a[data-under] > * { scale: 1.2; }

@@ -168,6 +168,8 @@ export function GlassBar() {
     const speed = Math.min(Math.abs(e.clientX - state.last) / 40, 0.3);
     state.last = e.clientX;
     state.at = Math.round(kept / item);
+    // The label under the bubble is magnified.
+    links.current.forEach((link, i) => link?.toggleAttribute("data-under", i === state.at));
     set("--x", `${kept + past}px`);
     set("--sx", `${1.16 + speed}`);
     set("--sy", `${1.3 - speed * 0.5}`);
@@ -178,6 +180,7 @@ export function GlassBar() {
     drag.current = null;
     if (!state?.moved) return;
     bar.current?.classList.remove("is-dragging");
+    links.current.forEach((link) => link?.removeAttribute("data-under"));
     ["--x", "--sx", "--sy", "transform"].forEach((name) => bar.current?.style.removeProperty(name));
     // Swallow the click the browser may add after a drag.
     const swallow = () => {
@@ -205,7 +208,7 @@ export function GlassBar() {
       {glass && (
         <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
           <Filter id="x-glass-bar" glass={glass.bar} scale={26} />
-          <Filter id="x-glass-lens" glass={glass.lens} scale={9} />
+          <Filter id="x-glass-lens" glass={glass.lens} scale={14} />
         </svg>
       )}
       <nav
