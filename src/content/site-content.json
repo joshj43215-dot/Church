@@ -99,25 +99,39 @@
     "photoCredit": "<br>",
     "upcomingServices": [
       {
-        "date": "2026-12-24",
-        "day": "Thursday",
-        "time": "8:30 pm",
-        "label": "Christmas Eve Holy Qurbana",
-        "note": "Nativity Play 8:00 pm, Holy Qurbana 8:30 pm"
-      },
-      {
-        "date": "2026-12-25",
-        "day": "Friday",
-        "time": "11:00 am",
-        "label": "Christmas Day Holy Qurbana",
-        "note": "Latin Mass 9:30 am, Holy Qurbana 11:00 am"
+        "date": "2026-12-31",
+        "day": "Wednesday",
+        "time": "23:00",
+        "label": "Year End Adoration & Prayer",
+        "note": "Adoration & Year End Prayer 11:00 pm, followed by Holy Qurbana at 12:00 am"
       },
       {
         "date": "2027-01-01",
         "day": "Thursday",
-        "time": "12:00 am",
+        "time": "00:00",
         "label": "New Year Holy Qurbana",
         "note": "Adoration & Year End Prayer 11:00 pm (31 Dec), Holy Qurbana 12:00 am"
+      },
+      {
+        "date": "2027-01-03",
+        "day": "Sunday",
+        "time": "11:00 am",
+        "label": "Sunday Holy Qurbana & Pradhinidhi Yogam",
+        "note": "Pradhinidhi Yogam"
+      },
+      {
+        "date": "2027-01-31",
+        "day": "Sunday",
+        "time": "11:00 am",
+        "label": "St. Sebastian's Ambu Thirunal",
+        "note": "St. Sebastian's Ambu Thirunal"
+      },
+      {
+        "date": "2027-03-19",
+        "day": "Friday",
+        "time": "09:00 am",
+        "label": "Annual Retreat (3 days)",
+        "note": "Annual Retreat starts for 3 days"
       },
       {
         "day": "Sunday",
