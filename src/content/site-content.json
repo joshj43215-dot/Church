@@ -78,6 +78,10 @@
         "label": "Gallery"
       },
       {
+        "label": "Newsletter",
+        "href": "/newsletter"
+      },
+      {
         "href": "/resources",
         "label": "Resources"
       },
