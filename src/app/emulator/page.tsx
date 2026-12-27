@@ -66,7 +66,6 @@ export default function EmulatorPage() {
 
   return (
     <>
-      <link rel="manifest" href="/emulator.webmanifest" />
       <meta name="theme-color" content="#100e0c" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-title" content="Phone Preview" />
