@@ -167,7 +167,7 @@ function PlaceMap({ id, onStreet }: { id: string; onStreet: () => void }) {
   );
 }
 
-function PlaceDetails({ node }: { node: HistoryNode }) {
+function PlaceDetails({ node, compact = false }: { node: HistoryNode; compact?: boolean }) {
   // Each line follows the one before it.
   const line = (step: number) => ({ className: "history-in", style: { animationDelay: `${step * 70}ms` } });
   return (
@@ -184,9 +184,11 @@ function PlaceDetails({ node }: { node: HistoryNode }) {
         </div>
       </div>
       <div {...line(2)}>
-      <h2 className="mt-3 font-serif text-3xl leading-[0.95] text-[#1f2a2a] lg:text-5xl">{node.title}</h2>
+      <h2 className="mt-2 font-serif text-[1.6rem] leading-[0.95] text-[#1f2a2a] lg:text-5xl">{node.title}</h2>
       <p className="mt-2 text-sm font-semibold text-[#7a6438]">On the map: {PLACES[node.id].name}</p>
       </div>
+      {!compact && (
+      <>
       <div {...line(3)}>
       <p className="mt-3 text-[0.9rem] leading-7 text-[#4f5855] lg:text-[0.98rem] lg:leading-8">{node.summary}</p>
       </div>
@@ -200,6 +202,8 @@ function PlaceDetails({ node }: { node: HistoryNode }) {
         ))}
       </div>
       </div>
+      </>
+      )}
     </>
   );
 }
@@ -215,7 +219,7 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
 
   const [showExtra, setShowExtra] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [dismissed, setDismissed] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [street, setStreet] = useState<string | null>(null);
   const closeStreet = useCallback(() => setStreet(null), []);
   const [settled, setSettled] = useState(false);
@@ -258,11 +262,11 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
     flightRef.current?.show(stops, index);
   }, [nodes, stops, index]);
 
-  // A closed pop-up stays closed until the visitor moves to another place.
+  // On phones the card starts small again at each new place.
   const [seenId, setSeenId] = useState(active.id);
   if (seenId !== active.id) {
     setSeenId(active.id);
-    setDismissed(false);
+    setExpanded(false);
   }
 
   const goTo = useCallback((next: number) => {
@@ -498,7 +502,7 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
       const side = sideFor(from) + (sideFor(from + 1) - sideFor(from)) * travel;
       const radius = desktop
         ? Math.min(height * 0.33, width * 0.22)
-        : Math.min(width * 0.44, height * 0.24);
+        : Math.min(width * 0.36, height * 0.18);
       const centreX = width * (0.5 + side * (desktop ? 0.24 : 0.05));
       const float = reduceMotion ? 0 : Math.sin(t * 0.9) * 6;
       const centreY = height * (desktop ? 0.5 : 0.36) - swing * height * 0.04 + float;
@@ -506,7 +510,7 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
       const still = Math.abs(current - nearest) < 0.06 && Math.abs(target - nearest) < 0.06;
       zoom = reduceMotion ? Number(still) : zoom + (Number(still) - zoom) * (1 - Math.exp(-delta * (still ? 2.2 : 7)));
       setSettled(still);
-      camera.position.z = Math.hypot(1, height / (2 * halfFov * radius * (1 - swing * 0.08) * (1 + zoom * 1.4)));
+      camera.position.z = Math.hypot(1, height / (2 * halfFov * radius * (1 - swing * 0.08) * (1 + zoom * (desktop ? 1.4 : 0))));
       camera.setViewOffset(width, height, width / 2 - centreX, height / 2 - centreY, width, height);
 
       // Giant place name scrolling up behind the globe.
@@ -567,7 +571,6 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
   }, [settled, active.id]);
 
   const textOnRight = sideFor(index) === -1;
-  const popupOpen = !dismissed;
   const choices = (
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -602,12 +605,12 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
 
           {calm === false && (
             <>
-              <p className="pointer-events-none absolute right-3 top-28 z-10 max-w-[45%] rounded-lg bg-black/55 px-2 py-1 text-right text-[9px] leading-tight text-white sm:right-8">
+              <p className="pointer-events-none absolute right-3 top-28 z-10 max-w-[38%] rounded-lg bg-black/55 px-2 py-1 text-right text-[8px] leading-tight text-white sm:right-8 sm:text-[9px]">
                 {CREDIT}
               </p>
               {settled && PLACES[active.id] && (
                 <div
-                  className={`absolute left-3 top-[11.25rem] z-10 flex flex-wrap gap-2 lg:bottom-24 lg:top-auto ${
+                  className={`absolute bottom-24 z-10 hidden flex-wrap gap-2 lg:flex ${
                     textOnRight ? "lg:left-[6%]" : "lg:left-auto lg:right-[6%]"
                   }`}
                 >
@@ -651,7 +654,7 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
             <div
               key={active.id}
               className={`absolute inset-x-3 top-[9.5rem] z-[15] mx-auto max-w-lg lg:inset-x-auto lg:top-[18%] lg:h-[62svh] lg:w-[46%] lg:max-w-none ${
-                popupOpen ? "h-[calc(56svh-16rem)] min-h-[10rem]" : "h-[40svh]"
+                expanded ? "h-[10rem]" : "h-[calc(100svh-31rem)] min-h-[10rem]"
               } ${textOnRight ? "lg:left-[3%]" : "lg:right-[3%]"}`}
             >
               <PlaceMap id={active.id} onStreet={() => setStreet(active.id)} />
@@ -670,25 +673,44 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
             </div>
           </div>
 
-          {/* Phone and tablet: pop-up */}
+          {/* Phone and tablet: a small card that opens with Read more. The camera measures it. */}
           <div
-            role="dialog"
+            data-phone-card
+            role="region"
             aria-label={active.title}
-            inert={!popupOpen}
-            className={`absolute inset-x-3 bottom-[5.5rem] z-20 mx-auto max-w-lg rounded-[24px] border border-[#ddd4c2] bg-[#fbf8f2]/95 shadow-[0_16px_50px_rgba(31,42,42,0.22)] backdrop-blur-md transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
-              popupOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"
-            }`}
+            className="absolute inset-x-3 bottom-[5.25rem] z-20 mx-auto max-w-lg rounded-[22px] border border-[#ddd4c2] bg-[#fbf8f2] shadow-[0_16px_50px_rgba(31,42,42,0.22)] lg:hidden"
           >
-            <button
-              type="button"
-              onClick={() => setDismissed(true)}
-              aria-label="Close"
-              className="absolute right-2 top-2 z-10 h-11 w-11 rounded-full text-2xl leading-none text-[#5f6864]"
-            >
-              ×
-            </button>
-            <div key={active.id} className="max-h-[38svh] touch-pan-y overflow-y-auto overscroll-contain p-4 pr-12">
-              <PlaceDetails node={active} />
+            <div key={active.id} className="max-h-[38svh] touch-pan-y overflow-y-auto overscroll-contain px-4 pt-3 pb-1">
+              <PlaceDetails node={active} compact={!expanded} />
+            </div>
+            <div className={`grid gap-1.5 p-3 pt-2 ${calm === false ? "grid-cols-3" : "grid-cols-1"}`}>
+              <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => setExpanded((open) => !open)}
+                className="min-h-[44px] min-w-0 leading-tight rounded-full border border-[#d8d0bf] bg-white px-1 !text-xs font-semibold text-[#2a332f]"
+              >
+                {expanded ? "Show less" : "Read more"}
+              </button>
+              {calm === false && (
+                <>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACES[active.id].query)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] min-w-0 items-center justify-center text-center leading-tight rounded-full bg-[#efe3c8] px-1 !text-xs font-semibold text-[#2a332f]"
+                  >
+                    Google Maps ↗
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setStreet(active.id)}
+                    className="min-h-[44px] min-w-0 leading-tight rounded-full border border-[#d8d0bf] bg-white px-1 !text-xs font-semibold text-[#2a332f]"
+                  >
+                    Street View
+                  </button>
+                </>
+              )}
             </div>
             {active.id === "kerala" && <div className="border-t border-[#ddd4c2] p-3">{choices}</div>}
           </div>
@@ -696,7 +718,7 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
           <div className="absolute inset-x-0 bottom-0 z-10 px-3 pb-4 sm:px-6">
             <div className="mx-auto max-w-[1440px]">
               {active.id === "kerala" && (
-                <div className={`mb-2 sm:mx-auto sm:max-w-md ${popupOpen ? "hidden lg:block" : ""}`}>{choices}</div>
+                <div className="mx-auto mb-2 hidden max-w-md lg:block">{choices}</div>
               )}
               <div className="flex items-center justify-center gap-2 pl-12 sm:pl-0">
                 <button
@@ -707,15 +729,6 @@ export function ChurchHistoryGlobe({ onStory }: { onStory?: () => void }) {
                 >
                   Previous
                 </button>
-                {dismissed && (
-                  <button
-                    type="button"
-                    onClick={() => setDismissed(false)}
-                    className="min-h-[44px] rounded-full border border-[#d8d0bf] bg-[#fbf8f2]/90 px-4 text-sm text-[#7a6438] underline underline-offset-4 lg:hidden"
-                  >
-                    Read more
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => goTo(index + 1)}

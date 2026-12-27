@@ -92,6 +92,19 @@ export async function startFlight({ mount, stops, index: first, onPick }: Option
   let shown = -1; // the stop the camera is on, or flying to
 
   // Keep the place clear of the text: beside it on computers, above the pop-up on phones.
+  // Phones: the map's clear space is between the top buttons and the text card.
+  const PHONE_TOP = 150;
+  const cardTop = () => {
+    const card = mount.parentElement?.querySelector<HTMLElement>("[data-phone-card]");
+    const height = mount.clientHeight;
+    return Math.max(card?.offsetTop ?? height * 0.56, PHONE_TOP + 120);
+  };
+  // The zoom level at which the whole globe just fits that space.
+  const globeFits = (lat: number) => {
+    const across = Math.min(mount.clientWidth, cardTop() - PHONE_TOP) * 0.7;
+    return Math.log2((across * Math.PI * Math.cos((lat * Math.PI) / 180)) / 512);
+  };
+
   const view = (index: number) => {
     const width = mount.clientWidth;
     const height = mount.clientHeight;
@@ -103,8 +116,45 @@ export async function startFlight({ mount, stops, index: first, onPick }: Option
       zoom: IMAGERY.closest,
       padding: desktop
         ? { top: 80, bottom: 0, left: textOnRight ? 0 : width * 0.46, right: textOnRight ? width * 0.46 : 0 }
-        : { top: 90, bottom: height * 0.44, left: 0, right: 0 },
+        : { top: PHONE_TOP, bottom: height - cardTop(), left: 0, right: 0 },
     };
+  };
+
+  // Long journeys on a phone are steered by hand, so the whole globe is sure to fit the screen:
+  // MapLibre's own flight only treats the furthest zoom as a rough guide.
+  let frame = 0;
+  const smooth = (t: number) => {
+    const x = Math.min(Math.max(t, 0), 1);
+    return x * x * (3 - 2 * x);
+  };
+  const flyOverGlobe = (index: number) => {
+    const target = view(index);
+    const from = map.getCenter();
+    const fromZoom = map.getZoom();
+    const fromPadding = map.getPadding();
+    const [lng, lat] = target.center;
+    const east = ((((lng - from.lng) % 360) + 540) % 360) - 180; // the short way round
+    const fit = globeFits((from.lat + lat) / 2);
+    const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+    const began = performance.now();
+    const step = (now: number) => {
+      const t = Math.min((now - began) / 4500, 1);
+      const travel = smooth((t - 0.3) / 0.4); // cross the world while it is small
+      const zoom = t < 0.5 ? mix(fromZoom, fit, smooth(t / 0.5)) : mix(fit, target.zoom, smooth((t - 0.5) / 0.5));
+      const move = smooth(t / 0.3);
+      map.jumpTo({
+        center: [from.lng + east * travel, mix(from.lat, lat, travel)],
+        zoom,
+        padding: {
+          top: mix(fromPadding.top ?? 0, target.padding.top, move),
+          bottom: mix(fromPadding.bottom ?? 0, target.padding.bottom, move),
+          left: 0,
+          right: 0,
+        },
+      });
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
   };
 
   // One steady flight per stop: out to the globe, across, and back down.
@@ -115,9 +165,11 @@ export async function startFlight({ mount, stops, index: first, onPick }: Option
     const desktop = window.innerWidth >= 1024;
     shown = index;
     map.stop();
+    cancelAnimationFrame(frame);
+    if (!desktop && distance > 2_500_000) return flyOverGlobe(index);
     map.flyTo({
       ...view(index),
-      minZoom: distance > 2_500_000 ? (desktop ? 2.1 : 1.1) : 5,
+      minZoom: distance > 2_500_000 ? 2.1 : 5,
       duration: 4500,
       curve: 1.25,
       // Gentle start and gentle landing.
@@ -146,6 +198,7 @@ export async function startFlight({ mount, stops, index: first, onPick }: Option
   return {
     show,
     destroy: () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
       markers.forEach((m) => m.remove());
       map.remove();
