@@ -1,0 +1,210 @@
+"use client";
+
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const EXCLUDED = ["/history", "/admin", "/emulator"];
+const MAPS = "https://www.google.com/maps/search/?api=1&query=141+Parkfield+Road+Birmingham+B8+3BB";
+
+const TABS = [
+  { href: "/", label: "Home", icon: "M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" },
+  { href: "/events", label: "Events", icon: "M5 5h14a1.500 1.500 0 0 1 1.500 1.500v12A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500v-12A1.500 1.500 0 0 1 5 5zM3.500 10h17M8 3v4M16 3v4" },
+  { href: MAPS, label: "Directions", icon: "M12 21s-6.500-5.700-6.500-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" },
+  { href: "/contact", label: "Contact", icon: "M6.500 3.500h3l1.500 4.500-2 1.500a12 12 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3a2 2 0 0 1-2 2A15.500 15.500 0 0 1 4.500 5.500a2 2 0 0 1 2-2z" },
+];
+
+/** The more you pull past the edge, the harder it gets. */
+const rubber = (distance: number, limit: number) => (limit * distance) / (limit + Math.abs(distance));
+
+/** A picture telling the glass which way to bend light: only the rounded rim moves it. */
+function bendMap(width: number, height: number, rim: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d")!;
+  const image = context.createImageData(width, height);
+  const radius = height / 2;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      // Distance in from the edge of a pill shape, and the direction pointing outwards.
+      const dx = x + 0.5 - Math.min(Math.max(x + 0.5, radius), width - radius);
+      const dy = y + 0.5 - radius;
+      const away = Math.hypot(dx, dy) || 1;
+      const strength = Math.max(0, 1 - Math.max(0, radius - away) / rim) ** 2;
+      const i = (y * width + x) * 4;
+      image.data[i] = 128 - (dx / away) * strength * 127;
+      image.data[i + 1] = 128 - (dy / away) * strength * 127;
+      image.data[i + 2] = 128;
+      image.data[i + 3] = 255;
+    }
+  }
+  context.putImageData(image, 0, 0);
+  return canvas.toDataURL();
+}
+
+type Glass = { width: number; height: number; map: string };
+
+function Filter({ id, glass, scale }: { id: string; glass: Glass; scale: number }) {
+  return (
+    <filter id={id} x="0" y="0" width={glass.width} height={glass.height} filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+      <feImage href={glass.map} x="0" y="0" width={glass.width} height={glass.height} result="map" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale={scale} xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  );
+}
+
+/** Phone bar in the style of Apple's Liquid Glass. Press and slide to drag the bubble. */
+export function GlassBar() {
+  const pathname = usePathname();
+  const bar = useRef<HTMLElement>(null);
+  const links = useRef<(HTMLAnchorElement | null)[]>([]);
+  const drag = useRef<{ x: number; y: number; last: number; moved: boolean; at: number } | null>(null);
+  const ignoreClick = useRef(false);
+  const current = TABS.findIndex((tab) => tab.href === pathname);
+  const [chosen, setChosen] = useState({ path: pathname, index: current });
+  if (chosen.path !== pathname) setChosen({ path: pathname, index: current });
+  const [glass, setGlass] = useState<{ bar: Glass; lens: Glass } | null>(null);
+  const hidden = EXCLUDED.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+  // Real light bending needs an SVG filter behind the glass, which only Chrome-type browsers draw.
+  // iPhones get the blur and shine without the bend.
+  useEffect(() => {
+    const element = bar.current;
+    if (hidden || !element || !/Chrome\//.test(navigator.userAgent)) return;
+    const measure = () => {
+      const width = element.offsetWidth;
+      const height = element.offsetHeight;
+      if (!width) return;
+      const lensWidth = Math.round((width - 10) / TABS.length);
+      const lensHeight = height - 10;
+      setGlass({
+        bar: { width, height, map: bendMap(width, height, 22) },
+        lens: { width: lensWidth, height: lensHeight, map: bendMap(lensWidth, lensHeight, 16) },
+      });
+    };
+    const watcher = new ResizeObserver(measure);
+    watcher.observe(element);
+    return () => watcher.disconnect();
+  }, [hidden]);
+
+  // Smaller while reading down the page, full size on the way back up.
+  useEffect(() => {
+    if (hidden) return;
+    let before = window.scrollY;
+    const onScroll = () => {
+      const now = window.scrollY;
+      if (Math.abs(now - before) < 8) return;
+      bar.current?.classList.toggle("is-mini", now > before && now > 120);
+      before = now;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [hidden]);
+
+  if (hidden) return null;
+
+  const set = (name: string, value: string) => bar.current?.style.setProperty(name, value);
+
+  const onPointerDown = (e: PointerEvent) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, last: e.clientX, moved: false, at: 0 };
+    bar.current?.classList.remove("is-mini");
+  };
+
+  const onPointerMove = (e: PointerEvent) => {
+    const state = drag.current;
+    const element = bar.current;
+    if (!state || !element) return;
+    if (!state.moved) {
+      if (Math.hypot(e.clientX - state.x, e.clientY - state.y) < 8) return;
+      state.moved = true;
+      element.setPointerCapture(e.pointerId);
+      element.classList.add("is-dragging");
+    }
+    const box = element.getBoundingClientRect();
+    const item = (element.clientWidth - 10) / TABS.length;
+    const wanted = e.clientX - box.left - 5 - item / 2;
+    const kept = Math.min(Math.max(wanted, 0), item * (TABS.length - 1));
+    const past = rubber(wanted - kept, 36);
+    const speed = Math.min(Math.abs(e.clientX - state.last) / 40, 0.3);
+    state.last = e.clientX;
+    state.at = Math.round(kept / item);
+    set("--x", `${kept + past}px`);
+    set("--sx", `${1.18 + speed}`);
+    set("--sy", `${1.18 - speed * 0.5}`);
+    // Pulling further drags the whole bar along a little, like something elastic.
+    set("--pull-x", `${past * 0.4}px`);
+    set("--pull-y", `${rubber(e.clientY - state.y, 18)}px`);
+  };
+
+  const release = (go: boolean) => {
+    const state = drag.current;
+    drag.current = null;
+    if (!state?.moved) return;
+    bar.current?.classList.remove("is-dragging");
+    ["--x", "--sx", "--sy", "--pull-x", "--pull-y"].forEach((name) => bar.current?.style.removeProperty(name));
+    if (!go) return;
+    setChosen({ path: pathname, index: TABS[state.at].href === MAPS ? current : state.at });
+    links.current[state.at]?.click();
+    // Swallow the click the browser may add after a drag.
+    ignoreClick.current = true;
+    window.setTimeout(() => (ignoreClick.current = false), 50);
+  };
+
+  const onClickCapture = (e: MouseEvent) => {
+    if (!ignoreClick.current) return;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  return (
+    <>
+      {glass && (
+        <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
+          <Filter id="x-glass-bar" glass={glass.bar} scale={26} />
+          <Filter id="x-glass-lens" glass={glass.lens} scale={9} />
+        </svg>
+      )}
+      <nav
+        ref={bar}
+        aria-label="Quick links"
+        className={`x-bar ${glass ? "x-refract" : ""}`}
+        style={{ "--at": Math.max(chosen.index, 0) } as React.CSSProperties}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={() => release(true)}
+        onPointerCancel={() => release(false)}
+        onClickCapture={onClickCapture}
+      >
+        <span aria-hidden="true" className={`x-lens ${chosen.index < 0 ? "is-off" : ""}`} />
+        {TABS.map((tab, index) => {
+          const content = (
+            <>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d={tab.icon} />
+              </svg>
+              <span>{tab.label}</span>
+            </>
+          );
+          const props = {
+            ref: (node: HTMLAnchorElement | null) => {
+              links.current[index] = node;
+            },
+            draggable: false,
+            "aria-current": index === current ? ("page" as const) : undefined,
+          };
+          return tab.href === MAPS ? (
+            <a key={tab.label} href={tab.href} target="_blank" rel="noopener noreferrer" {...props}>
+              {content}
+            </a>
+          ) : (
+            <Link key={tab.label} href={tab.href} onClick={() => setChosen({ path: pathname, index })} {...props}>
+              {content}
+            </Link>
+          );
+        })}
+      </nav>
+    </>
+  );
+}

@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { GlassBar } from "@/components/ui/glass-bar";
 
 const EXCLUDED = ["/history", "/admin", "/emulator"];
-const MAPS = "https://www.google.com/maps/search/?api=1&query=141+Parkfield+Road+Birmingham+B8+3BB";
 
 /** Effects layered over the existing page, so section components stay as they are. */
 export function Extras() {
@@ -29,13 +29,6 @@ export function Extras() {
       added.push(el);
       return el;
     };
-
-    // 29: bottom bar on phones
-    const bar = make("nav", "x-bar", document.body,
-      [["/", "Home"], ["/events", "Events"], [MAPS, "Directions"], ["/contact", "Contact"]]
-        .map(([href, label]) => `<a href="${href}" ${href === pathname ? 'aria-current="page"' : ""} ${href === MAPS ? 'target="_blank" rel="noopener noreferrer"' : ""}>${label}</a>`)
-        .join(""));
-    bar.setAttribute("aria-label", "Quick links");
 
     // 16: back to top, with a ring that fills as you scroll
     const top = make("button", "x-top", document.body, "<span aria-hidden='true'>↑</span>") as HTMLButtonElement;
@@ -197,5 +190,5 @@ export function Extras() {
     };
   }, [pathname]);
 
-  return null;
+  return <GlassBar />; // 29: bottom bar on phones
 }

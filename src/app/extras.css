@@ -168,19 +168,92 @@ html[data-motion] .badge-in.x-soon svg { animation: x-swing 1.6s ease-in-out inf
 }
 .x-top.is-on { opacity: 1; pointer-events: auto; translate: 0 0; }
 
-/* 29: phone bottom bar */
+/* 29: phone bottom bar, Liquid Glass */
 .x-bar { display: none; }
 @media (max-width: 767px) {
   .x-bar {
-    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; inset: auto 0 0 0; z-index: 55;
-    background: #18202c; color: #f7f4ee; padding-bottom: env(safe-area-inset-bottom);
+    --ink: #1f2a2a;
+    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 55;
+    left: 0.75rem; right: 0.75rem; bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    height: 4.1rem; padding: 4px; border-radius: 999px; color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0.42));
+    -webkit-backdrop-filter: blur(14px) saturate(190%);
+    backdrop-filter: blur(14px) saturate(190%);
+    box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1.5px 2px rgba(255, 255, 255, 0.55),
+      inset 0 0 14px rgba(255, 255, 255, 0.3), 0 10px 30px rgba(15, 20, 30, 0.22);
+    touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    translate: var(--pull-x, 0px) var(--pull-y, 0px);
+    transition: translate 500ms cubic-bezier(0.34, 1.56, 0.64, 1), scale 350ms cubic-bezier(0.34, 1.4, 0.64, 1);
     animation: x-up 600ms 400ms ease backwards;
   }
-  .x-bar a { padding: 0.95rem 0; text-align: center; font-size: 0.8rem; font-weight: 600; }
-  .x-bar a[aria-current] { color: #d4b978; box-shadow: inset 0 3px #d4b978; }
-  body:has(.x-bar) { padding-bottom: 3.5rem; }
-  body:has(.x-bar) [data-a11y-toolbar] > button { translate: 0 -3.5rem; }
-  .x-top { bottom: 4.5rem; }
+  /* Chrome-type browsers: the rim really bends what is behind it. */
+  .x-bar.x-refract { backdrop-filter: url(#x-glass-bar) blur(3px) saturate(180%); }
+  .x-bar.is-mini { scale: 0.86; transform-origin: bottom center; }
+  .x-bar.is-dragging { scale: 1.03; transition: scale 250ms ease; }
+  .x-bar a {
+    position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; min-width: 0; border-radius: 999px; font-size: 0.68rem; font-weight: 600; line-height: 1.1;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.9); -webkit-tap-highlight-color: transparent;
+  }
+  .x-bar a svg { width: 1.4rem; height: 1.4rem; }
+  .x-bar.is-dragging a { text-shadow: none; }
+  .x-bar a[aria-current] { color: #8a6a22; }
+  .x-lens {
+    position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 999px;
+    translate: var(--x, calc(var(--at) * 100%)) 0; scale: var(--sx, 1) var(--sy, 1);
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 1px #fff, inset 0 -1px 2px rgba(255, 255, 255, 0.7), 0 2px 10px rgba(15, 20, 30, 0.14);
+    transition: translate 550ms cubic-bezier(0.34, 1.45, 0.64, 1), scale 450ms cubic-bezier(0.34, 1.6, 0.64, 1), background 200ms;
+    pointer-events: none;
+  }
+  .x-lens.is-off { opacity: 0; }
+  /* While held, the bubble turns into a clear lens that rides over the icons. */
+  .x-bar.is-dragging .x-lens {
+    z-index: 2; opacity: 1; background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 2px 2px #fff, inset 0 -2px 3px rgba(255, 255, 255, 0.85), inset 0 0 12px rgba(255, 255, 255, 0.5),
+      0 8px 22px rgba(15, 20, 30, 0.28);
+    transition: translate 70ms linear, scale 150ms ease-out, background 200ms;
+  }
+  .x-bar.x-refract.is-dragging .x-lens { backdrop-filter: url(#x-glass-lens) blur(0.3px) brightness(1.06); }
+
+  html.dark .x-bar {
+    --ink: #f7f4ee;
+    border-color: rgba(255, 255, 255, 0.22);
+    background: linear-gradient(160deg, rgba(70, 80, 98, 0.55), rgba(22, 28, 40, 0.42) 45%, rgba(50, 58, 74, 0.5));
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 2px rgba(255, 255, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  html.dark .x-bar a { text-shadow: 0 0 6px rgba(0, 0, 0, 0.8); }
+  html.dark .x-bar a[aria-current] { color: #e6c983; }
+  html.dark .x-lens { background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 2px 10px rgba(0, 0, 0, 0.3); }
+  html.dark .x-bar.is-dragging .x-lens { background: rgba(255, 255, 255, 0.05); }
+
+  html.reduce-transparency .x-bar, html.high-contrast .x-bar { background: #fbf8f2; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html.dark.reduce-transparency .x-bar, html.dark.high-contrast .x-bar { background: #18202c; }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .x-bar { background: #fbf8f2; }
+    html.dark .x-bar { background: #18202c; }
+  }
+
+  body:has(.x-bar) { padding-bottom: 5rem; }
+  body:has(.x-bar) [data-a11y-toolbar] > button { translate: 0 -4.4rem; }
+  .x-top { bottom: 5.4rem; }
+
+  /* The two round side buttons, in the same glass. */
+  body:has(.x-bar) [data-a11y-toolbar] > button, .x-top {
+    border: 1px solid rgba(255, 255, 255, 0.65); color: #1f2a2a;
+    -webkit-backdrop-filter: blur(12px) saturate(190%); backdrop-filter: blur(12px) saturate(190%);
+    box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), 0 6px 18px rgba(15, 20, 30, 0.2);
+  }
+  body:has(.x-bar) [data-a11y-toolbar] > button { background: rgba(255, 255, 255, 0.55) !important; color: #1f2a2a !important; }
+  /* Keeps the ring that fills as you scroll. */
+  .x-top { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.7) 82%, transparent 84%), conic-gradient(#b89a5b var(--p, 0%), rgba(255, 255, 255, 0.45) 0); }
+  html.dark body:has(.x-bar) [data-a11y-toolbar] > button, html.dark .x-top {
+    border-color: rgba(255, 255, 255, 0.22); color: #f7f4ee;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+  html.dark body:has(.x-bar) [data-a11y-toolbar] > button { background: rgba(40, 48, 64, 0.55) !important; color: #f7f4ee !important; }
+  html.dark .x-top { background: radial-gradient(closest-side, rgba(30, 36, 48, 0.7) 82%, transparent 84%), conic-gradient(#d4b978 var(--p, 0%), rgba(255, 255, 255, 0.2) 0); }
 }
 @keyframes x-up { from { translate: 0 100%; } }
 
@@ -331,3 +404,6 @@ html[data-motion] .site-button-row > * {
 }
 html[data-motion] .site-button-row > :nth-child(2) { animation-delay: 0.08s; }
 html[data-motion] .site-button-row > :nth-child(3) { animation-delay: 0.16s; }
+
+html.reduce-motion .x-bar, html.reduce-motion .x-lens { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .x-lens { transition: none !important; } }
