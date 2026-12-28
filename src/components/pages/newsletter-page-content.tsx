@@ -30,6 +30,10 @@ export function NewsletterPageContent() {
   }, [data.years, query, activeYear]);
 
   const totalResults = filteredYears.reduce((sum, year) => sum + year.issues.length, 0);
+  const latestIssue = useMemo(() => {
+    const firstYear = [...data.years].sort((a, b) => Number(b.year) - Number(a.year))[0];
+    return firstYear?.issues?.[0] ?? null;
+  }, [data.years]);
 
   return (
     <main id="main-content" className="flex-1">
@@ -91,6 +95,29 @@ export function NewsletterPageContent() {
               </div>
             </div>
           </Reveal>
+
+          {latestIssue && !query && activeYear === "all" ? (
+            <Reveal className="mb-10">
+              <button
+                type="button"
+                onClick={() => setSelectedIssue({ label: latestIssue.label, href: latestIssue.href })}
+                className="group flex w-full items-center justify-between gap-4 rounded-[1.5rem] border border-line bg-cream/60 px-5 py-5 text-left transition-all hover:border-accent/40 hover:bg-cream sm:px-6"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="grid h-12 w-12 place-items-center rounded-full bg-forest text-white">
+                    <FileText className="h-5 w-5" strokeWidth={1.6} />
+                  </div>
+                  <div>
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-dark">{t("Latest issue", "Latest issue")}</p>
+                    <p className="mt-1 font-serif text-2xl text-ink sm:text-3xl">{latestIssue.label}</p>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full border border-line px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted group-hover:text-ink">
+                  {t("Read now", "Read now")}
+                </span>
+              </button>
+            </Reveal>
+          ) : null}
 
           {filteredYears.length === 0 ? (
             <p className="liquid-glass-surface rounded-[1.5rem] border-dashed px-4 sm:px-6 py-12 text-center text-sm text-muted">
