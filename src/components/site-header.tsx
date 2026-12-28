@@ -11,8 +11,8 @@ import { navKeyForHref, useLanguage } from "@/lib/i18n";
 
 const emptySubscribe = () => () => {};
 
-/** Less used pages, tucked under "More" on computers. The logo is the Home link. */
-const MORE = ["/gallery", "/resources", "/safeguarding"];
+/** Previously tucked under "More"; now shown directly. */
+const MORE: string[] = [];
 
 export function SiteHeader() {
   const { content } = useSiteContent();
@@ -249,33 +249,6 @@ export function SiteHeader() {
               );
             })}
 
-            <div className="group relative">
-              <button
-                type="button"
-                aria-haspopup="true"
-                className={`nav-link whitespace-nowrap font-medium uppercase ${
-                  language === "en" ? "text-[0.72rem] laptop:text-[0.8rem] wide:text-[1rem]" : "text-[0.7rem] laptop:text-[0.78rem]"
-                } ${useLightHero ? "text-white/90" : "text-ink/80"}`}
-              >
-                {language === "en" ? "More" : "കൂടുതൽ"}
-              </button>
-              <div className="invisible absolute right-0 top-full z-50 min-w-[13rem] pt-4 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <div className="rounded-xl border border-line bg-paper p-2 shadow-lg">
-                  {content.site.navigation
-                    .filter((item) => MORE.includes(item.href))
-                    .map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        aria-current={isActive(item.href) ? "page" : undefined}
-                        className="block rounded-lg px-3 py-2.5 text-[0.95rem] text-ink hover:bg-cream"
-                      >
-                        {language === "en" ? item.label : t(navKeyForHref(item.href) ?? "", item.label)}
-                      </a>
-                    ))}
-                </div>
-              </div>
-            </div>
           </nav>
 
           <div className="site-button-row flex items-center gap-2 laptop:gap-3">
