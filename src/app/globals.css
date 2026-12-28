@@ -1389,3 +1389,17 @@ html.history-locked body {
 html.reduce-motion .history-in {
   animation: none;
 }
+
+/* Malayalam desktop nav fit */
+html[lang="ml"] header nav[aria-label="Primary navigation"] {
+  gap: 0.5rem !important;
+}
+html[lang="ml"] header nav[aria-label="Primary navigation"] .nav-link {
+  font-size: 0.82em !important;
+  line-height: 1.2;
+}
+html[lang="ml"] header .site-button-row .site-button {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  font-size: 0.72rem !important;
+}
