@@ -84,8 +84,10 @@ export function GlassBar() {
       const width = element.offsetWidth;
       const height = element.offsetHeight;
       if (!width) return;
-      const lensWidth = Math.round((width - 10) / TABS.length);
-      const lensHeight = height - 10;
+      // On computers the dock stands upright, so the bubble is divided the other way.
+      const upright = height > width;
+      const lensWidth = upright ? width - 10 : Math.round((width - 10) / TABS.length);
+      const lensHeight = upright ? Math.round((height - 10) / TABS.length) : height - 10;
       setGlass({
         bar: { width, height, map: bendMap(width, height, 22) },
         lens: { width: lensWidth, height: lensHeight, map: bendMap(lensWidth, lensHeight, 16) },
@@ -135,7 +137,8 @@ export function GlassBar() {
     };
     window.addEventListener("pointerup", letGo);
     window.addEventListener("pointercancel", letGo);
-    drag.current = { x: e.clientX, y: e.clientY, last: e.clientX, moved: false, at: 0 };
+    const upright = element.clientHeight > element.clientWidth;
+    drag.current = { x: e.clientX, y: e.clientY, last: upright ? e.clientY : e.clientX, moved: false, at: 0 };
     if (mini) e.currentTarget.setPointerCapture(e.pointerId);
   };
 
@@ -161,18 +164,22 @@ export function GlassBar() {
       return;
     }
     const box = element.getBoundingClientRect();
-    const item = (element.clientWidth - 10) / TABS.length;
-    const wanted = e.clientX - box.left - 5 - item / 2;
+    const upright = element.clientHeight > element.clientWidth;
+    const item = ((upright ? element.clientHeight : element.clientWidth) - 10) / TABS.length;
+    const at = upright ? e.clientY : e.clientX;
+    const wanted = at - (upright ? box.top : box.left) - 5 - item / 2;
     const kept = Math.min(Math.max(wanted, 0), item * (TABS.length - 1));
     const past = rubber(wanted - kept, 5); // the bubble gives a little; the dock never moves
-    const speed = Math.min(Math.abs(e.clientX - state.last) / 40, 0.3);
-    state.last = e.clientX;
+    const speed = Math.min(Math.abs(at - state.last) / 40, 0.3);
+    state.last = at;
     state.at = Math.round(kept / item);
     // The label under the bubble is magnified.
     links.current.forEach((link, i) => link?.toggleAttribute("data-under", i === state.at));
-    set("--x", `${kept + past}px`);
-    set("--sx", `${1.16 + speed}`);
-    set("--sy", `${1.3 - speed * 0.5}`);
+    const long = `${(upright ? 1.14 : 1.16) + speed}`;
+    const short = `${1.3 - speed * 0.5}`;
+    set(upright ? "--y" : "--x", `${kept + past}px`);
+    set("--sx", upright ? short : long);
+    set("--sy", upright ? long : short);
   };
 
   const release = (go: boolean) => {
@@ -181,7 +188,7 @@ export function GlassBar() {
     if (!state?.moved) return;
     bar.current?.classList.remove("is-dragging");
     links.current.forEach((link) => link?.removeAttribute("data-under"));
-    ["--x", "--sx", "--sy", "transform"].forEach((name) => bar.current?.style.removeProperty(name));
+    ["--x", "--y", "--sx", "--sy", "transform"].forEach((name) => bar.current?.style.removeProperty(name));
     // Swallow the click the browser may add after a drag.
     const swallow = () => {
       ignoreClick.current = true;

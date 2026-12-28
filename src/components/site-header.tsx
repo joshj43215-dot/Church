@@ -11,6 +11,9 @@ import { navKeyForHref, useLanguage } from "@/lib/i18n";
 
 const emptySubscribe = () => () => {};
 
+/** Less used pages, tucked under "More" on computers. The logo is the Home link. */
+const MORE = ["/gallery", "/resources", "/safeguarding"];
+
 export function SiteHeader() {
   const { content } = useSiteContent();
   const { language, t } = useLanguage();
@@ -202,6 +205,8 @@ export function SiteHeader() {
                 </a>
               );
 
+              if (item.href === "/" || MORE.includes(item.href)) return null;
+
               if (item.href !== "/church-groups") {
                 return (
                   <span key={item.href} className="relative">
@@ -243,6 +248,34 @@ export function SiteHeader() {
                 </div>
               );
             })}
+
+            <div className="group relative">
+              <button
+                type="button"
+                aria-haspopup="true"
+                className={`nav-link whitespace-nowrap font-medium uppercase ${
+                  language === "en" ? "text-[0.72rem] laptop:text-[0.8rem] wide:text-[1rem]" : "text-[0.7rem] laptop:text-[0.78rem]"
+                } ${useLightHero ? "text-white/90" : "text-ink/80"}`}
+              >
+                {language === "en" ? "More" : "കൂടുതൽ"}
+              </button>
+              <div className="invisible absolute right-0 top-full z-50 min-w-[13rem] pt-4 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="rounded-xl border border-line bg-paper p-2 shadow-lg">
+                  {content.site.navigation
+                    .filter((item) => MORE.includes(item.href))
+                    .map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        aria-current={isActive(item.href) ? "page" : undefined}
+                        className="block rounded-lg px-3 py-2.5 text-[0.95rem] text-ink hover:bg-cream"
+                      >
+                        {language === "en" ? item.label : t(navKeyForHref(item.href) ?? "", item.label)}
+                      </a>
+                    ))}
+                </div>
+              </div>
+            </div>
           </nav>
 
           <div className="site-button-row flex items-center gap-2 laptop:gap-3">
@@ -325,9 +358,6 @@ export function SiteHeader() {
                   isActive(item.href) ? "is-active text-accent-dark" : ""
                 }`}
               >
-                <span className="w-6 text-[0.74rem] font-medium tracking-widest text-accent-dark">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 {language === "en" ? (
                   <EditableText
                     path={`site.navigation.${index}.label`}

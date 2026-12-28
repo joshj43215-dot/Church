@@ -70,9 +70,7 @@ export function StorySection({
                   as="p"
                   path={`${sectionPath}.data.body.${index}`}
                   value={t(`story.body.${index}`, paragraph)}
-                  className={`mb-6 break-inside-avoid text-base leading-7 text-muted sm:mb-7 sm:text-[1.02rem] sm:leading-8 ${
-                    index === 0 ? "drop-cap" : ""
-                  }`}
+                  className="mb-6 break-inside-avoid text-base leading-7 text-muted sm:mb-7 sm:text-[1.02rem] sm:leading-8"
                 />
               </Reveal>
             ))}
@@ -125,14 +123,14 @@ export function StorySection({
                 <EditableZone
                   path={`${sectionPath}.data.leaders.${index}.image.src`}
                   type="image"
-                  className="relative aspect-[4/4.5] w-full overflow-hidden rounded-[var(--radius-card)] bg-cream sm:aspect-[4/5] sm:w-32 sm:max-w-none md:w-40"
+                  className="relative aspect-[4/4.5] w-full overflow-hidden rounded-[var(--radius-card)] bg-cream sm:aspect-[4/5] sm:w-48 sm:max-w-none md:w-64"
                 >
                   <Image quality={100}
                     src={leader.image.src}
                     alt={leader.image.alt}
                     fill
-                    sizes="(max-width: 640px) 92vw, (max-width: 768px) 128px, 160px"
-                    className="object-cover object-top grayscale-[35%] transition-all duration-700 hover:grayscale-0"
+                    sizes="(max-width: 640px) 92vw, (max-width: 768px) 192px, 256px"
+                    className="object-cover object-top"
                   />
                 </EditableZone>
                 <div className="pt-1 sm:pt-2">

@@ -71,7 +71,7 @@ export function EventsSection({
                 path={`${sectionPath}.data.events.${index}.learnMoreLabel`}
                 className="liquid-glass glass-lift personality-card group block h-full rounded-[1.75rem] p-3 pb-9"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-paper">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-paper md:aspect-[4/5]">
                   <EditableZone
                     path={`${sectionPath}.data.events.${index}.image.src`}
                     type="image"
@@ -84,7 +84,7 @@ export function EventsSection({
                         fill
                         quality={100}
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105 saturate-[1.08]"
+                        className="object-cover"
                       />
                     </div>
                   </EditableZone>
