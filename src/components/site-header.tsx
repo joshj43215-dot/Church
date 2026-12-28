@@ -205,7 +205,7 @@ export function SiteHeader() {
                 </a>
               );
 
-              if (item.href === "/" || MORE.includes(item.href)) return null;
+              if (MORE.includes(item.href)) return null;
 
               if (item.href !== "/church-groups") {
                 return (
