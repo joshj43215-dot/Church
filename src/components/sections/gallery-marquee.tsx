@@ -53,7 +53,7 @@ export function GalleryMarquee({ albums }: { albums: GalleryAlbum[] }) {
                 alt={album.image.alt}
                 fill
                 unoptimized
-                sizes="(max-width: 768px) 72vw, 360px"
+                sizes="(max-width: 640px) 90vw, (max-width: 768px) 72vw, 360px"
                 quality={100}
                 className="object-cover object-[center_30%]"
               />

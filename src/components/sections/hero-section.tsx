@@ -237,7 +237,7 @@ export function HeroSection({
 
         {/* No bottom fade: the video fills the first screen edge-to-edge. */}      </div>
 
-      <div className="hero-content-wrap relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-center px-3 pb-10 pt-24 sm:px-6 sm:pb-16 sm:pt-32 md:px-10 lg:pb-24">
+      <div className="hero-content-wrap relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-center px-3 pb-10 pt-24 sm:px-6 sm:pb-16 sm:pt-32 md:px-10 lg:pb-24 xl:px-8 2xl:px-10">
         <Reveal className="max-w-6xl">
           <div className="lg:max-w-[68rem]">
           {data.eyebrow ? (
@@ -347,6 +347,7 @@ export function HeroSection({
           </Link>
 
           <div className="hero-mobile-meta hero-rise hero-rise-7 mt-4 hidden gap-2.5 sm:grid sm:grid-cols-2 md:hidden">
+            {/* Ensure touch targets are at least 44px high on mobile */},
             {data.meta.map((item, index) => (
               <div key={item.label} className="flex items-center gap-3 rounded-2xl border border-white/12 bg-black/10 px-4 py-3 backdrop-blur-md ">
                 {index === 0 ? (

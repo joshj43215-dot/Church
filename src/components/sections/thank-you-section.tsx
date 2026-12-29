@@ -31,7 +31,7 @@ export function ThankYouSection() {
                 alt="Fr. Fanzwa Pathil"
                 fill
                 className="object-cover object-[center_20%]"
-                sizes="(max-width: 1024px) 100vw, 420px"
+                sizes="(max-width: 640px) 98vw, (max-width: 1024px) 85vw, 420px"
                 quality={100}
               />
             </div>

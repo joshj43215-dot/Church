@@ -83,7 +83,7 @@ export function EventsSection({
                         alt={event.image.alt}
                         fill
                         quality={100}
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 768px) 85vw, 33vw"
                         className="object-cover"
                       />
                     </div>

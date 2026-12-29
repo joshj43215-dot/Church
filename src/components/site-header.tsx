@@ -327,7 +327,7 @@ export function SiteHeader() {
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`mobile-nav-link group -mx-3 flex cursor-pointer touch-manipulation items-baseline gap-3 border-b border-line/80 px-3 py-2.5 transition-colors hover:text-accent-dark sm:gap-4 sm:py-3 ${
+                className={`mobile-nav-link group -mx-3 flex cursor-pointer touch-manipulation items-baseline gap-3 border-b border-line/80 px-3 py-3 transition-colors hover:text-accent-dark sm:gap-4 sm:py-4 ${
                   isActive(item.href) ? "is-active text-accent-dark" : ""
                 }`}
               >
