@@ -3,15 +3,16 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/lib/i18n";
 
 const EXCLUDED = ["/history", "/admin", "/emulator"];
 const MAPS = "https://www.google.com/maps/search/?api=1&query=141+Parkfield+Road+Birmingham+B8+3BB";
 
 const TABS = [
-  { href: "/", label: "Home", icon: "M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" },
-  { href: "/events", label: "Events", icon: "M5 5h14a1.500 1.500 0 0 1 1.500 1.500v12A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500v-12A1.500 1.500 0 0 1 5 5zM3.500 10h17M8 3v4M16 3v4" },
-  { href: MAPS, label: "Directions", icon: "M12 21s-6.500-5.700-6.500-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" },
-  { href: "/contact", label: "Contact", icon: "M6.500 3.500h3l1.500 4.500-2 1.500a12 12 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3a2 2 0 0 1-2 2A15.500 15.500 0 0 1 4.500 5.500a2 2 0 0 1 2-2z" },
+  { href: "/", label: "Home", ml: "ഹോം", icon: "M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" },
+  { href: "/events", label: "Events", ml: "പരിപാടികൾ", icon: "M5 5h14a1.500 1.500 0 0 1 1.500 1.500v12A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500v-12A1.500 1.500 0 0 1 5 5zM3.500 10h17M8 3v4M16 3v4" },
+  { href: MAPS, label: "Directions", ml: "വഴി", icon: "M12 21s-6.500-5.700-6.500-11a6.500 6.500 0 0 1 13 0c0 5.300-6.500 11-6.500 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" },
+  { href: "/contact", label: "Contact", ml: "ബന്ധപ്പെടുക", icon: "M6.500 3.500h3l1.500 4.500-2 1.500a12 12 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3a2 2 0 0 1-2 2A15.500 15.500 0 0 1 4.500 5.500a2 2 0 0 1 2-2z" },
 ];
 
 /** The more you pull past the edge, the harder it gets. */
@@ -57,6 +58,7 @@ export function Filter({ id, glass, scale }: { id: string; glass: Glass; scale: 
 /** Bottom dock in the style of Apple's Liquid Glass. Press and slide to drag the bubble. */
 export function GlassBar() {
   const pathname = usePathname();
+  const { language } = useLanguage();
   const bar = useRef<HTMLElement>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const drag = useRef<{ x: number; y: number; last: number; moved: boolean; at: number } | null>(null);
@@ -240,7 +242,7 @@ export function GlassBar() {
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d={tab.icon} />
               </svg>
-              <span>{tab.label}</span>
+              <span>{language === "ml" ? tab.ml : tab.label}</span>
             </>
           );
           const props = {

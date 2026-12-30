@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/lib/i18n";
 import { GlassBar } from "@/components/ui/glass-bar";
 
 const EXCLUDED = ["/history", "/admin", "/emulator"];
@@ -9,6 +10,7 @@ const EXCLUDED = ["/history", "/admin", "/emulator"];
 /** Small helpers layered over the existing page, and the dock. */
 export function Extras() {
   const pathname = usePathname();
+  const { language } = useLanguage();
 
   useEffect(() => {
     if (EXCLUDED.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return;
@@ -44,10 +46,12 @@ export function Extras() {
       const more = make("button", "x-more", columns.parentElement!) as HTMLButtonElement;
       columns.after(more);
       more.type = "button";
-      more.textContent = "Read the full story";
+      const ml = document.documentElement.lang === "ml";
+      const label = (closed: boolean) => closed ? (ml ? "മുഴുവൻ കഥ വായിക്കുക" : "Read the full story") : (ml ? "ചുരുക്കി കാണിക്കുക" : "Show less");
+      more.textContent = label(true);
       more.addEventListener("click", () => {
         const closed = columns.classList.toggle("x-closed");
-        more.textContent = closed ? "Read the full story" : "Show less";
+        more.textContent = label(closed);
       }, { signal });
     };
     timers.push(window.setTimeout(story, 900));
@@ -74,7 +78,7 @@ export function Extras() {
         el.classList.remove("x-closed");
       });
     };
-  }, [pathname]);
+  }, [pathname, language]);
 
   return <GlassBar />;
 }

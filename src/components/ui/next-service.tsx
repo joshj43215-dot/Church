@@ -99,7 +99,7 @@ function formatCountdown(target: Date, language: Language) {
       : hours > 0
         ? `${hours} മണിക്കൂർ ${minutes} മിനിറ്റ് ${seconds} സെക്കൻഡ്`
         : `${minutes} മിനിറ്റ് ${seconds} സെക്കൻഡ്`;
-  const text = `${duration} കഴിഞ്ഞ്`;
+  const text = `${duration} ബാക്കി`;
   return language === "ml" ? text : romanizeMalayalam(text);
 }
 
@@ -132,7 +132,8 @@ export function NextService({ className = "" }: { className?: string }) {
   const next = useMemo(() => (now ? pickNextService(services, now) : null), [services, now]);
 
   const fallback = services.find((s) => !s.date && parseDayIndex(s.day) === 0) ?? services.find((s) => !s.date) ?? services[0];
-  const labelDay = next?.service.label ?? next?.service.day ?? fallback?.label ?? fallback?.day ?? t("next.sunday", "Sunday");
+  const rawDay = next?.service.label ?? next?.service.day ?? fallback?.label ?? fallback?.day ?? t("next.sunday", "Sunday");
+  const labelDay = t(`next.name.${rawDay}`, rawDay);
   const labelTime = next?.service.time ?? fallback?.time ?? "11:00 am";
   const countdown = next ? formatCountdown(next.target, language) : "";
 

@@ -38,7 +38,7 @@ export function CarParkVisual({ className = "" }: { className?: string }) {
           </p>
         </div>
         <span className="shrink-0 whitespace-nowrap rounded-full border border-[#7A5A1A]/25 bg-[#7A5A1A]/10 px-3 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#7A5A1A]">
-          Mosque car park
+          {t("visit.parkingBadge", "Mosque car park")}
         </span>
       </div>
       <div className="p-4 md:p-5" ref={mapAnchorRef}>
