@@ -1403,3 +1403,56 @@ html[lang="ml"] header .site-button-row .site-button {
   padding-right: 1rem !important;
   font-size: 0.72rem !important;
 }
+
+/* Hover effects for interactive elements */
+.site-button:hover {
+  transform: translateY(-2px) !important;
+  transition: transform 150ms ease !important;
+}
+
+/* Link hover effects */
+a:hover {
+  text-decoration: none !important;
+}
+
+/* Hover state for navigation links */
+nav[aria-label="Primary navigation"] .nav-link:hover {
+  color: var(--accent) !important;
+}
+
+/* Card lift effects for pointer devices */
+@media (pointer: fine) and (hover: hover) {
+  .personality-card:hover {
+    box-shadow: 0 35px 70px rgba(24, 40, 33, 0.18) !important;
+  }
+  .glass-lift:hover {
+    box-shadow: 0 30px 50px rgba(24, 40, 33, 0.2) !important;
+  }
+  .warm-card:hover {
+    box-shadow: 0 30px 60px rgba(24, 40, 33, 0.18) !important;
+  }
+}
+
+/* Reduced motion: disable hover effects */
+@media (prefers-reduced-motion: reduce) {
+  .site-button:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+  a:hover {
+    text-decoration: none !important;
+  }
+  nav[aria-label="Primary navigation"] .nav-link:hover {
+    color: inherit !important;
+  }
+  .personality-card:hover {
+    box-shadow: none !important;
+    border-color: inherit !important;
+  }
+  .glass-lift:hover {
+    box-shadow: none !important;
+  }
+  .warm-card:hover {
+    box-shadow: none !important;
+  }
+}
